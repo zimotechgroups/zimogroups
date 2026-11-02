@@ -1,0 +1,144 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { MapPin, Mail, Phone, ShieldAlert, ArrowUpRight, Clock } from 'lucide-react';
+import { Logo } from '../common/Logo';
+import { homeContent } from '../../config/content';
+import { ALLOWED_ESTATE_LOCATIONS } from '../../../../shared/types';
+
+export const Footer: React.FC = () => {
+  return (
+    <footer className="bg-brand-charcoal-dark text-slate-300 border-t border-slate-800" aria-labelledby="footer-heading">
+      <h2 id="footer-heading" className="sr-only">Corporate Footer</h2>
+
+      {/* Territorial Jurisdiction Notice Bar */}
+      <div className="bg-brand-violet/40 border-b border-brand-violet/50 py-3.5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-purple-200">
+          <div className="flex items-center gap-2 text-center md:text-left">
+            <MapPin className="w-4 h-4 text-purple-300 shrink-0" aria-hidden="true" />
+            <span>
+              <strong>ZIMO Estate Service Mandate:</strong> Serving solely{' '}
+              <span className="text-white font-semibold">{ALLOWED_ESTATE_LOCATIONS.join(', ')}</span> in Tamil Nadu, India.
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 text-slate-300 text-[11px]">
+            <ShieldAlert className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+            <span>{homeContent.footer.disclaimer}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Footer Directory */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+          {/* Logo & Overview */}
+          <div className="lg:col-span-2 space-y-4">
+            <Logo size="md" showText />
+            <p className="text-sm text-slate-400 max-w-sm leading-relaxed mt-4">
+              ZIMO Groups is a corporate holding enterprise driving specialized operations in real estate brokerage and enterprise network connectivity across Tamil Nadu.
+            </p>
+            <div className="pt-2 text-xs text-slate-400 space-y-1.5 border-t border-slate-800">
+              <div className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />
+                <span className="font-mono">{homeContent.footer.contact.email}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />
+                <span className="font-mono">{homeContent.footer.contact.phone}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />
+                <span>{homeContent.footer.contact.businessHours}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Nav Links */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+              Navigation
+            </h3>
+            <ul className="space-y-2 text-sm">
+              {homeContent.footer.navLinks.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-purple-400 rounded"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Operating Divisions */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+              Business Divisions
+            </h3>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link to="/companies/estate" className="hover:text-white transition-colors block">
+                  <span className="font-medium text-slate-200">ZIMO Estate</span>
+                  <span className="block text-xs text-slate-400">Viluppuram, Panruti & Cuddalore</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/properties" className="hover:text-white transition-colors text-xs text-purple-300 pl-2 border-l border-slate-700 block mt-1">
+                  View Properties →
+                </Link>
+              </li>
+              <li className="pt-2">
+                <Link to="/companies/networks" className="hover:text-white transition-colors block">
+                  <span className="font-medium text-slate-200">ZIMO Networks</span>
+                  <span className="block text-xs text-slate-400">Enterprise Infrastructure</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Corporate Headquarters */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+              Headquarters
+            </h3>
+            <div className="text-xs text-slate-400 space-y-1 leading-relaxed">
+              <p>{homeContent.footer.contact.addressLine1}</p>
+              <p>{homeContent.footer.contact.addressLine2}</p>
+              <p>{homeContent.footer.contact.cityState}</p>
+              <div className="pt-3">
+                <Link
+                  to="/contact"
+                  className="text-xs font-semibold text-purple-400 hover:text-purple-300 inline-flex items-center gap-1"
+                >
+                  <span>Send Official Inquiry</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Disclaimers */}
+        <div className="mt-12 pt-8 border-t border-slate-800 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <p>© {homeContent.footer.copyrightYear} {homeContent.footer.copyrightText}</p>
+            <span aria-hidden="true">&middot;</span>
+            <Link to="/privacy" className="hover:text-slate-300 transition-colors underline decoration-slate-700 underline-offset-2">
+              Privacy Notice
+            </Link>
+            <span aria-hidden="true">&middot;</span>
+            <Link to="/admin/estate" className="hover:text-slate-300 transition-colors underline decoration-slate-700 underline-offset-2">
+              Estate Admin Portal
+            </Link>
+          </div>
+          <p className="text-center sm:text-right text-[11px] text-slate-400">
+            All copy managed centrally in <code className="text-slate-300">src/config/content</code>. Unconfirmed items marked [OWNER TO CONFIRM].
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

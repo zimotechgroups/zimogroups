@@ -1,0 +1,34 @@
+# Robots.txt for ZIMO Groups Corporate Portal
+# https://zimogroups.com
+
+User-agent: *
+
+# Public indexable sections
+Allow: /
+Allow: /about
+Allow: /companies
+Allow: /companies/estate
+Allow: /companies/networks
+Allow: /estate/properties
+Allow: /careers
+Allow: /careers/internships
+Allow: /contact
+Allow: /privacy
+
+# Disallow private administrative and HR consoles
+Disallow: /admin/
+Disallow: /admin/*
+Disallow: /hr/
+Disallow: /hr/*
+
+# Disallow backend API endpoints
+Disallow: /api/
+Disallow: /api/*
+
+# Disallow candidate application submission forms to prevent form crawling
+Disallow: /careers/jobs/*/apply
+Disallow: /careers/internships/*/apply
+
+# XML Sitemap Location
+Sitemap: https://zimogroups.com/sitemap.xml
+

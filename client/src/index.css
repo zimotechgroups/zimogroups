@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    @apply bg-brand-grey-light text-brand-charcoal antialiased selection:bg-brand-violet-surface selection:text-brand-violet-dark;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* High contrast accessible focus styles (WCAG 2.1 AA) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-violet ring-offset-2 ring-offset-white;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Official circular logo container border accent */
+.silver-metallic-border {
+  border: 1px solid #CBD5E1;
+  background: linear-gradient(145deg, #1E293B, #0F172A);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
