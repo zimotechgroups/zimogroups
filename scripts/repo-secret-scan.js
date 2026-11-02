@@ -28,7 +28,7 @@ const secretPatterns = [
   { name: 'AWS Access Key', regex: /AKIA[0-9A-Z]{16}/ },
   {
     name: 'Hardcoded live DB URI',
-    regex: /(?:mongodb(?:\+srv)?|postgres(?:ql)?):\/\/(?!postgres:password_placeholder|usr:pwd)[^:\s]+:[^@\s]+@/i,
+    regex: /(?:mongodb(?:\+srv)?|postgres(?:ql)?):\/\/(?![^:\s]+:password_placeholder|usr:pwd)[^:\s]+:[^@\s]+@/i,
   },
   { name: 'Hardcoded JWT', regex: /eyJ[A-Za-z0-9-_]{15,}\.[A-Za-z0-9-_]{15,}\.[A-Za-z0-9-_]{15,}/ },
 ];
