@@ -1,0 +1,90 @@
+# ==============================================================================
+# ZIMO Groups Repository .gitignore
+# ==============================================================================
+
+# 1. Dependencies
+node_modules/
+*/node_modules/
+.pnp
+.pnp.js
+
+# 2. Build & Compilation Artifacts
+dist/
+*/dist/
+build/
+*/build/
+out/
+*.tsbuildinfo
+.rollup.cache/
+.vite/
+client/.vite/
+
+# 3. Environment Variables & Secret Credentials
+.env
+.env.*
+*.env
+!.env.example
+!*/.env.example
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
+*.enc
+service-account*.json
+credentials.json
+
+# 4. Storage, Uploads & Candidate Data (Strict Data Privacy)
+server/storage/
+server/storage/private/
+server/storage/public/
+uploads/
+*/uploads/
+resumes/
+*/resumes/
+*.pdf
+*.doc
+*.docx
+
+# 5. Application & Process Logs
+logs/
+*/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 6. Database Dumps & Local Snapshots
+*.dump
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+
+# 7. Test Results, Coverage & Playwright Artifacts
+coverage/
+*/coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+
+# 8. Operating System & Editor Artifacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+*~
