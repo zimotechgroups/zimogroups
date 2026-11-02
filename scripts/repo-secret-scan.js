@@ -11,7 +11,7 @@ console.log('\n======================================================');
 console.log('       REPOSITORY SECRET & PRIVACY SCANNER            ');
 console.log('======================================================\n');
 
-const files = execSync('git ls-files --others --exclude-standard', {
+const files = execSync('git ls-files -c -o --exclude-standard', {
   cwd: ROOT_DIR,
   encoding: 'utf8',
 })
