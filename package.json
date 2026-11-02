@@ -23,6 +23,7 @@
     "test:phase14": "node scripts/phase14-tests.js",
     "test:phase15": "node scripts/phase15-full-audit.js",
     "test:phase16": "node scripts/phase16-launch-prep.js",
+    "test:secrets": "node scripts/repo-secret-scan.js",
     "test:responsive": "node scripts/responsive-test.js",
     "migrate": "npm run migrate --prefix server",
     "migrate:rollback": "npm run migrate:rollback --prefix server",
