@@ -48,3 +48,4 @@
 <IfModule mod_rewrite.c>
   RewriteRule "(^|/)\.(?!well-known)" - [F]
 </IfModule>
+
