@@ -1,0 +1,45 @@
+{
+  "name": "zimo-groups-website",
+  "version": "1.0.0",
+  "description": "ZIMO Groups Corporate Portal, ZIMO Estate, ZIMO Networks, and Careers",
+  "type": "module",
+  "scripts": {
+    "build:client": "npm run build --prefix client",
+    "build:server": "npm run build --prefix server",
+    "build": "npm run build:client && npm run build:server",
+    "test": "node scripts/test-runner.js",
+    "test:home": "node scripts/home-tests.js",
+    "test:phase3": "node scripts/phase3-tests.js",
+    "test:phase4": "node scripts/phase4-tests.js",
+    "test:phase5": "node scripts/phase5-tests.js",
+    "test:phase6": "node scripts/phase6-tests.js",
+    "test:phase7": "node scripts/phase7-tests.js",
+    "test:phase8": "node scripts/phase8-tests.js",
+    "test:phase9": "node scripts/phase9-tests.js",
+    "test:phase10": "node scripts/phase10-tests.js",
+    "test:phase11": "node scripts/phase11-tests.js",
+    "test:phase12": "node scripts/phase12-tests.js",
+    "test:phase13": "node scripts/phase13-tests.js",
+    "test:phase14": "node scripts/phase14-tests.js",
+    "test:phase15": "node scripts/phase15-full-audit.js",
+    "test:phase16": "node scripts/phase16-launch-prep.js",
+    "test:responsive": "node scripts/responsive-test.js",
+    "migrate": "npm run migrate --prefix server",
+    "migrate:rollback": "npm run migrate:rollback --prefix server",
+    "db:seed": "npm run db:seed --prefix server"
+  },
+  "keywords": [
+    "zimo-groups",
+    "zimo-estate",
+    "zimo-networks",
+    "viluppuram",
+    "panruti",
+    "cuddalore"
+  ],
+  "author": "ZIMO Groups",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "axe-core": "^4.14.0",
+    "puppeteer-core": "^25.16.0"
+  }
+}
