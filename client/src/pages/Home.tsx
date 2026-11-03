@@ -115,7 +115,7 @@ export const Home: React.FC = () => {
           </div>
 
           {/* Responsive Gallery Grid with Fixed Aspect Ratio Boxes to avoid CLS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 pt-2 max-w-5xl mx-auto">
             {homeContent.gallery.photos.map((item) => (
               <div
                 key={item.id}
