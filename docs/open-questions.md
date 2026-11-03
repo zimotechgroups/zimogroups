@@ -49,12 +49,13 @@
 * [ ] **Real Property Callout:** Please provide the first batch of real property listings (Title, Location, Category, Transaction Type: Sale/Rent/Lease, Price, Area, Description) to replace DEMO records.
 
 ### 4.2 ZIMO Networks
-* [ ] **Specific Service Portfolio:** Confirm exact active services:
-  * Commercial fiber-optic point-to-point leased lines?
-  * Structured LAN cabling and commercial switching?
-  * Corporate Wi-Fi and SD-WAN management?
-  * Server room / CCTV security cabling?
-* [ ] **Coverage Scope for Networks:** Does ZIMO Networks also operate exclusively in Viluppuram, Panruti, and Cuddalore, or does it serve the broader Tamil Nadu region?
+* [x] **Specific Service & Product Portfolio [CONFIRMED BY OWNER]:**
+  * **Business Model:** Technology services and product-based company.
+  * **Software Solutions:** End-to-end custom software development, web & mobile applications (iOS/Android), and AI/ML solutions.
+  * **Hardware & IoT:** IoT systems, embedded & automation solutions, electronic product development, and customized technology products.
+  * **Lifecycle Services:** Project development, prototyping, product design, system integration, testing, deployment, and technical support.
+  * **Student Training:** Structured technical internship opportunities, hands-on training, and practical project experience.
+* [ ] **Coverage Scope for Networks:** Does ZIMO Networks also operate exclusively in Viluppuram, Panruti, and Cuddalore, or does it serve the broader Tamil Nadu / national region? (ZIMO Estate remains strictly confined to Viluppuram, Panruti, and Cuddalore).
 
 ---
 

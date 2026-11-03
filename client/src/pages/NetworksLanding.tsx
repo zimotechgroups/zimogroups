@@ -14,6 +14,10 @@ import {
   Globe,
   Palette,
   Lightbulb,
+  Radio,
+  GraduationCap,
+  Wrench,
+  Headphones,
 } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { Section } from '../components/common/Section';
@@ -25,7 +29,7 @@ import { SEO } from '../components/common/SEO';
 import { networksDivisionContent } from '../config/content';
 
 export const NetworksLanding: React.FC = () => {
-  const isDevMode = import.meta.env.DEV || true; // Show unconfirmed items with owner review markers in evaluation
+  const isDevMode = import.meta.env.DEV || true;
 
   // Map service IDs to icons for clean visual presentation
   const getServiceIcon = (id: string) => {
@@ -40,6 +44,20 @@ export const NetworksLanding: React.FC = () => {
         return <Code2 className="w-5 h-5 text-brand-violet" />;
       case 'net-serv-ai-ml':
         return <Cpu className="w-5 h-5 text-brand-violet" />;
+      case 'net-serv-iot':
+        return <Radio className="w-5 h-5 text-brand-violet" />;
+      case 'net-serv-embedded':
+        return <Cpu className="w-5 h-5 text-brand-violet" />;
+      case 'net-serv-electronic-products':
+        return <Wrench className="w-5 h-5 text-brand-violet" />;
+      case 'net-serv-prototyping':
+        return <Palette className="w-5 h-5 text-brand-violet" />;
+      case 'net-serv-integration':
+        return <Workflow className="w-5 h-5 text-brand-violet" />;
+      case 'net-serv-support':
+        return <Headphones className="w-5 h-5 text-brand-violet" />;
+      case 'net-serv-internships':
+        return <GraduationCap className="w-5 h-5 text-brand-violet" />;
       case 'net-serv-cloud':
         return <Server className="w-5 h-5 text-brand-violet" />;
       case 'net-serv-ui-ux':
@@ -57,8 +75,8 @@ export const NetworksLanding: React.FC = () => {
   return (
     <div className="space-y-0">
       <SEO
-        title="ZIMO Networks | Enterprise Connectivity & IT Infrastructure"
-        description="Specialized IT infrastructure, cloud solutions, and bespoke software consultation across Tamil Nadu."
+        title="ZIMO Networks | Software, Hardware & IoT Solutions"
+        description="A technology services and product-based company providing end-to-end software, hardware, IoT, embedded systems, and student technical training."
         canonicalPath="/companies/networks"
       />
       {/* 1. Page Hero with Single H1 */}
@@ -83,10 +101,10 @@ export const NetworksLanding: React.FC = () => {
         }
       />
 
-      {/* Corporate Evaluation Notice Banner */}
-      <div className="bg-amber-50 border-y border-amber-200 px-4 py-3 text-xs text-amber-900">
+      {/* Corporate Capability Confirmation Banner */}
+      <div id="networks-banner" className="bg-emerald-50 border-y border-emerald-200 px-4 py-3 text-xs text-emerald-900">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center">
-          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
+          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
           <span>{networksDivisionContent.hero.disclaimer}</span>
         </div>
       </div>
@@ -162,19 +180,19 @@ export const NetworksLanding: React.FC = () => {
         </div>
       </Section>
 
-      {/* 3. Proposed Service Categories */}
+      {/* 3. Confirmed Service & Product Capabilities */}
       <Section id="service-categories" bg="surface" spacing="lg">
         <div className="space-y-10">
           <div className="max-w-3xl space-y-4">
             <SectionHeading
-              badge="Proposed Capabilities"
-              title="Services Pending Owner Confirmation"
-              subtitle="The following 8 service areas represent our proposed technical scope under evaluation. Unconfirmed offerings are explicitly demarcated as [PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING]."
+              badge="Engineering Capabilities"
+              title="End-to-End Technology Services & Products"
+              subtitle="Corporate capabilities confirmed by company leadership spanning custom software, web & mobile applications, AI/ML, IoT systems, embedded automation, electronic product development, and practical student internships."
             />
           </div>
 
-          {/* Service Cards Grid (8 Proposed Categories) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Service Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {displayedServices.map((srv) => (
               <div
                 key={srv.id}
@@ -212,12 +230,19 @@ export const NetworksLanding: React.FC = () => {
                   )}
                 </div>
 
-                {/* Unconfirmed / Evaluation Badge */}
-                <div className="pt-3 border-t border-dashed border-gray-200 space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-[10px] font-mono text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                    <span className="truncate">Proposed &middot; Review Pending &middot; [PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING]</span>
-                  </div>
+                {/* Status Badge */}
+                <div className="pt-3 border-t border-gray-100">
+                  {srv.confirmed ? (
+                    <div className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-1 rounded border border-emerald-200">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <span>Confirmed Capability &middot; Active Service</span>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">
+                      <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span className="truncate">Proposed &middot; Review Pending &middot; [PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING]</span>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

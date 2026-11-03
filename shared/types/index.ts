@@ -219,13 +219,21 @@ export interface GeneralContactMessage {
   createdAt: string;
 }
 
-// ZIMO Networks Proposed Service Categories & Project Enquiries (Phase 7)
+// ZIMO Networks Confirmed Service & Product Categories (Phase 7 & Owner Specifications)
 export const NETWORKS_SERVICE_CATEGORIES = [
+  'Custom Software Development',
+  'Software',
   'Website Development',
   'Web Apps',
   'Mobile Apps',
-  'Software',
   'AI/ML',
+  'IoT Systems',
+  'Embedded & Automation Solutions',
+  'Electronic Product Development',
+  'Prototyping & Product Design',
+  'System Integration & Testing',
+  'Deployment & Technical Support',
+  'Technical Internships & Practical Training',
   'Cloud',
   'UI/UX',
   'IT Consulting',

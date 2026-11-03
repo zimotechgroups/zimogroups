@@ -101,7 +101,7 @@ export const Home: React.FC = () => {
 
       {/* 2. PHOTO GALLERY SECTION */}
       <Container size="xl">
-        <section aria-labelledby="gallery-heading" className="space-y-6">
+        <section id="operational-domains-gallery" aria-labelledby="gallery-heading" className="space-y-6">
           <SectionHeading
             badge={homeContent.gallery.sectionBadge}
             title={homeContent.gallery.sectionTitle}

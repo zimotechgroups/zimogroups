@@ -58,11 +58,19 @@ export const JOB_COMPANIES = [
 export const JOB_WORKPLACE_TYPES = ['On-site', 'Hybrid', 'Remote'];
 // ZIMO Networks Proposed Service Categories & Project Enquiries (Phase 7)
 export const NETWORKS_SERVICE_CATEGORIES = [
+    'Custom Software Development',
+    'Software',
     'Website Development',
     'Web Apps',
     'Mobile Apps',
-    'Software',
     'AI/ML',
+    'IoT Systems',
+    'Embedded & Automation Solutions',
+    'Electronic Product Development',
+    'Prototyping & Product Design',
+    'System Integration & Testing',
+    'Deployment & Technical Support',
+    'Technical Internships & Practical Training',
     'Cloud',
     'UI/UX',
     'IT Consulting',

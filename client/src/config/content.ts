@@ -57,11 +57,11 @@ export const homeContent = {
       },
       {
         id: 'gal-2',
-        title: 'Enterprise Telecommunications',
+        title: 'Software, Hardware & IoT Solutions',
         category: 'ZIMO Networks',
-        src: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80',
-        alt: 'High-speed optical network and server switching infrastructure representing technology operations',
-        caption: 'Structured cabling, optical fiber connections, and commercial routing systems.',
+        src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+        alt: 'Advanced technology hardware and microelectronics representing ZIMO Networks solutions',
+        caption: 'End-to-end software, web & mobile applications, AI/ML, IoT systems, embedded automation, and electronic products.',
       },
     ],
   },
@@ -84,11 +84,11 @@ export const homeContent = {
     },
     networks: {
       name: 'ZIMO Networks',
-      badge: 'Technology Division',
+      badge: 'Technology Services & Products',
       description:
-        'Enterprise networking infrastructure, telecommunications deployment, and data connectivity systems.',
+        'A technology services and product-based company delivering end-to-end software, hardware, IoT, embedded systems, and student internship training.',
       servicesOverview:
-        '[OWNER TO CONFIRM: Official scope of confirmed ZIMO Networks structured cabling, leased line routing, and managed IT services]',
+        'End-to-end software and hardware solutions, custom software development, web & mobile apps, AI/ML, IoT systems, embedded automation, electronic products, prototyping, system integration, testing, deployment, and practical industry internships.',
       ctaLabel: 'Explore ZIMO Networks',
       href: '/companies/networks',
     },
@@ -268,14 +268,15 @@ export const companiesOverviewContent = {
     {
       id: 'zimo-networks',
       name: 'ZIMO Networks',
-      roleBadge: 'Technology & Connectivity Division',
+      roleBadge: 'Technology Services & Products Division',
       description:
-        'Enterprise networking infrastructure, telecommunications deployment, and data connectivity solutions engineered for regional organizations.',
+        'A technology services and product-based enterprise delivering end-to-end software, hardware, IoT, embedded systems, and student technical training.',
       state: 'Tamil Nadu, India',
       highlights: [
-        'Commercial structured cabling and optical fiber backbones',
-        'Industrial routing, switching, and redundant gateway configurations',
-        'Services structured transparently with unconfirmed offerings marked for review',
+        'End-to-end software: custom software development, web & mobile applications, AI and ML solutions',
+        'Hardware & IoT: embedded systems, automation solutions, and electronic product development',
+        'Full lifecycle: project development, prototyping, product design, system integration, and testing',
+        'Talent development: hands-on internship opportunities and practical project experience for students',
       ],
       href: '/companies/networks',
       ctaText: 'Visit ZIMO Networks Portal',
@@ -370,39 +371,39 @@ export const estateDivisionContent = {
  */
 export const networksDivisionContent = {
   hero: {
-    badge: 'Technology & Digital Solutions Subsidiary',
+    badge: 'Technology Services & Products Subsidiary',
     title: 'ZIMO Networks',
     subtitle:
-      'Engineering robust digital products, cloud platforms, modern web applications, and enterprise software.',
+      'A technology services and product-based company providing end-to-end software and hardware solutions, IoT systems, embedded automation, electronic products, and practical technical internships.',
     breadcrumb: [
       { label: 'Home', href: '/' },
       { label: 'Our Companies', href: '/companies' },
       { label: 'ZIMO Networks', href: '/companies/networks' },
     ],
     disclaimer:
-      '[NOTE: All services listed below are proposed capabilities under evaluation. ZIMO Networks does not promise prices, timelines, or performance guarantees prior to formal project scoping.]',
+      '[CONFIRMED: Official technology services and product portfolio confirmed by corporate leadership. Project engagements are scoped individually based on verified client specifications.]',
   },
 
   intro: {
-    heading: 'Modern Engineering, Purposeful Architecture',
+    heading: 'High-Quality, Innovative & Customer-Centric Solutions',
     body:
-      'ZIMO Networks is the specialized technology and digital engineering division of ZIMO Groups. We design and build resilient digital products, scalable web platforms, and automated software workflows. In alignment with our strict corporate governance, all proposed service categories are driven through central configuration controls.',
+      'ZIMO Networks is a technology services and product-based company delivering end-to-end software and hardware solutions. Our capabilities include custom software development, web and mobile applications, AI and ML solutions, IoT systems, embedded and automation solutions, electronic product development, and customized technology products. We offer comprehensive project development, prototyping, product design, system integration, testing, deployment, and technical support services. Additionally, we provide internship opportunities, hands-on training, and practical project experience to help students develop industry-relevant technical skills. Our focus is on delivering high-quality, reliable, innovative, and customer-centric solutions for real-world needs.',
     principles: [
       {
+        title: 'End-to-End Solutions (Software & Hardware)',
+        desc: 'Comprehensive execution covering custom software, mobile apps, embedded firmware, IoT architecture, and physical electronic products.',
+      },
+      {
         title: 'Rigorous Type Safety & Code Quality',
-        desc: 'Standardized TypeScript architectures, automated linters, and strict regression test suites across all layers.',
+        desc: 'Standardized TypeScript architectures, automated linters, and strict regression test suites across all application layers.',
       },
       {
-        title: 'Privacy & Security by Design',
-        desc: 'Sliding-window rate limiting, input sanitization, honeypot traps, and encrypted communications.',
+        title: 'Rapid Prototyping & System Integration',
+        desc: 'Seamless product design, hardware-software integration, rigorous testing protocols, and dependable production deployment.',
       },
       {
-        title: 'Transparent Technical Scoping',
-        desc: 'Clear scope boundaries without inflated claims, artificial delivery estimates, or unverified benchmarks.',
-      },
-      {
-        title: 'Continuous Integration & Delivery',
-        desc: 'Reproducible builds, automated accessibility audits, and containerized deployment infrastructure.',
+        title: 'Student Training & Skill Empowerment',
+        desc: 'Structured technical internships, hands-on laboratory training, and practical project experience preparing students for industry careers.',
       },
     ],
   },
@@ -442,19 +443,32 @@ export const networksDivisionContent = {
   ],
 
   /**
-   * Proposed Service Categories (Driven from central configuration):
-   * Each item has an explicit `confirmed: boolean`.
-   * Unconfirmed items are displayed with an owner-review marker in development
-   * or hidden in production according to corporate governance.
-   * NO prices, timelines, or guarantees are promised.
+   * Confirmed Service & Product Capabilities (Driven from central configuration):
+   * Each offering is verified and confirmed by company leadership.
+   * NO prices, timelines, or guarantees are promised prior to formal project scoping.
    */
   services: [
+    {
+      id: 'net-serv-software',
+      title: 'Software',
+      category: 'Enterprise Systems',
+      confirmed: true,
+      isConfirmed: true,
+      summary:
+        'Custom software development and domain-driven backend architectures engineered to solve complex operational challenges.',
+      deliverables: [
+        'Domain-driven backend architectures with relational databases',
+        'Automated business logic, auditing, and ledger workflows',
+        'Enterprise access control (RBAC) and audit trail logging',
+        'Comprehensive unit, integration, and end-to-end test harnesses',
+      ],
+    },
     {
       id: 'net-serv-web-dev',
       title: 'Website Development',
       category: 'Web Platforms',
-      confirmed: false,
-      isConfirmed: false,
+      confirmed: true,
+      isConfirmed: true,
       summary:
         'Custom responsive websites built with contemporary frameworks, accessible semantic markup, and optimal performance.',
       deliverables: [
@@ -463,15 +477,13 @@ export const networksDivisionContent = {
         'Search engine optimization (SEO) & Core Web Vitals performance tuning',
         'Centralized configuration-driven content management',
       ],
-      pendingNote:
-        '[PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING] Proposed capability under evaluation — not an established offering. No prices, timelines, or guarantees promised.',
     },
     {
       id: 'net-serv-web-apps',
       title: 'Web Apps',
       category: 'Cloud Applications',
-      confirmed: false,
-      isConfirmed: false,
+      confirmed: true,
+      isConfirmed: true,
       summary:
         'Interactive, scalable web applications engineered with resilient client-server protocols and robust data management.',
       deliverables: [
@@ -480,15 +492,13 @@ export const networksDivisionContent = {
         'Real-time data visualization, dashboards, and role-based views',
         'Cross-browser automated verification and error boundary fallbacks',
       ],
-      pendingNote:
-        '[PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING] Proposed capability under evaluation — not an established offering. No prices, timelines, or guarantees promised.',
     },
     {
       id: 'net-serv-mobile-apps',
       title: 'Mobile Apps',
       category: 'Mobile Engineering',
-      confirmed: false,
-      isConfirmed: false,
+      confirmed: true,
+      isConfirmed: true,
       summary:
         'Cross-platform mobile applications engineered for consistent performance across Android and iOS operating environments.',
       deliverables: [
@@ -497,32 +507,13 @@ export const networksDivisionContent = {
         'Hardware API integration (biometrics, camera, location services)',
         'App store compliance and packaging workflows',
       ],
-      pendingNote:
-        '[PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING] Proposed capability under evaluation — not an established offering. No prices, timelines, or guarantees promised.',
-    },
-    {
-      id: 'net-serv-software',
-      title: 'Software',
-      category: 'Enterprise Systems',
-      confirmed: false,
-      isConfirmed: false,
-      summary:
-        'Bespoke software solutions and business process automation engineered to resolve operational bottlenecks.',
-      deliverables: [
-        'Domain-driven backend architectures with relational databases',
-        'Automated business logic, auditing, and ledger workflows',
-        'Enterprise access control (RBAC) and audit trail logging',
-        'Comprehensive unit, integration, and end-to-end test harnesses',
-      ],
-      pendingNote:
-        '[PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING] Proposed capability under evaluation — not an established offering. No prices, timelines, or guarantees promised.',
     },
     {
       id: 'net-serv-ai-ml',
       title: 'AI/ML',
       category: 'Data & Intelligence',
-      confirmed: false,
-      isConfirmed: false,
+      confirmed: true,
+      isConfirmed: true,
       summary:
         'Applied machine learning prototypes, natural language processing routines, and structured data analysis models.',
       deliverables: [
@@ -531,15 +522,103 @@ export const networksDivisionContent = {
         'Large Language Model (LLM) orchestration and prompt safeguards',
         'Model evaluation metrics, bias audits, and guardrail constraints',
       ],
-      pendingNote:
-        '[PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING] Proposed capability under evaluation — not an established offering. No prices, timelines, or guarantees promised.',
+    },
+    {
+      id: 'net-serv-iot',
+      title: 'IoT Systems',
+      category: 'Connected Hardware',
+      confirmed: true,
+      isConfirmed: true,
+      summary:
+        'End-to-end Internet of Things (IoT) systems connecting smart sensors, edge microcontrollers, and cloud telemetry.',
+      deliverables: [
+        'Sensor telemetry buffering and edge data ingestion',
+        'Industrial IoT gateway configurations and MQTT messaging',
+        'Real-time monitoring dashboards with threshold anomaly alerts',
+        'Device provisioning, security certificates, and OTA updates',
+      ],
+    },
+    {
+      id: 'net-serv-embedded',
+      title: 'Embedded & Automation Solutions',
+      category: 'Hardware Automation',
+      confirmed: true,
+      isConfirmed: true,
+      summary:
+        'Embedded microcontroller engineering, industrial automation, and sensor-actuator control systems for smart operations.',
+      deliverables: [
+        'Microcontroller firmware development (ARM, ESP32, STM32)',
+        'Industrial PLC interfacing, sensor arrays, and relay control',
+        'Real-time operating system (RTOS) and bare-metal programming',
+        'Environmental stress and electrical safety verification',
+      ],
+    },
+    {
+      id: 'net-serv-electronic-products',
+      title: 'Electronic Product Development',
+      category: 'Product Engineering',
+      confirmed: true,
+      isConfirmed: true,
+      summary:
+        'Customized electronic product engineering from schematic capture and PCB layout to physical prototyping and enclosures.',
+      deliverables: [
+        'Custom schematic design, component sourcing, and BOM optimization',
+        'Multi-layer PCB layout, signal routing, and DFM compliance',
+        'Physical rapid prototyping, 3D CAD modeling, and enclosures',
+        'Functional verification, safety pre-testing, and pilot manufacturing',
+      ],
+    },
+    {
+      id: 'net-serv-prototyping',
+      title: 'Prototyping & Product Design',
+      category: 'Design & Prototyping',
+      confirmed: true,
+      isConfirmed: true,
+      summary:
+        'Rapid proof-of-concept prototyping, user-centered product design, and ergonomic packaging for digital and physical tech products.',
+      deliverables: [
+        'High-fidelity clickable digital prototypes and UX interaction flows',
+        'Hardware proof-of-concept breadboarding and functional prototypes',
+        'Design token architectures and scalable component design systems',
+        'Iterative user testing, ergonomic validation, and design refinement',
+      ],
+    },
+    {
+      id: 'net-serv-integration',
+      title: 'System Integration & Testing',
+      category: 'Lifecycle Engineering',
+      confirmed: true,
+      isConfirmed: true,
+      summary:
+        'Bridging hardware, firmware, and software into cohesive systems with rigorous automated testing and quality assurance.',
+      deliverables: [
+        'Hardware-software co-verification and end-to-end system validation',
+        'API contract testing, protocol conformance, and stress testing',
+        'Automated regression test suites and CI/CD quality gates',
+        'Performance benchmarking, fault injection, and failover validation',
+      ],
+    },
+    {
+      id: 'net-serv-support',
+      title: 'Deployment & Technical Support',
+      category: 'Operational Services',
+      confirmed: true,
+      isConfirmed: true,
+      summary:
+        'Smooth production rollout, cloud deployment, and continuous technical support ensuring high reliability and uptime.',
+      deliverables: [
+        'Production containerization and cloud infrastructure provisioning',
+        'Live deployment coordination with rollback safeguards',
+        'Monitoring, diagnostic logging, and incident response procedures',
+        'Ongoing maintenance, security patch updates, and technical support',
+      ],
     },
     {
       id: 'net-serv-cloud',
       title: 'Cloud',
       category: 'Cloud & Infrastructure',
-      confirmed: false,
-      isConfirmed: false,
+      confirmed: true,
+      isConfirmed: true,
       summary:
         'Cloud infrastructure provisioning, containerized deployment pipelines, and continuous monitoring environments.',
       deliverables: [
@@ -548,15 +627,13 @@ export const networksDivisionContent = {
         'Automated SSL/TLS certificate lifecycle and edge CDN management',
         'Server health diagnostics, uptime logging, and load threshold alerts',
       ],
-      pendingNote:
-        '[PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING] Proposed capability under evaluation — not an established offering. No prices, timelines, or guarantees promised.',
     },
     {
       id: 'net-serv-ui-ux',
       title: 'UI/UX',
       category: 'Design Systems',
-      confirmed: false,
-      isConfirmed: false,
+      confirmed: true,
+      isConfirmed: true,
       summary:
         'User research, information architecture, structured design token systems, and interactive clickable wireframes.',
       deliverables: [
@@ -565,15 +642,13 @@ export const networksDivisionContent = {
         'High-fidelity interactive prototypes in Figma',
         'Inclusive design testing across low-contrast and assistive viewports',
       ],
-      pendingNote:
-        '[PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING] Proposed capability under evaluation — not an established offering. No prices, timelines, or guarantees promised.',
     },
     {
       id: 'net-serv-it-consulting',
       title: 'IT Consulting',
       category: 'Technical Advisory',
-      confirmed: false,
-      isConfirmed: false,
+      confirmed: true,
+      isConfirmed: true,
       summary:
         'Independent technology stack evaluations, codebase health assessments, and legacy software modernization roadmaps.',
       deliverables: [
@@ -582,8 +657,21 @@ export const networksDivisionContent = {
         'Software security and dependency vulnerability scanning',
         'Engineering process documentation and team enablement guidelines',
       ],
-      pendingNote:
-        '[PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING] Proposed capability under evaluation — not an established offering. No prices, timelines, or guarantees promised.',
+    },
+    {
+      id: 'net-serv-internships',
+      title: 'Technical Internships & Practical Training',
+      category: 'Education & Talent Development',
+      confirmed: true,
+      isConfirmed: true,
+      summary:
+        'Hands-on training, structured internships, and practical project experience helping students build industry-relevant technical skills.',
+      deliverables: [
+        'Direct exposure to active software, hardware, and IoT engineering projects',
+        'Mentorship from senior engineers on disciplined engineering practices',
+        'Practical skills in coding, circuit design, embedded debugging, and testing',
+        'Recognized internship completion certifications and portfolio guidance',
+      ],
     },
   ],
 
@@ -643,9 +731,9 @@ export const networksDivisionContent = {
    * Careers & Internships Call to Action
    */
   careersCta: {
-    heading: 'Build the Future of Digital Infrastructure',
+    heading: 'Student Internships & Technical Careers',
     description:
-      'ZIMO Networks is seeking curious engineers, full-stack developers, and engineering interns eager to practice disciplined software craftsmanship.',
+      'We provide internship opportunities, hands-on training, and practical project experience to help students develop industry-relevant technical skills across software, IoT, and embedded systems.',
     ctaLabel: 'View Technical Openings & Internships',
     href: '/careers',
   },

@@ -51,7 +51,7 @@ export const SITE_CONFIG = {
       href: '/companies',
       children: [
         { label: 'ZIMO Estate', href: '/estate', note: 'Serving Viluppuram, Panruti & Cuddalore' },
-        { label: 'ZIMO Networks', href: '/networks', note: 'Infrastructure & Connectivity Solutions' }
+        { label: 'ZIMO Networks', href: '/networks', note: 'Software, Hardware & IoT Solutions' }
       ]
     },
     { label: 'Properties', href: '/properties' },
@@ -84,20 +84,28 @@ export const SITE_CONFIG = {
     },
     networks: {
       name: 'ZIMO Networks',
-      shortDescription: 'Enterprise networking, telecommunication infrastructure, and connectivity systems division of ZIMO Groups.',
-      overview: '[OWNER TO CONFIRM: Official ZIMO Networks Corporate Overview]',
+      shortDescription: 'A technology services and product-based company delivering end-to-end software, hardware, IoT, embedded systems, and technical training solutions.',
+      overview: 'ZIMO Networks is a technology services and product-based company providing end-to-end software and hardware solutions, including custom software development, web and mobile applications, AI and ML solutions, IoT systems, embedded and automation solutions, electronic product development, and customized technology products. We also offer project development, prototyping, product design, system integration, testing, deployment, and technical support services. Additionally, we provide internship opportunities, hands-on training, and practical project experience to help students develop industry-relevant technical skills. Our focus is on delivering high-quality, reliable, innovative, and customer-centric solutions for real-world needs.',
       coreOfferings: [
         {
-          title: 'Enterprise Connectivity',
-          description: '[OWNER TO CONFIRM: Enterprise connectivity service specifications]'
+          title: 'Custom Software & Mobile Applications',
+          description: 'End-to-end custom software development, responsive web applications, and iOS/Android mobile apps engineered for reliability and scalability.'
         },
         {
-          title: 'Network Infrastructure Deployment',
-          description: '[OWNER TO CONFIRM: Infrastructure and hardware deployment specifications]'
+          title: 'AI, ML & Cloud Solutions',
+          description: 'Practical artificial intelligence, machine learning pipelines, and cloud platform architecture addressing real-world operational challenges.'
         },
         {
-          title: 'Managed IT & Network Maintenance',
-          description: '[OWNER TO CONFIRM: SLA terms and managed network support specifications]'
+          title: 'IoT, Embedded & Automation Systems',
+          description: 'Connected IoT systems, embedded microcontroller engineering, industrial automation, and custom electronic product prototyping.'
+        },
+        {
+          title: 'Product Design & System Integration',
+          description: 'Full lifecycle engineering spanning rapid prototyping, hardware-software integration, rigorous testing, and continuous technical support.'
+        },
+        {
+          title: 'Internships & Practical Project Training',
+          description: 'Hands-on technical internships and industry-relevant project experience empowering students with practical engineering skills.'
         }
       ]
     }

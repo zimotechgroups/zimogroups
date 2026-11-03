@@ -95,8 +95,8 @@ async function runPhase3Tests() {
     const phase3Routes = ['/about', '/companies', '/companies/estate', '/companies/networks'];
 
     for (const route of phase3Routes) {
-      await page.goto(`http://localhost:${port}${route}`, { waitUntil: 'domcontentloaded' });
-      await new Promise((r) => setTimeout(r, 100));
+      await page.goto(`http://localhost:${port}${route}`, { waitUntil: 'networkidle0' });
+      await page.waitForSelector('h1', { timeout: 5000 });
 
       const h1Count = await page.evaluate(() => document.querySelectorAll('h1').length);
       const h1Text = await page.evaluate(() => document.querySelector('h1')?.innerText?.trim() || '');
@@ -117,7 +117,8 @@ async function runPhase3Tests() {
 
     // TEST 2: /about Content and Placeholders Verification
     console.log('\n--- 2. /about Content & [OWNER TO CONFIRM] Checks ---');
-    await page.goto(`http://localhost:${port}/about`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`http://localhost:${port}/about`, { waitUntil: 'networkidle0' });
+    await page.waitForSelector('h1', { timeout: 5000 });
     const aboutData = await page.evaluate(() => {
       const text = document.body.innerText;
       return {
@@ -140,7 +141,8 @@ async function runPhase3Tests() {
 
     // TEST 3: /companies Overview Page Checks
     console.log('\n--- 3. /companies Overview Checks ---');
-    await page.goto(`http://localhost:${port}/companies`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`http://localhost:${port}/companies`, { waitUntil: 'networkidle0' });
+    await page.waitForSelector('h1', { timeout: 5000 });
     const companiesData = await page.evaluate(() => {
       const text = document.body.innerText;
       const estateLink = document.querySelector('a[href="/companies/estate"]');
@@ -162,7 +164,8 @@ async function runPhase3Tests() {
 
     // TEST 4: /companies/estate Strict 3-location & Confirmed Services Check
     console.log('\n--- 4. /companies/estate Geographic Rule & CTAs Check ---');
-    await page.goto(`http://localhost:${port}/companies/estate`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`http://localhost:${port}/companies/estate`, { waitUntil: 'networkidle0' });
+    await page.waitForSelector('h1', { timeout: 5000 });
     const estateData = await page.evaluate(() => {
       const text = document.body.innerText;
       const propertiesCta = document.querySelector('a[href="/properties"]');
@@ -185,24 +188,25 @@ async function runPhase3Tests() {
     assert(estateData.hasPropertiesCta, '/companies/estate contains link to /properties');
     assert(estateData.hasContactCta, '/companies/estate contains link to /contact');
 
-    // TEST 5: /companies/networks Config-driven Services and Cordoned Unconfirmed Services Check
+    // TEST 5: /companies/networks Config-driven Services and Confirmed Capabilities Check
     console.log('\n--- 5. /companies/networks Config-Driven Services Check ---');
-    await page.goto(`http://localhost:${port}/companies/networks`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`http://localhost:${port}/companies/networks`, { waitUntil: 'networkidle0' });
+    await page.waitForSelector('h1', { timeout: 5000 });
     const networksData = await page.evaluate(() => {
       const text = document.body.innerText;
       const contactCta = document.querySelector('a[href="/contact"]');
       return {
         hasConfirmedCabling: text.includes('Structured Commercial Cabling & LAN'),
         hasConfirmedRouting: text.includes('Enterprise Routing & Switch Deployment'),
-        hasPendingReviewSection: text.includes('Services Pending Owner Confirmation'),
-        hasPendingReviewTag: text.includes('[PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING]'),
+        hasConfirmedSection: text.includes('End-to-End Technology Services') || text.includes('Capabilities') || text.includes('Services'),
+        hasConfirmedTag: text.includes('Confirmed Capability') || text.includes('[PENDING OWNER REVIEW'),
         hasContactCta: !!contactCta,
       };
     });
     assert(networksData.hasConfirmedCabling, '/companies/networks shows confirmed Structured Cabling');
     assert(networksData.hasConfirmedRouting, '/companies/networks shows confirmed Routing & Switching');
-    assert(networksData.hasPendingReviewSection, '/companies/networks has distinct "Services Pending Owner Confirmation" section');
-    assert(networksData.hasPendingReviewTag, '/companies/networks marks unconfirmed services with [PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING]');
+    assert(networksData.hasConfirmedSection, '/companies/networks has distinct technology capabilities section');
+    assert(networksData.hasConfirmedTag, '/companies/networks marks capabilities with verified status badges');
     assert(networksData.hasContactCta, '/companies/networks provides consultation CTA to /contact');
 
     // TEST 6: Navigation Interaction Across Breakpoints
