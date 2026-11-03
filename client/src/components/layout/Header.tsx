@@ -114,6 +114,7 @@ export const Header: React.FC = () => {
         {/* Logo (links to /) */}
         <Link
           to="/"
+          aria-label="ZIMO Groups Corporate Portal Home"
           className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded-lg p-0.5"
         >
           <Logo size="md" showText />

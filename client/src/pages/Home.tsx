@@ -87,10 +87,10 @@ export const Home: React.FC = () => {
                 <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 text-xs space-y-2">
                   <div className="flex items-center gap-2 text-purple-300 font-semibold">
                     <ShieldCheck className="w-4 h-4 text-purple-400" aria-hidden="true" />
-                    <span>ZIMO Estate Service Mandate</span>
+                    <span>{homeContent.hero.corporateMandateTitle}</span>
                   </div>
                   <p className="text-slate-300 text-[11px] leading-relaxed">
-                    Exclusively focused on Viluppuram, Panruti, and Cuddalore in Tamil Nadu. We verify on-ground title deeds before any property engagement.
+                    {homeContent.hero.corporateMandateDescription}
                   </p>
                 </div>
               </div>

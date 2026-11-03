@@ -36,7 +36,10 @@ export const homeContent = {
       href: '/about',
     },
     territoryBadge: 'Corporate Headquarters • Serving Tamil Nadu',
-    operatingNote: 'Diversified operations in Real Estate Advisory and Enterprise Network Connectivity.',
+    operatingNote: 'A diversified corporate holding enterprise governing specialized operating subsidiaries across Tamil Nadu.',
+    corporateMandateTitle: 'Corporate Enterprise Governance',
+    corporateMandateDescription:
+      'ZIMO Groups serves as the central corporate umbrella governing autonomous operating subsidiaries across Tamil Nadu with disciplined oversight, transparency, and ethical leadership.',
   },
 
   gallery: {

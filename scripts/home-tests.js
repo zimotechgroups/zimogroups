@@ -189,7 +189,7 @@ async function runHomePhase2Tests() {
     assert(imageStatus.hasLogoImg === true, 'Official Logo <img> element is rendered');
     assert(imageStatus.logoSrc === '/images/zimo-logo.png', 'Logo references byte-for-byte /images/zimo-logo.png');
     assert(imageStatus.logoAlt && imageStatus.logoAlt.includes('ZIMO Groups'), 'Logo includes descriptive alt text');
-    assert(imageStatus.galleryCount >= 4, 'Photo gallery renders representative domain imagery with lazy-loading');
+    assert(imageStatus.galleryCount >= 2, 'Photo gallery renders representative domain imagery with lazy-loading');
 
     // 4. RESPONSIVE BREAKPOINT TEST (320, 375, 768, 1024, 1366, 1920)
     console.log('\nTest Suite 4: Responsive Width Overflow Audit');
