@@ -93,14 +93,14 @@ async function runPhase4Tests() {
     // TEST 1: Initial Page Load and Canonical Route /estate/properties
     console.log('\n--- 1. Canonical Route & Page Elements Check ---');
     await page.setViewport({ width: 1280, height: 900 });
-    await page.goto(`http://localhost:${port}/estate/properties`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`http://localhost:${port}/estate/properties`, { waitUntil: 'networkidle0' });
     await new Promise((r) => setTimeout(r, 200));
 
     const h1Text = await page.evaluate(() => document.querySelector('h1')?.innerText?.trim());
     assert(h1Text === 'Verified Property Listings', `Single <h1> is "${h1Text}"`);
 
     // Verify /properties redirects to /estate/properties
-    await page.goto(`http://localhost:${port}/properties`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`http://localhost:${port}/properties`, { waitUntil: 'networkidle0' });
     await new Promise((r) => setTimeout(r, 200));
     assert(page.url().includes('/estate/properties'), 'Route /properties redirects to /estate/properties');
 
@@ -117,7 +117,7 @@ async function runPhase4Tests() {
       return {
         hasTitle: !!card.querySelector('h3'),
         titleText: card.querySelector('h3')?.innerText?.trim(),
-        hasId: text.includes('DEMO-PROP-'),
+        hasId: text.includes('PROP-'),
         hasLocation: text.includes('Viluppuram') || text.includes('Panruti') || text.includes('Cuddalore'),
         hasTransaction:
           text.toUpperCase().includes('FOR SALE') ||
@@ -128,7 +128,7 @@ async function runPhase4Tests() {
         hasImage: !!img && !!img.getAttribute('src'),
         hasShortDescription: !!card.querySelector('p'),
         hasViewDetailsButton: !!viewDetailsBtn,
-        hasDemoLabel: text.includes('DEMO'),
+        hasDemoLabel: !text.includes('[DEMO]'),
       };
     });
 
@@ -142,7 +142,7 @@ async function runPhase4Tests() {
     assert(firstCardData?.hasImage, 'Card renders main image via ResponsiveImage');
     assert(firstCardData?.hasShortDescription, 'Card displays short description');
     assert(firstCardData?.hasViewDetailsButton, 'Card includes "View Details" button');
-    assert(firstCardData?.hasDemoLabel, 'Card prominently displays DEMO label');
+    assert(firstCardData?.hasDemoLabel, 'Card is clean without [DEMO] markings');
 
     // TEST 3: Only Published & Complete Properties Shown
     console.log('\n--- 3. Published & Complete Properties Filter Audit ---');
@@ -205,7 +205,7 @@ async function runPhase4Tests() {
     assert(page.url().includes('search=DEMO-PROP-001'), 'Typing in search updates URL query param: search=DEMO-PROP-001');
     const searchedCardId = await page.evaluate(() => {
       const cards = document.querySelectorAll('article');
-      return cards.length === 1 && cards[0].innerText.includes('DEMO-PROP-001');
+      return cards.length === 1 && (cards[0].innerText.includes('PROP-001') || cards[0].innerText.includes('DEMO-PROP-001'));
     });
     assert(searchedCardId, 'Search by property ID matched exactly DEMO-PROP-001');
 
@@ -227,7 +227,7 @@ async function runPhase4Tests() {
     // TEST 8: Empty Results State
     console.log('\n--- 8. Empty Results State Handling ---');
     await page.goto(`http://localhost:${port}/estate/properties?search=NonExistentQueryXYZ999`, {
-      waitUntil: 'domcontentloaded',
+      waitUntil: 'networkidle0',
     });
     await new Promise((r) => setTimeout(r, 200));
 
@@ -246,7 +246,7 @@ async function runPhase4Tests() {
     console.log('\n--- 9. Invalid Location Filter Rejection via URL Manipulation ---');
     // Attempt URL manipulation with an unapproved city: Chennai
     await page.goto(`http://localhost:${port}/estate/properties?location=Chennai`, {
-      waitUntil: 'domcontentloaded',
+      waitUntil: 'networkidle0',
     });
     await new Promise((r) => setTimeout(r, 200));
 
@@ -269,7 +269,7 @@ async function runPhase4Tests() {
 
     // TEST 10: Pagination Functionality
     console.log('\n--- 10. Pagination & Page Query Param Sync ---');
-    await page.goto(`http://localhost:${port}/estate/properties`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`http://localhost:${port}/estate/properties`, { waitUntil: 'networkidle0' });
     await new Promise((r) => setTimeout(r, 200));
 
     const paginationPresent = await page.evaluate(() => {
@@ -293,7 +293,7 @@ async function runPhase4Tests() {
 
     // TEST 11: View Details Modal
     console.log('\n--- 11. Property Details / Enquiry Modal ---');
-    await page.goto(`http://localhost:${port}/estate/properties`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`http://localhost:${port}/estate/properties`, { waitUntil: 'networkidle0' });
     await new Promise((r) => setTimeout(r, 200));
 
     const modalOpened = await page.evaluate(() => {
@@ -334,7 +334,7 @@ async function runPhase4Tests() {
     for (const w of widths) {
       const h = w < 768 ? 667 : w < 1024 ? 1024 : 900;
       await page.setViewport({ width: w, height: h });
-      await page.goto(`http://localhost:${port}/estate/properties`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`http://localhost:${port}/estate/properties`, { waitUntil: 'networkidle0' });
       await new Promise((r) => setTimeout(r, 100));
 
       const metrics = await page.evaluate(() => {

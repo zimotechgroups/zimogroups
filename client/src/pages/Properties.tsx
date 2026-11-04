@@ -235,11 +235,6 @@ export const Properties: React.FC = () => {
               (Tamil Nadu, India)
             </span>
           </div>
-
-          <div className="text-[11px] text-slate-500 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-amber-400" aria-hidden="true" />
-            <span>All property records currently displayed are labeled DEMO</span>
-          </div>
         </div>
       </div>
 

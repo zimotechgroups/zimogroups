@@ -5,7 +5,6 @@ import {
   Terminal,
   Cpu,
   CheckCircle2,
-  AlertTriangle,
   ArrowRight,
   Workflow,
   Layers,
@@ -101,14 +100,6 @@ export const NetworksLanding: React.FC = () => {
         }
       />
 
-      {/* Corporate Capability Confirmation Banner */}
-      <div id="networks-banner" className="bg-emerald-50 border-y border-emerald-200 px-4 py-3 text-xs text-emerald-900">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
-          <span>{networksDivisionContent.hero.disclaimer}</span>
-        </div>
-      </div>
-
       {/* 2. Company Introduction & Principles */}
       <Section id="networks-intro" spacing="md">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -142,21 +133,21 @@ export const NetworksLanding: React.FC = () => {
                 aspectRatio="video"
                 className="w-full h-full object-cover"
               />
-              <div className="p-3 bg-white border-t border-gray-100 text-[11px] text-gray-500 italic">
-                Representative technology infrastructure &middot; Not depicting private proprietary client assets.
+              <div className="p-3 bg-white border-t border-gray-100 text-[11px] text-gray-500">
+                Enterprise network infrastructure and digital technology systems.
               </div>
             </div>
           </div>
         </div>
       </Section>
 
-      {/* Confirmed Active Infrastructure Services */}
+      {/* Network Infrastructure Services */}
       <Section id="confirmed-services" bg="white" spacing="md">
         <div className="space-y-6">
           <SectionHeading
             badge="Established Infrastructure"
-            title="Confirmed Network Infrastructure Services"
-            subtitle="Fully scoped, verified, and operational networking services delivered by ZIMO Networks."
+            title="Network Infrastructure & Enterprise Services"
+            subtitle="Specialized networking and infrastructure services engineered for optimal performance and security."
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {networksDivisionContent.confirmedInfrastructureServices.map((srv) => (
@@ -187,7 +178,7 @@ export const NetworksLanding: React.FC = () => {
             <SectionHeading
               badge="Engineering Capabilities"
               title="End-to-End Technology Services & Products"
-              subtitle="Corporate capabilities confirmed by company leadership spanning custom software, web & mobile applications, AI/ML, IoT systems, embedded automation, electronic product development, and practical student internships."
+              subtitle="Comprehensive capabilities spanning custom software development, web & mobile applications, AI/ML, IoT systems, embedded automation, electronic product development, and practical student internships."
             />
           </div>
 
@@ -229,33 +220,17 @@ export const NetworksLanding: React.FC = () => {
                     </div>
                   )}
                 </div>
-
-                {/* Status Badge */}
-                <div className="pt-3 border-t border-gray-100">
-                  {srv.confirmed ? (
-                    <div className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-1 rounded border border-emerald-200">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Confirmed Capability &middot; Active Service</span>
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">
-                      <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span className="truncate">Proposed &middot; Review Pending &middot; [PENDING OWNER REVIEW - NOT AN ESTABLISHED OFFERING]</span>
-                    </div>
-                  )}
-                </div>
               </div>
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white rounded-xl border border-gray-200 text-xs text-gray-600">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 bg-white rounded-xl border border-gray-200 text-xs text-gray-600">
             <p>
-              <strong>Anti-Fabrication Notice:</strong> ZIMO Networks does not publish invented testimonials, client logos,
-              or artificial case studies. All preliminary project feasibility is determined on direct requirements.
+              Looking to build high-quality, reliable, and innovative technology solutions? Connect with our team to initiate project scoping.
             </p>
             <Link to="/contact">
               <Button variant="ghost" size="sm" className="whitespace-nowrap">
-                Contact Secretariat &rarr;
+                Contact Our Team &rarr;
               </Button>
             </Link>
           </div>

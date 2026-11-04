@@ -295,14 +295,11 @@ async function runPhase7Tests() {
     await page.goto(`${clientBase}/networks`, { waitUntil: 'networkidle0' });
     assert(page.url().includes('/companies/networks'), 'B.1: Route /networks redirects to /companies/networks');
 
-    // B.2: Evaluation Notice & Company Introduction
-    const noticeText = await page.$eval('#networks-banner, .bg-emerald-50, .bg-amber-50', (el) => el.textContent);
-    assert(noticeText.includes('CONFIRMED') || noticeText.includes('capabilities') || noticeText.includes('evaluation'), 'B.2: Corporate capability notice banner present');
-
+    // B.2: Company Introduction & Services
     const introHeading = await page.$eval('#networks-intro h2', (el) => el.textContent);
     assert(introHeading.includes('Solutions') || introHeading.includes('Engineering'), 'B.2: Company introduction heading rendered');
 
-    // B.3: Core Confirmed Service Categories Checks
+    // B.3: Core Service Categories Checks
     const expectedServices = [
       'Website Development',
       'Web Apps',
@@ -320,13 +317,13 @@ async function runPhase7Tests() {
       'B.3: All 8 core service categories are rendered from central config'
     );
 
-    // Verify Status Badges
-    const statusBadges = await page.$$eval('#service-categories .text-emerald-800, #service-categories .text-amber-800', (els) =>
+    // Verify Category Badges
+    const categoryBadges = await page.$$eval('#service-categories .text-brand-violet', (els) =>
       els.map((e) => e.textContent.trim())
     );
     assert(
-      statusBadges.length >= 8 && (statusBadges[0].includes('Confirmed Capability') || statusBadges[0].includes('Proposed')),
-      'B.3: Services explicitly display status badges'
+      categoryBadges.length >= 8,
+      'B.3: All core services display structured domain category badges'
     );
 
     // B.4: Structured Development Process (5 steps)

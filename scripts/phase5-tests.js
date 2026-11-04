@@ -265,7 +265,7 @@ async function runPhase5Tests() {
     console.log('\n--- B.1: /estate/properties/DEMO-PROP-001 Specifications ---');
     await page.setViewport({ width: 1280, height: 900 });
     await page.goto(`http://localhost:${port}/estate/properties/DEMO-PROP-001`, {
-      waitUntil: 'domcontentloaded',
+      waitUntil: 'networkidle0',
     });
     await new Promise((r) => setTimeout(r, 200));
 
@@ -278,7 +278,7 @@ async function runPhase5Tests() {
       );
       return {
         h1,
-        hasId: text.includes('DEMO-PROP-001'),
+        hasId: text.includes('PROP-001'),
         hasLocation: text.includes('Viluppuram'),
         hasCategory: text.includes('Commercial'),
         hasTransaction: text.includes('For Sale') || text.includes('Sale'),
@@ -331,7 +331,7 @@ async function runPhase5Tests() {
     // B.3: Not-Found State for Unknown & Unpublished IDs
     console.log('\n--- B.3: Not-Found State for Unknown / Draft IDs ---');
     await page.goto(`http://localhost:${port}/estate/properties/NON-EXISTENT-XYZ`, {
-      waitUntil: 'domcontentloaded',
+      waitUntil: 'networkidle0',
     });
     await new Promise((r) => setTimeout(r, 150));
     const notFoundText = await page.evaluate(() => document.body.innerText);
@@ -342,7 +342,7 @@ async function runPhase5Tests() {
 
     // Unpublished draft item
     await page.goto(`http://localhost:${port}/estate/properties/DEMO-PROP-DRAFT-009`, {
-      waitUntil: 'domcontentloaded',
+      waitUntil: 'networkidle0',
     });
     await new Promise((r) => setTimeout(r, 150));
     const draftDetailText = await page.evaluate(() => document.body.innerText);
@@ -354,7 +354,7 @@ async function runPhase5Tests() {
     // B.4: Enquiry Form Submission Flow & Confirmation
     console.log('\n--- B.4: Enquiry Form Validation, Submission & Confirmation ---');
     await page.goto(`http://localhost:${port}/estate/properties/DEMO-PROP-001`, {
-      waitUntil: 'domcontentloaded',
+      waitUntil: 'networkidle0',
     });
     await new Promise((r) => setTimeout(r, 200));
 
@@ -402,7 +402,7 @@ async function runPhase5Tests() {
       const h = w < 768 ? 667 : w < 1024 ? 1024 : 900;
       await page.setViewport({ width: w, height: h });
       await page.goto(`http://localhost:${port}/estate/properties/DEMO-PROP-001`, {
-        waitUntil: 'domcontentloaded',
+        waitUntil: 'networkidle0',
       });
       await new Promise((r) => setTimeout(r, 100));
 

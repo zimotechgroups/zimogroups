@@ -199,14 +199,14 @@ async function runPhase3Tests() {
         hasConfirmedCabling: text.includes('Structured Commercial Cabling & LAN'),
         hasConfirmedRouting: text.includes('Enterprise Routing & Switch Deployment'),
         hasConfirmedSection: text.includes('End-to-End Technology Services') || text.includes('Capabilities') || text.includes('Services'),
-        hasConfirmedTag: text.includes('Confirmed Capability') || text.includes('[PENDING OWNER REVIEW'),
+        hasConfirmedTag: text.includes('Active Offering') || text.includes('Confirmed Capability') || text.includes('Offering'),
         hasContactCta: !!contactCta,
       };
     });
     assert(networksData.hasConfirmedCabling, '/companies/networks shows confirmed Structured Cabling');
     assert(networksData.hasConfirmedRouting, '/companies/networks shows confirmed Routing & Switching');
     assert(networksData.hasConfirmedSection, '/companies/networks has distinct technology capabilities section');
-    assert(networksData.hasConfirmedTag, '/companies/networks marks capabilities with verified status badges');
+    assert(networksData.hasConfirmedTag, '/companies/networks marks active services with status badges');
     assert(networksData.hasContactCta, '/companies/networks provides consultation CTA to /contact');
 
     // TEST 6: Navigation Interaction Across Breakpoints

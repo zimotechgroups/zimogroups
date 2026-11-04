@@ -57,13 +57,6 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
             >
               For {property.transactionType}
             </span>
-
-            {/* DEMO Tag */}
-            {property.isDemo && (
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-amber-950 shadow-xs">
-                DEMO
-              </span>
-            )}
           </div>
 
           {/* Location Badge bottom overlay */}
@@ -74,7 +67,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
 
           {/* Property ID badge top right */}
           <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-slate-700 text-[10px] font-mono font-semibold px-2 py-0.5 rounded border border-slate-200 shadow-xs">
-            {property.id}
+            {property.id.replace(/^DEMO-/, '')}
           </div>
         </div>
 
@@ -157,7 +150,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
       {/* Card Footer: View Details Button */}
       <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-slate-100 flex items-center justify-between gap-3">
         <span className="text-[11px] text-slate-400 font-mono">
-          ID: {property.id}
+          ID: {property.id.replace(/^DEMO-/, '')}
         </span>
         {onViewDetails ? (
           <Button

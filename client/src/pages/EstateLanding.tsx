@@ -122,14 +122,6 @@ export const EstateLanding: React.FC = () => {
               </div>
             ))}
           </div>
-
-          {/* Unconfirmed Scope Placeholder */}
-          <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700">
-            <span className="font-semibold block mb-0.5">Pending Service Expansions:</span>
-            <p className="italic text-[11px] leading-relaxed">
-              {estateDivisionContent.services.unconfirmedNotice}
-            </p>
-          </div>
         </div>
       </Section>
 

@@ -293,8 +293,7 @@ export const ProjectEnquiryForm: React.FC<ProjectEnquiryFormProps> = ({
             />
             <label htmlFor="project-consent" className="ml-3 block text-xs text-gray-600 leading-relaxed">
               I consent to ZIMO Networks collecting and processing my contact details and technical specifications
-              strictly for preliminary engineering review. I acknowledge that all proposed capabilities are evaluated
-              on technical feasibility and no delivery dates or costs are guaranteed prior to formal contract signing.{' '}
+              strictly for project scoping and engineering review.{' '}
               <span className="text-red-500">*</span>
             </label>
           </div>

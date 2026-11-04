@@ -80,7 +80,7 @@ export const PropertyFilters: React.FC<PropertyFiltersProps> = ({
               type="text"
               value={filters.search || ''}
               onChange={(e) => onFilterChange({ search: e.target.value, page: 1 })}
-              placeholder="Search by title, property ID (e.g. DEMO-PROP-001)..."
+              placeholder="Search by title, property ID (e.g. PROP-001)..."
               className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-xs sm:text-sm text-brand-charcoal-dark focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-violet focus:border-transparent transition-colors"
             />
             {filters.search && (

@@ -160,7 +160,7 @@ export const PropertyDetail: React.FC = () => {
           { label: 'Our Companies', href: '/companies' },
           { label: 'ZIMO Estate', href: '/companies/estate' },
           { label: 'Property Listings', href: '/estate/properties' },
-          { label: property.id, href: `/estate/properties/${property.id}` },
+          { label: property.id.replace(/^DEMO-/, ''), href: `/estate/properties/${property.id}` },
         ]}
         actions={
           <div className="flex items-center gap-3">
@@ -212,12 +212,6 @@ export const PropertyDetail: React.FC = () => {
                 <MapPin className="w-3.5 h-3.5" />
                 <span>{property.location}, Tamil Nadu</span>
               </span>
-
-              {property.isDemo && (
-                <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-400 text-amber-950">
-                  DEMO RECORD
-                </span>
-              )}
             </div>
 
             {/* 3. Comprehensive Description */}
@@ -263,7 +257,7 @@ export const PropertyDetail: React.FC = () => {
             <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-card space-y-6">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <span className="text-xs font-mono font-semibold text-slate-500">
-                  ID: {property.id}
+                  ID: {property.id.replace(/^DEMO-/, '')}
                 </span>
                 <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">
                   Verified Active
