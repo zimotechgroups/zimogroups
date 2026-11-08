@@ -32,6 +32,19 @@ export const PROPERTY_LIFECYCLE_STATUSES = [
     'Rented',
     'Leased',
 ];
+// Land Layout Names
+export const LAND_LAYOUT_NAMES = [
+    'Senthoor Garden',
+    'Sri Vijayashakthi Nagar',
+    'Om Sakthi Nagar',
+];
+// Land Availability Statuses
+export const LAND_AVAILABILITY_STATUSES = [
+    'Available',
+    'Sold',
+    'Pending Verification',
+    'Unpublished',
+];
 // Admin Roles & Auth (Phase 6 & 11)
 export const USER_ROLES = [
     'superadmin',

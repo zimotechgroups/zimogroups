@@ -415,3 +415,80 @@ export interface HROverviewMetrics {
   }>;
 }
 
+// =========================================================================
+// ZIMO ESTATE: RESIDENTIAL LAND LISTINGS & LAYOUT MANAGEMENT
+// =========================================================================
+
+export const LAND_LAYOUT_NAMES = [
+  'Senthoor Garden',
+  'Sri Vijayashakthi Nagar',
+  'Om Sakthi Nagar',
+] as const;
+export type LandLayoutName = (typeof LAND_LAYOUT_NAMES)[number];
+
+export const LAND_AVAILABILITY_STATUSES = [
+  'Available',
+  'Sold',
+  'Pending Verification',
+  'Unpublished',
+] as const;
+export type LandAvailabilityStatus = (typeof LAND_AVAILABILITY_STATUSES)[number];
+
+export interface LandPlot {
+  id: string;
+  layoutName: LandLayoutName;
+  plotNumber: string;
+  propertyType: string;
+  totalAreaSqFt: number;
+  plotLength?: string;
+  plotWidth?: string;
+  facingDirection?: string;
+  roadAccess?: string;
+  surveyNumber?: string;
+  fullAddress: string;
+  village: string;
+  taluk: string;
+  district: EstateLocation;
+  state: 'Tamil Nadu';
+  pinCode: string;
+  coordinates?: { lat: number; lng: number };
+  nearbyLandmarks?: string[];
+  propertyDescription: string;
+  price?: number;
+  priceDisplay: string;
+  propertyImages: string[];
+  layoutMap: string;
+  availabilityStatus: LandAvailabilityStatus;
+  soldMarkingConfirmed?: boolean;
+  verificationNotes?: string;
+  createdDate: string;
+  lastUpdatedDate: string;
+}
+
+export interface LandEnquirySubmission {
+  fullName: string;
+  mobileNumber: string;
+  email: string;
+  interestedLayout: LandLayoutName;
+  interestedPlotNumber: string;
+  plotId?: string;
+  message?: string;
+  consent: boolean;
+  hp_website?: string;
+}
+
+export interface LandEnquiryRecord {
+  id: string;
+  plotId?: string;
+  fullName: string;
+  mobileNumber: string;
+  email: string;
+  interestedLayout: LandLayoutName;
+  interestedPlotNumber: string;
+  message: string;
+  consent: boolean;
+  status: 'Received' | 'Reviewed' | 'Contacted' | 'Closed';
+  ipAddress?: string;
+  createdDate: string;
+}
+

@@ -9,8 +9,25 @@ import { LoadingState } from '../../components/common/LoadingState';
 import { SEO } from '../../components/common/SEO';
 import { PropertyFormModal } from './PropertyFormModal';
 import { ArchiveConfirmModal } from './ArchiveConfirmModal';
+import { LandPlotFormModal } from './LandPlotFormModal';
+import { LandImportModal } from './LandImportModal';
+import type {
+  LandPlot,
+  LandEnquiryRecord,
+  LandAvailabilityStatus,
+  LandLayoutName,
+} from '../../../../shared/types';
+import { LAND_LAYOUT_NAMES, LAND_AVAILABILITY_STATUSES } from '../../../../shared/types';
+import { landApi, type LandAnalytics } from '../../api/land';
+import {
+  Trash2,
+  Edit3,
+  Plus,
+  UploadCloud,
+  ExternalLink,
+} from 'lucide-react';
 
-type ActiveTab = 'overview' | 'properties' | 'enquiries' | 'audit';
+type ActiveTab = 'overview' | 'properties' | 'land' | 'enquiries' | 'audit';
 
 export const EstateAdminDashboard: React.FC = () => {
   const { user, logout } = useAuth();
@@ -48,6 +65,26 @@ export const EstateAdminDashboard: React.FC = () => {
   const [auditSearch, setAuditSearch] = useState('');
   const [auditTypeFilter, setAuditTypeFilter] = useState('All');
   const [isLoadingAudit, setIsLoadingAudit] = useState(false);
+
+  // Land Plots & Layouts State
+  const [landAnalytics, setLandAnalytics] = useState<LandAnalytics | null>(null);
+  const [landPlots, setLandPlots] = useState<LandPlot[]>([]);
+  const [landTotal, setLandTotal] = useState(0);
+  const [landSearch, setLandSearch] = useState('');
+  const [landLayoutFilter, setLandLayoutFilter] = useState('All');
+  const [landStatusFilter, setLandStatusFilter] = useState('All');
+  const [isLoadingLand, setIsLoadingLand] = useState(false);
+  const [landSubTab, setLandSubTab] = useState<'inventory' | 'enquiries'>('inventory');
+
+  // Land Modals
+  const [isLandFormModalOpen, setIsLandFormModalOpen] = useState(false);
+  const [editingLandPlot, setEditingLandPlot] = useState<LandPlot | null>(null);
+  const [isLandImportModalOpen, setIsLandImportModalOpen] = useState(false);
+  const [deletingLandPlot, setDeletingLandPlot] = useState<LandPlot | null>(null);
+
+  // Land Enquiries
+  const [landEnquiries, setLandEnquiries] = useState<LandEnquiryRecord[]>([]);
+  const [isLoadingLandEnquiries, setIsLoadingLandEnquiries] = useState(false);
 
   // Feedback Banner
   const [bannerMessage, setBannerMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
@@ -133,6 +170,54 @@ export const EstateAdminDashboard: React.FC = () => {
     }
   }, [auditSearch, auditTypeFilter]);
 
+  // 5. Fetch Land Analytics
+  const fetchLandAnalytics = useCallback(async () => {
+    try {
+      const res = await landApi.getAnalytics();
+      if (res.success && res.data) {
+        setLandAnalytics(res.data);
+      }
+    } catch (err) {
+      console.error('Failed to load land analytics', err);
+    }
+  }, []);
+
+  // 6. Fetch Land Plots
+  const fetchLandPlots = useCallback(async () => {
+    setIsLoadingLand(true);
+    try {
+      const res = await landApi.getAdminPlots({
+        layoutName: landLayoutFilter === 'All' ? undefined : (landLayoutFilter as LandLayoutName),
+        status: landStatusFilter === 'All' ? undefined : (landStatusFilter as LandAvailabilityStatus),
+        search: landSearch.trim() || undefined,
+        limit: 200,
+      });
+      if (res.success && res.data) {
+        setLandPlots(res.data.plots);
+        setLandTotal(res.data.total);
+      }
+    } catch (err) {
+      console.error('Failed to load land plots', err);
+    } finally {
+      setIsLoadingLand(false);
+    }
+  }, [landLayoutFilter, landStatusFilter, landSearch]);
+
+  // 7. Fetch Land Enquiries
+  const fetchLandEnquiries = useCallback(async () => {
+    setIsLoadingLandEnquiries(true);
+    try {
+      const res = await landApi.getEnquiries();
+      if (res.success && res.data) {
+        setLandEnquiries(res.data.enquiries);
+      }
+    } catch (err) {
+      console.error('Failed to load land enquiries', err);
+    } finally {
+      setIsLoadingLandEnquiries(false);
+    }
+  }, []);
+
   // Initial load
   useEffect(() => {
     fetchSummary();
@@ -142,9 +227,50 @@ export const EstateAdminDashboard: React.FC = () => {
   useEffect(() => {
     if (activeTab === 'overview') fetchSummary();
     if (activeTab === 'properties') fetchProperties();
+    if (activeTab === 'land') {
+      fetchLandAnalytics();
+      fetchLandPlots();
+      fetchLandEnquiries();
+    }
     if (activeTab === 'enquiries') fetchEnquiries();
     if (activeTab === 'audit') fetchAuditLogs();
-  }, [activeTab, fetchSummary, fetchProperties, fetchEnquiries, fetchAuditLogs]);
+  }, [activeTab, fetchSummary, fetchProperties, fetchLandAnalytics, fetchLandPlots, fetchLandEnquiries, fetchEnquiries, fetchAuditLogs]);
+
+  // Handle Land Status Change
+  const handleLandStatusUpdate = async (plotId: string, newStatus: LandAvailabilityStatus) => {
+    try {
+      const res = await landApi.updatePlotStatus(plotId, newStatus);
+      if (res.success) {
+        showBanner(`Plot status updated to ${newStatus}.${newStatus === 'Sold' ? ' It is now immediately excluded from the public website.' : ''}`);
+        fetchLandPlots();
+        fetchLandAnalytics();
+      } else {
+        showBanner(res.error || 'Failed to update plot status.', 'error');
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Land status update error';
+      showBanner(msg, 'error');
+    }
+  };
+
+  // Handle Land Delete
+  const handleConfirmDeleteLandPlot = async () => {
+    if (!deletingLandPlot) return;
+    try {
+      const res = await landApi.deletePlot(deletingLandPlot.id);
+      if (res.success) {
+        showBanner(`Plot #${deletingLandPlot.plotNumber} in ${deletingLandPlot.layoutName} has been deleted.`);
+        setDeletingLandPlot(null);
+        fetchLandPlots();
+        fetchLandAnalytics();
+      } else {
+        showBanner(res.error || 'Failed to delete land plot.', 'error');
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Delete land plot error';
+      showBanner(msg, 'error');
+    }
+  };
 
   // Handle Quick Status Toggle
   const handleTogglePublish = async (prop: PropertyListing) => {
@@ -256,6 +382,21 @@ export const EstateAdminDashboard: React.FC = () => {
               }`}
             >
               Property Listings
+            </button>
+            <button
+              onClick={() => setActiveTab('land')}
+              className={`py-2 px-1 text-sm font-medium border-b-2 whitespace-nowrap transition-colors flex items-center gap-2 ${
+                activeTab === 'land'
+                  ? 'border-primary text-primary font-bold'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              <span>Land Plots &amp; Layouts</span>
+              {landAnalytics?.kpis?.availablePlots !== undefined && (
+                <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  {landAnalytics.kpis.availablePlots} Avail
+                </span>
+              )}
             </button>
             <button
               onClick={() => setActiveTab('enquiries')}
@@ -685,6 +826,516 @@ export const EstateAdminDashboard: React.FC = () => {
         )}
 
         {/* ============================================================== */}
+        {/* TAB: RESIDENTIAL LAND MANAGEMENT & 3 LAYOUT SCHEDULES          */}
+        {/* ============================================================== */}
+        {activeTab === 'land' && (
+          <div className="space-y-6">
+            {/* Header & Controls */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h1 className="text-2xl font-heading font-bold text-gray-900">
+                  Residential Land Management
+                </h1>
+                <p className="text-xs text-gray-500">
+                  Layout plots across Senthoor Garden, Sri Vijayashakthi Nagar &amp; Om Sakthi Nagar. Sold plots (pen-circled on layout) are strictly excluded from the public website.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="/estate/land-plots"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 shadow-2xs"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Public View</span>
+                </a>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setIsLandImportModalOpen(true)}
+                  className="flex items-center gap-1.5"
+                >
+                  <UploadCloud className="w-4 h-4" />
+                  <span>Batch Import Schedule</span>
+                </Button>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => {
+                    setEditingLandPlot(null);
+                    setIsLandFormModalOpen(true);
+                  }}
+                  className="flex items-center gap-1.5"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>+ Add New Plot</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* KPI Cards Grid */}
+            {landAnalytics?.kpis && (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                    Total Plots
+                  </span>
+                  <p className="text-2xl font-black text-slate-900 mt-1">
+                    {landAnalytics.kpis.totalPlots}
+                  </p>
+                  <span className="text-[10px] text-slate-500 mt-0.5 block">Across 3 Layouts</span>
+                </div>
+
+                <div className="bg-white p-4 rounded-xl border border-emerald-200 shadow-2xs bg-emerald-50/20">
+                  <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block">
+                    Available (Live)
+                  </span>
+                  <p className="text-2xl font-black text-emerald-700 mt-1">
+                    {landAnalytics.kpis.availablePlots}
+                  </p>
+                  <span className="text-[10px] text-emerald-600 mt-0.5 block">Published Publicly</span>
+                </div>
+
+                <div className="bg-white p-4 rounded-xl border border-red-200 shadow-2xs bg-red-50/20">
+                  <span className="text-[11px] font-bold text-red-800 uppercase tracking-wider block">
+                    Sold (Circled)
+                  </span>
+                  <p className="text-2xl font-black text-red-700 mt-1">
+                    {landAnalytics.kpis.soldPlots}
+                  </p>
+                  <span className="text-[10px] text-red-600 mt-0.5 block">Never Shown Publicly</span>
+                </div>
+
+                <div className="bg-white p-4 rounded-xl border border-amber-200 shadow-2xs bg-amber-50/20">
+                  <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wider block">
+                    Pending Verif.
+                  </span>
+                  <p className="text-2xl font-black text-amber-700 mt-1">
+                    {landAnalytics.kpis.pendingVerificationPlots}
+                  </p>
+                  <span className="text-[10px] text-amber-600 mt-0.5 block">Unclear Markings</span>
+                </div>
+
+                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                    Unpublished
+                  </span>
+                  <p className="text-2xl font-black text-slate-700 mt-1">
+                    {landAnalytics.kpis.unpublishedPlots}
+                  </p>
+                  <span className="text-[10px] text-slate-500 mt-0.5 block">Admin Staged</span>
+                </div>
+
+                <div className="bg-white p-4 rounded-xl border border-brand-violet-border/40 shadow-2xs bg-purple-50/20">
+                  <span className="text-[11px] font-bold text-brand-violet uppercase tracking-wider block">
+                    Land Enquiries
+                  </span>
+                  <p className="text-2xl font-black text-brand-violet mt-1">
+                    {landAnalytics.kpis.totalEnquiries}
+                  </p>
+                  <span className="text-[10px] text-purple-600 mt-0.5 block">Buyer Inquiries</span>
+                </div>
+              </div>
+            )}
+
+            {/* Visual Analytics & Layout-wise Distribution */}
+            {landAnalytics && (
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                {/* Visual Chart 1: Availability Status Split */}
+                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-4">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    Plot Availability Ratio
+                  </h3>
+                  <div className="space-y-2">
+                    <div className="h-4 w-full bg-slate-100 rounded-full overflow-hidden flex">
+                      <div
+                        style={{
+                          width: `${(landAnalytics.kpis.availablePlots / (landAnalytics.kpis.totalPlots || 1)) * 100}%`,
+                        }}
+                        className="bg-emerald-500 h-full"
+                        title={`Available: ${landAnalytics.kpis.availablePlots}`}
+                      />
+                      <div
+                        style={{
+                          width: `${(landAnalytics.kpis.soldPlots / (landAnalytics.kpis.totalPlots || 1)) * 100}%`,
+                        }}
+                        className="bg-red-500 h-full"
+                        title={`Sold: ${landAnalytics.kpis.soldPlots}`}
+                      />
+                      <div
+                        style={{
+                          width: `${(landAnalytics.kpis.pendingVerificationPlots / (landAnalytics.kpis.totalPlots || 1)) * 100}%`,
+                        }}
+                        className="bg-amber-400 h-full"
+                        title={`Pending: ${landAnalytics.kpis.pendingVerificationPlots}`}
+                      />
+                      <div
+                        style={{
+                          width: `${(landAnalytics.kpis.unpublishedPlots / (landAnalytics.kpis.totalPlots || 1)) * 100}%`,
+                        }}
+                        className="bg-slate-400 h-full"
+                        title={`Unpublished: ${landAnalytics.kpis.unpublishedPlots}`}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
+                      <div className="flex items-center gap-1.5 text-emerald-800">
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                        <span>Available: {landAnalytics.kpis.availablePlots} ({Math.round((landAnalytics.kpis.availablePlots / (landAnalytics.kpis.totalPlots || 1)) * 100)}%)</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-red-800">
+                        <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
+                        <span>Sold: {landAnalytics.kpis.soldPlots} ({Math.round((landAnalytics.kpis.soldPlots / (landAnalytics.kpis.totalPlots || 1)) * 100)}%)</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-amber-800">
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                        <span>Pending: {landAnalytics.kpis.pendingVerificationPlots}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-slate-600">
+                        <span className="w-2.5 h-2.5 rounded-full bg-slate-400" />
+                        <span>Unpublished: {landAnalytics.kpis.unpublishedPlots}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Visual Chart 2: Layout-wise Distribution */}
+                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    Layout Inventory Breakdown
+                  </h3>
+                  <div className="space-y-3">
+                    {landAnalytics.layoutSummary.map((stats) => (
+                      <div key={stats.layoutName} className="space-y-1">
+                        <div className="flex justify-between text-xs">
+                          <span className="font-semibold text-slate-800">{stats.layoutName}</span>
+                          <span className="text-slate-500 font-mono">
+                            {stats.available} Avail / {stats.total} Total
+                          </span>
+                        </div>
+                        <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden flex">
+                          <div
+                            style={{
+                              width: `${(stats.available / (stats.total || 1)) * 100}%`,
+                            }}
+                            className="bg-emerald-500 h-full"
+                          />
+                          <div
+                            style={{
+                              width: `${(stats.sold / (stats.total || 1)) * 100}%`,
+                            }}
+                            className="bg-red-400 h-full"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Visual Chart 3: Area Distribution */}
+                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    Available Area Distribution (sq.ft)
+                  </h3>
+                  <div className="space-y-2.5 text-xs">
+                    {landAnalytics.areaDistribution.map((item) => (
+                      <div key={item.range} className="flex items-center justify-between">
+                        <span className="text-slate-600 font-medium">{item.range}</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-24 bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div
+                              style={{
+                                width: `${Math.min(100, (item.count / (landAnalytics.kpis.availablePlots || 1)) * 100)}%`,
+                              }}
+                              className="bg-brand-violet h-full"
+                            />
+                          </div>
+                          <span className="font-bold text-slate-900 font-mono w-6 text-right">
+                            {item.count}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Sub-tab Navigation */}
+            <div className="border-b border-slate-200">
+              <nav className="flex space-x-6 text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => setLandSubTab('inventory')}
+                  className={`pb-2.5 border-b-2 transition-colors ${
+                    landSubTab === 'inventory'
+                      ? 'border-brand-violet text-brand-violet'
+                      : 'border-transparent text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  Plot Inventory Table ({landTotal})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLandSubTab('enquiries')}
+                  className={`pb-2.5 border-b-2 transition-colors flex items-center gap-1.5 ${
+                    landSubTab === 'enquiries'
+                      ? 'border-brand-violet text-brand-violet'
+                      : 'border-transparent text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  <span>Customer Enquiries</span>
+                  <span className="bg-purple-100 text-brand-violet px-2 py-0.5 rounded-full text-[10px]">
+                    {landEnquiries.length}
+                  </span>
+                </button>
+              </nav>
+            </div>
+
+            {/* Sub-tab 1: Inventory Table & Filters */}
+            {landSubTab === 'inventory' && (
+              <div className="space-y-4">
+                {/* Filter Controls */}
+                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row gap-3">
+                  <div className="flex-1">
+                    <input
+                      type="text"
+                      placeholder="Search plot number, address, survey number, or dimensions..."
+                      value={landSearch}
+                      onChange={(e) => setLandSearch(e.target.value)}
+                      className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs shadow-2xs focus:ring-brand-violet focus:border-brand-violet"
+                    />
+                  </div>
+
+                  <div>
+                    <select
+                      value={landLayoutFilter}
+                      onChange={(e) => setLandLayoutFilter(e.target.value)}
+                      className="px-2.5 py-1.5 border border-slate-300 rounded text-xs shadow-2xs focus:ring-brand-violet focus:border-brand-violet bg-white font-medium"
+                    >
+                      <option value="All">All Layouts</option>
+                      {LAND_LAYOUT_NAMES.map((name) => (
+                        <option key={name} value={name}>
+                          {name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <select
+                      value={landStatusFilter}
+                      onChange={(e) => setLandStatusFilter(e.target.value)}
+                      className="px-2.5 py-1.5 border border-slate-300 rounded text-xs shadow-2xs focus:ring-brand-violet focus:border-brand-violet bg-white font-medium"
+                    >
+                      <option value="All">All Statuses</option>
+                      {LAND_AVAILABILITY_STATUSES.map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Plots Table */}
+                {isLoadingLand ? (
+                  <div className="py-20">
+                    <LoadingState message="Fetching land plots inventory..." />
+                  </div>
+                ) : landPlots.length === 0 ? (
+                  <div className="bg-white p-12 text-center rounded-xl border border-slate-200">
+                    <p className="text-slate-500 text-sm">No land plots found matching the active filters.</p>
+                  </div>
+                ) : (
+                  <div className="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs divide-y divide-slate-200">
+                        <thead className="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider text-[10px]">
+                          <tr>
+                            <th className="px-4 py-3">Layout &amp; Plot #</th>
+                            <th className="px-4 py-3">Area &amp; Dimensions</th>
+                            <th className="px-4 py-3">Facing / Road</th>
+                            <th className="px-4 py-3">Survey &amp; Location</th>
+                            <th className="px-4 py-3">Price</th>
+                            <th className="px-4 py-3">Status (Quick Toggle)</th>
+                            <th className="px-4 py-3 text-right">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {landPlots.map((plot) => (
+                            <tr key={plot.id} className="hover:bg-slate-50/60 transition-colors">
+                              {/* Layout & Plot */}
+                              <td className="px-4 py-3">
+                                <div className="font-bold text-slate-900 flex items-center gap-1.5">
+                                  <span>{plot.layoutName}</span>
+                                  <span className="font-mono text-brand-violet bg-purple-50 px-1.5 py-0.5 rounded text-[11px] border border-purple-100">
+                                    #{plot.plotNumber}
+                                  </span>
+                                </div>
+                                <span className="text-[10px] text-slate-400 font-mono">{plot.id}</span>
+                              </td>
+
+                              {/* Area */}
+                              <td className="px-4 py-3">
+                                <div className="font-bold text-slate-800">
+                                  {plot.totalAreaSqFt.toLocaleString('en-IN')} sq.ft
+                                </div>
+                                <div className="text-[11px] text-slate-500">
+                                  {plot.plotLength && plot.plotWidth
+                                    ? `${plot.plotLength} x ${plot.plotWidth} ft`
+                                    : 'Dimensions N/A'}
+                                </div>
+                              </td>
+
+                              {/* Facing / Road */}
+                              <td className="px-4 py-3">
+                                <div className="text-slate-800 font-medium">
+                                  {plot.facingDirection || 'N/A'}
+                                </div>
+                                <div className="text-[10px] text-slate-500 truncate max-w-[120px]">
+                                  {plot.roadAccess || 'Not Specified'}
+                                </div>
+                              </td>
+
+                              {/* Survey & Location */}
+                              <td className="px-4 py-3">
+                                <div className="font-mono text-slate-700 text-[11px]">
+                                  {plot.surveyNumber || 'N/A'}
+                                </div>
+                                <div className="text-[10px] text-slate-500">
+                                  {plot.village || plot.taluk}, {plot.district}
+                                </div>
+                              </td>
+
+                              {/* Price */}
+                              <td className="px-4 py-3 font-semibold text-slate-800">
+                                {plot.price && plot.price > 0
+                                  ? `₹${plot.price.toLocaleString('en-IN')}`
+                                  : 'Contact'}
+                              </td>
+
+                              {/* Status Dropdown */}
+                              <td className="px-4 py-3">
+                                <select
+                                  value={plot.availabilityStatus}
+                                  onChange={(e) =>
+                                    handleLandStatusUpdate(plot.id, e.target.value as LandAvailabilityStatus)
+                                  }
+                                  className={`px-2 py-1 rounded text-[11px] font-bold border ${
+                                    plot.availabilityStatus === 'Available'
+                                      ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                                      : plot.availabilityStatus === 'Sold'
+                                      ? 'bg-red-50 text-red-800 border-red-300'
+                                      : plot.availabilityStatus === 'Pending Verification'
+                                      ? 'bg-amber-50 text-amber-800 border-amber-300'
+                                      : 'bg-slate-50 text-slate-800 border-slate-300'
+                                  }`}
+                                >
+                                  {LAND_AVAILABILITY_STATUSES.map((st) => (
+                                    <option key={st} value={st}>
+                                      {st}
+                                    </option>
+                                  ))}
+                                </select>
+                              </td>
+
+                              {/* Actions */}
+                              <td className="px-4 py-3 text-right space-x-1">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setEditingLandPlot(plot);
+                                    setIsLandFormModalOpen(true);
+                                  }}
+                                  className="p-1.5 text-slate-500 hover:text-brand-violet hover:bg-slate-100 rounded transition-colors"
+                                  title="Edit Plot"
+                                >
+                                  <Edit3 className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setDeletingLandPlot(plot)}
+                                  className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+                                  title="Delete Plot"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Sub-tab 2: Land Enquiries */}
+            {landSubTab === 'enquiries' && (
+              <div className="space-y-4">
+                {isLoadingLandEnquiries ? (
+                  <div className="py-20">
+                    <LoadingState message="Fetching land plot enquiries..." />
+                  </div>
+                ) : landEnquiries.length === 0 ? (
+                  <div className="bg-white p-12 text-center rounded-xl border border-slate-200">
+                    <p className="text-slate-500 text-sm">No customer land enquiries registered yet.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {landEnquiries.map((enq) => (
+                      <div
+                        key={enq.id}
+                        className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-slate-900 text-sm">{enq.fullName || enq.customerName}</span>
+                            <span className="text-[11px] font-mono text-slate-400">Ref: {enq.referenceId || enq.id}</span>
+                            <span className="bg-purple-100 text-brand-violet text-[10px] font-bold px-2 py-0.5 rounded">
+                              {enq.interestedLayout} - Plot #{enq.interestedPlotNumber}
+                            </span>
+                          </div>
+                          <span className="text-slate-400 text-[11px] font-mono">
+                            {new Date(enq.createdDate || enq.createdAt || Date.now()).toLocaleString('en-IN')}
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                          <div>
+                            <span className="text-slate-400 block text-[10px] uppercase">Mobile Number</span>
+                            <a href={`tel:${enq.mobileNumber}`} className="font-bold text-slate-800 hover:underline">
+                              +91 {enq.mobileNumber}
+                            </a>
+                          </div>
+                          <div>
+                            <span className="text-slate-400 block text-[10px] uppercase">Email Address</span>
+                            <a href={`mailto:${enq.email}`} className="font-bold text-slate-800 hover:underline">
+                              {enq.email}
+                            </a>
+                          </div>
+                        </div>
+
+                        {enq.message && (
+                          <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                            <span className="font-semibold text-slate-900 block mb-0.5">Buyer Message:</span>
+                            &ldquo;{enq.message}&rdquo;
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ============================================================== */}
         {/* TAB 3: CUSTOMER ENQUIRIES MANAGEMENT (BUYER PII PROTECTED)    */}
         {/* ============================================================== */}
         {activeTab === 'enquiries' && (
@@ -923,6 +1574,77 @@ export const EstateAdminDashboard: React.FC = () => {
         }}
         property={archivingProperty}
       />
+
+      {/* Land Plot Form Modal (Add / Edit) */}
+      <LandPlotFormModal
+        isOpen={isLandFormModalOpen}
+        plot={editingLandPlot}
+        onClose={() => {
+          setIsLandFormModalOpen(false);
+          setEditingLandPlot(null);
+        }}
+        onSuccess={(savedPlot, isEdit) => {
+          showBanner(
+            isEdit
+              ? `Plot #${savedPlot.plotNumber} updated successfully.`
+              : `Plot #${savedPlot.plotNumber} created successfully.`
+          );
+          fetchLandPlots();
+          fetchLandAnalytics();
+        }}
+      />
+
+      {/* Land Batch Import Modal */}
+      <LandImportModal
+        isOpen={isLandImportModalOpen}
+        onClose={() => setIsLandImportModalOpen(false)}
+        onSuccess={(importedCount) => {
+          showBanner(`Successfully verified and imported ${importedCount} plots.`);
+          fetchLandPlots();
+          fetchLandAnalytics();
+        }}
+      />
+
+      {/* Delete Land Plot Confirmation Dialog */}
+      {deletingLandPlot && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div className="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center">
+              <Trash2 className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-slate-900">
+                Confirm Deletion of Plot #{deletingLandPlot.plotNumber}
+              </h3>
+              <p className="text-xs text-slate-600 mt-1">
+                Are you sure you want to permanently delete Plot #{deletingLandPlot.plotNumber} in{' '}
+                <strong>{deletingLandPlot.layoutName}</strong>? This action will remove the record from both public and admin databases.
+              </p>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setDeletingLandPlot(null)}
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={handleConfirmDeleteLandPlot}
+                className="bg-red-600 hover:bg-red-700 text-white"
+              >
+                Delete Plot
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

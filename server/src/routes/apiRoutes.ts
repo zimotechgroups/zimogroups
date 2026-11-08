@@ -9,6 +9,7 @@ import { networksRouter } from './networksRoutes.js';
 import { jobsRouter } from './jobsRoutes.js';
 import { internshipsRouter } from './internshipsRoutes.js';
 import { hrRouter } from './hrRoutes.js';
+import { landRouter } from './landRoutes.js';
 
 import { sanitizeObject } from '../utils/sanitize.js';
 import { contactStore } from '../data/contactStore.js';
@@ -23,6 +24,7 @@ apiRouter.use('/hr', hrRouter);
 apiRouter.use('/', networksRouter);
 apiRouter.use('/', jobsRouter);
 apiRouter.use('/', internshipsRouter);
+apiRouter.use('/', landRouter);
 
 // Health Check Endpoint
 apiRouter.get('/health', (_req: Request, res: Response) => {

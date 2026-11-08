@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import {
   MapPin,
   CheckCircle2,
   Phone,
   X,
+  ArrowRight,
+  Sparkles,
 } from 'lucide-react';
 import type { PropertyListing } from '../../../shared/types';
 import { ALLOWED_ESTATE_LOCATIONS } from '../../../shared/types';
@@ -241,6 +243,33 @@ export const Properties: React.FC = () => {
       {/* 3. Main Listings & Filters Section */}
       <Section id="property-catalog" spacing="md">
         <div className="space-y-8">
+          {/* Residential Layout Plots Spotlight Banner */}
+          <div className="bg-gradient-to-r from-purple-50 via-white to-emerald-50 border border-brand-violet-border/40 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 overflow-hidden w-full max-w-full">
+            <div className="flex items-start gap-3 min-w-0 flex-1">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-violet text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <h2 className="text-xs sm:text-base font-bold text-slate-900">
+                    Looking for Residential Layout Plots?
+                  </h2>
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">
+                    Verified Unsold
+                  </span>
+                </div>
+                <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 leading-relaxed">
+                  Browse available plots in Senthoor Garden, Sri Vijayashakthi Nagar &amp; Om Sakthi Nagar.
+                </p>
+              </div>
+            </div>
+            <Link to="/estate/land-plots" className="shrink-0 w-full sm:w-auto">
+              <Button variant="primary" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />} className="w-full sm:w-auto">
+                View Available Land Plots
+              </Button>
+            </Link>
+          </div>
+
           {/* Filters Bar */}
           <PropertyFilters
             filters={filtersFromUrl}

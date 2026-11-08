@@ -24,18 +24,21 @@ export const EstateLanding: React.FC = () => {
         breadcrumb={estateDivisionContent.hero.breadcrumb}
         actions={
           <>
-            <Link to={estateDivisionContent.ctas.browseProperties.href}>
+            <Link to="/estate/land-plots">
               <Button
                 variant="primary"
                 size="md"
                 rightIcon={<ArrowRight className="w-4 h-4" />}
               >
-                {estateDivisionContent.ctas.browseProperties.label}
+                Available Land Plots
               </Button>
             </Link>
-            <Link to={estateDivisionContent.ctas.enquire.href}>
-              <Button variant="secondary" size="md">
-                {estateDivisionContent.ctas.enquire.label}
+            <Link to={estateDivisionContent.ctas.browseProperties.href}>
+              <Button
+                variant="secondary"
+                size="md"
+              >
+                {estateDivisionContent.ctas.browseProperties.label}
               </Button>
             </Link>
           </>
@@ -125,11 +128,38 @@ export const EstateLanding: React.FC = () => {
         </div>
       </Section>
 
-      {/* 4. Action Banners (Properties & Enquiry) */}
+      {/* 4. Action Banners (Land Plots, Properties & Enquiry) */}
       <Section id="estate-ctas" bg="surface" spacing="md">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Browse Available Land Plots Card */}
+          <div className="bg-white rounded-2xl border-2 border-brand-violet-border p-6 sm:p-8 shadow-subtle space-y-4 flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-brand-violet text-white flex items-center justify-center shadow-xs">
+                <MapPin className="w-6 h-6" aria-hidden="true" />
+              </div>
+              <div className="flex items-center gap-2">
+                <h3 className="text-xl font-bold text-brand-charcoal-dark">
+                  Available Land Plots
+                </h3>
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                  New
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-brand-charcoal-muted leading-relaxed">
+                Explore verified residential land opportunities with ZIMO Estate across Senthoor Garden, Sri Vijayashakthi Nagar, and Om Sakthi Nagar.
+              </p>
+            </div>
+            <div className="pt-4">
+              <Link to="/estate/land-plots">
+                <Button variant="primary" size="sm" rightIcon={<ArrowRight className="w-4 h-4" />}>
+                  Explore Land Plots
+                </Button>
+              </Link>
+            </div>
+          </div>
+
           {/* Browse Properties Card */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-subtle space-y-4 flex flex-col justify-between">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-subtle space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="w-10 h-10 rounded-xl bg-brand-violet-surface text-brand-violet flex items-center justify-center">
                 <Building2 className="w-6 h-6" aria-hidden="true" />
@@ -143,15 +173,15 @@ export const EstateLanding: React.FC = () => {
             </div>
             <div className="pt-4">
               <Link to={estateDivisionContent.ctas.browseProperties.href}>
-                <Button variant="primary" size="sm" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                  Open Property Catalog
+                <Button variant="secondary" size="sm" rightIcon={<ArrowRight className="w-4 h-4" />}>
+                  Open Commercial Catalog
                 </Button>
               </Link>
             </div>
           </div>
 
           {/* Submit Enquiry Card */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-subtle space-y-4 flex flex-col justify-between">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-subtle space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="w-10 h-10 rounded-xl bg-brand-violet-surface text-brand-violet flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6" aria-hidden="true" />

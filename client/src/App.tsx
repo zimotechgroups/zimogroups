@@ -14,6 +14,8 @@ const EstateLanding = React.lazy(() => import('./pages/EstateLanding').then((m) 
 const NetworksLanding = React.lazy(() => import('./pages/NetworksLanding').then((m) => ({ default: m.NetworksLanding })));
 const Properties = React.lazy(() => import('./pages/Properties').then((m) => ({ default: m.Properties })));
 const PropertyDetail = React.lazy(() => import('./pages/PropertyDetail').then((m) => ({ default: m.PropertyDetail })));
+const LandPlots = React.lazy(() => import('./pages/LandPlots').then((m) => ({ default: m.LandPlots })));
+const LandPlotDetail = React.lazy(() => import('./pages/LandPlotDetail').then((m) => ({ default: m.LandPlotDetail })));
 const Careers = React.lazy(() => import('./pages/Careers').then((m) => ({ default: m.Careers })));
 const JobDetail = React.lazy(() => import('./pages/JobDetail').then((m) => ({ default: m.JobDetail })));
 const JobApply = React.lazy(() => import('./pages/JobApply').then((m) => ({ default: m.JobApply })));
@@ -55,6 +57,9 @@ export const App: React.FC = () => {
                 <Route path="/estate/properties" element={<Properties />} />
                 <Route path="/estate/properties/:id" element={<PropertyDetail />} />
                 <Route path="/properties" element={<Navigate to="/estate/properties" replace />} />
+                <Route path="/estate/land-plots" element={<LandPlots />} />
+                <Route path="/estate/land-plots/:id" element={<LandPlotDetail />} />
+                <Route path="/land-plots" element={<Navigate to="/estate/land-plots" replace />} />
                 <Route path="/careers" element={<Careers />} />
                 <Route path="/careers/jobs/:id" element={<JobDetail />} />
                 <Route path="/careers/jobs/:id/apply" element={<JobApply />} />

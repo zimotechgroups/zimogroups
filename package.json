@@ -11,6 +11,7 @@
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
     "test": "node scripts/test-runner.js",
+    "test:land": "node scripts/land-listings-tests.js",
     "test:home": "node scripts/home-tests.js",
     "test:phase3": "node scripts/phase3-tests.js",
     "test:phase4": "node scripts/phase4-tests.js",
