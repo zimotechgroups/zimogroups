@@ -71,7 +71,7 @@ export const OurCompanies: React.FC = () => {
                   <div className="p-4 rounded-xl bg-brand-violet-surface border border-brand-violet-border space-y-2">
                     <div className="text-xs font-bold text-brand-violet flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Territorial Operating Policy</span>
+                      <span>Territorial Service Coverage</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {company.jurisdiction.map((loc) => (
@@ -83,8 +83,8 @@ export const OurCompanies: React.FC = () => {
                         </span>
                       ))}
                     </div>
-                    <p className="text-[11px] text-slate-500">
-                      {company.state}. Service is strictly limited to these 3 locations.
+                    <p className="text-[11px] text-slate-600 font-medium">
+                      Serving residential, commercial, and land plots all over Tamil Nadu, India.
                     </p>
                   </div>
                 )}

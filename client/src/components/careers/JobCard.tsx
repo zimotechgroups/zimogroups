@@ -9,6 +9,12 @@ interface JobCardProps {
 }
 
 export const JobCard: React.FC<JobCardProps> = ({ job }) => {
+  const displayTitle = job.title.replace(/^\[(DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/i, '');
+  const displaySummary = job.summary.replace(
+    /^\[(DEMO|TEST)(?:\s*(?:OPENING|INTERNSHIP|EXPIRED|DRAFT|CLOSED))?\]\s*/i,
+    ''
+  );
+
   return (
     <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-2xs hover:shadow-subtle hover:border-brand-violet transition-all flex flex-col justify-between space-y-5">
       <div className="space-y-4">
@@ -28,18 +34,12 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
               {job.employmentType}
             </span>
           </div>
-
-          {job.isDemo && (
-            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
-              DEMO ROLE
-            </span>
-          )}
         </div>
 
         {/* Job Title & Department */}
         <div>
           <h3 className="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-brand-violet transition-colors">
-            {job.title}
+            {displayTitle}
           </h3>
           <p className="text-xs text-gray-500 mt-1 flex items-center gap-1.5 font-medium">
             <Building2 className="w-3.5 h-3.5 text-gray-400" />
@@ -61,7 +61,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
 
         {/* Short Summary */}
         <p className="text-xs sm:text-sm text-gray-600 leading-relaxed line-clamp-2">
-          {job.summary}
+          {displaySummary}
         </p>
 
         {/* Required Skills Tags */}

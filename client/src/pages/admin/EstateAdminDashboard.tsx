@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { adminApi } from '../../api/admin';
 import type { DashboardSummaryData, AdminPropertyEnquiry } from '../../api/admin';
@@ -341,7 +342,16 @@ export const EstateAdminDashboard: React.FC = () => {
               </span>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
+              {(user?.role === 'superadmin' || user?.role === 'super_admin' || user?.role === 'hr_admin') && (
+                <Link
+                  to="/admin/networks"
+                  className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-purple-200 bg-purple-900/40 hover:bg-purple-800/60 border border-purple-500/30 transition-colors"
+                  title="Switch to ZIMO Networks Admin Portal"
+                >
+                  <span>Networks Admin Portal →</span>
+                </Link>
+              )}
               <div className="text-right hidden sm:block">
                 <p className="text-xs font-semibold leading-tight">{user?.name || user?.email}</p>
                 <p className="text-[11px] text-primary-200 uppercase font-mono">{user?.role}</p>
@@ -702,8 +712,8 @@ export const EstateAdminDashboard: React.FC = () => {
                                 className="w-12 h-10 object-cover rounded bg-gray-100 flex-shrink-0"
                               />
                               <div>
-                                <p className="font-bold text-gray-900 line-clamp-1">{prop.title}</p>
-                                <p className="text-[11px] font-mono text-gray-500">{prop.id}</p>
+                                <p className="font-bold text-gray-900 line-clamp-1">{prop.title.replace(/^\[(DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/i, '')}</p>
+                                <p className="text-[11px] font-mono text-gray-500">{prop.id.replace(/^(?:DEMO|TEST)-/, '')}</p>
                               </div>
                             </div>
                           </td>
@@ -1157,10 +1167,10 @@ export const EstateAdminDashboard: React.FC = () => {
                           <tr>
                             <th className="px-4 py-3">Layout &amp; Plot #</th>
                             <th className="px-4 py-3">Area &amp; Dimensions</th>
-                            <th className="px-4 py-3">Facing / Road</th>
+                            <th className="px-4 py-3">Blueprint &amp; Verification</th>
                             <th className="px-4 py-3">Survey &amp; Location</th>
                             <th className="px-4 py-3">Price</th>
-                            <th className="px-4 py-3">Status (Quick Toggle)</th>
+                            <th className="px-4 py-3">Status &amp; Approval</th>
                             <th className="px-4 py-3 text-right">Actions</th>
                           </tr>
                         </thead>
@@ -1190,13 +1200,29 @@ export const EstateAdminDashboard: React.FC = () => {
                                 </div>
                               </td>
 
-                              {/* Facing / Road */}
+                              {/* Blueprint & Verification */}
                               <td className="px-4 py-3">
-                                <div className="text-slate-800 font-medium">
-                                  {plot.facingDirection || 'N/A'}
-                                </div>
-                                <div className="text-[10px] text-slate-500 truncate max-w-[120px]">
-                                  {plot.roadAccess || 'Not Specified'}
+                                <div className="flex flex-col gap-1">
+                                  {plot.penMarkingDetected || plot.availabilityStatus === 'Sold' ? (
+                                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-red-700 bg-red-50 border border-red-200 px-1.5 py-0.5 rounded w-fit">
+                                      Pen Marking (SOLD)
+                                    </span>
+                                  ) : (
+                                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded w-fit">
+                                      Clean (Unmarked)
+                                    </span>
+                                  )}
+                                  {plot.layoutMap && (
+                                    <a
+                                      href={plot.layoutMap}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-[10px] text-brand-violet hover:underline inline-flex items-center gap-0.5 font-medium"
+                                    >
+                                      <span>View Blueprint</span>
+                                      <ExternalLink className="w-2.5 h-2.5" />
+                                    </a>
+                                  )}
                                 </div>
                               </td>
 
@@ -1212,12 +1238,12 @@ export const EstateAdminDashboard: React.FC = () => {
 
                               {/* Price */}
                               <td className="px-4 py-3 font-semibold text-slate-800">
-                                {plot.price && plot.price > 0
+                                {plot.priceVisible && plot.price && plot.price > 0
                                   ? `₹${plot.price.toLocaleString('en-IN')}`
-                                  : 'Contact'}
+                                  : plot.priceDisplay || 'Contact'}
                               </td>
 
-                              {/* Status Dropdown */}
+                              {/* Status Dropdown & Approval */}
                               <td className="px-4 py-3">
                                 <select
                                   value={plot.availabilityStatus}
@@ -1240,6 +1266,15 @@ export const EstateAdminDashboard: React.FC = () => {
                                     </option>
                                   ))}
                                 </select>
+                                <span className={`text-[9px] font-bold uppercase tracking-wider block mt-1 ${
+                                  plot.approvalStatus === 'Approved'
+                                    ? 'text-emerald-700'
+                                    : plot.approvalStatus === 'Rejected'
+                                    ? 'text-red-700'
+                                    : 'text-amber-700'
+                                }`}>
+                                  ● {plot.approvalStatus || 'Pending'}
+                                </span>
                               </td>
 
                               {/* Actions */}
@@ -1251,7 +1286,7 @@ export const EstateAdminDashboard: React.FC = () => {
                                     setIsLandFormModalOpen(true);
                                   }}
                                   className="p-1.5 text-slate-500 hover:text-brand-violet hover:bg-slate-100 rounded transition-colors"
-                                  title="Edit Plot"
+                                  title="Edit Plot Details"
                                 >
                                   <Edit3 className="w-3.5 h-3.5" />
                                 </button>
@@ -1527,13 +1562,13 @@ export const EstateAdminDashboard: React.FC = () => {
                         <span className="font-mono font-bold text-gray-900 bg-gray-100 px-2 py-0.5 rounded text-[11px]">
                           {log.action}
                         </span>
-                        <span className="text-gray-500 font-mono text-[11px]">[{log.entityType}:{log.entityId}]</span>
+                        <span className="text-gray-500 font-mono text-[11px]">[{log.entityType}:{log.entityId.replace(/^(?:DEMO|TEST)-/, '')}]</span>
                       </div>
                       <span className="text-gray-400 text-[11px] font-mono">
                         {new Date(log.timestamp).toLocaleString('en-IN')}
                       </span>
                     </div>
-                    <p className="text-xs text-gray-800 mt-1 font-medium">{log.details}</p>
+                    <p className="text-xs text-gray-800 mt-1 font-medium">{log.details.replace(/(?:DEMO|TEST)-/g, '').replace(/\[(?:DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/g, '')}</p>
                     <p className="text-[11px] text-gray-500 mt-0.5">
                       Actor: <strong>{log.actorEmail}</strong> ({log.actorRole})
                     </p>

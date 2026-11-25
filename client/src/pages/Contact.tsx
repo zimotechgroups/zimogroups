@@ -364,7 +364,7 @@ export const Contact: React.FC = () => {
                         className="w-full text-xs p-2.5 rounded-lg border border-slate-300 focus:border-brand-violet focus:ring-brand-violet bg-white"
                       >
                         <option value="General">Corporate Secretariat / General</option>
-                        <option value="ZIMO Estate">ZIMO Estate (Viluppuram, Panruti, Cuddalore)</option>
+                        <option value="ZIMO Estate">ZIMO Estate (All Over Tamil Nadu)</option>
                         <option value="ZIMO Networks">ZIMO Networks (Enterprise Connectivity)</option>
                         <option value="Careers">Careers & Human Resources</option>
                       </select>

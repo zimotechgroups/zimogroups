@@ -1,10 +1,13 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/common/Button';
 
 export const HRNav: React.FC = () => {
   const { user, logout } = useAuth();
+  const location = useLocation();
+
+  const isNetworksPrefix = location.pathname.startsWith('/admin/networks');
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-150 ${
@@ -25,7 +28,7 @@ export const HRNav: React.FC = () => {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center py-3 gap-3 w-full min-w-0">
           <div className="flex items-center space-x-2 shrink-0">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
-              HR Administration
+              Networks Administration
             </span>
             <span className="text-xs text-gray-500 font-mono bg-gray-100 px-2 py-0.5 rounded">
               Role: {user?.role}
@@ -33,14 +36,14 @@ export const HRNav: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto min-w-0 max-w-full pb-1 shrink">
-            <NavLink to="/hr" end className={navLinkClass}>
+            <NavLink to={isNetworksPrefix ? '/admin/networks' : '/hr'} end className={navLinkClass}>
               Dashboard Overview
             </NavLink>
-            <NavLink to="/hr/applications" className={navLinkClass}>
-              Candidate Applications
+            <NavLink to={isNetworksPrefix ? '/admin/networks/applications' : '/hr/applications'} className={navLinkClass}>
+              Student Applications
             </NavLink>
-            <NavLink to="/hr/positions" className={navLinkClass}>
-              Positions & Postings
+            <NavLink to={isNetworksPrefix ? '/admin/networks/positions' : '/hr/positions'} className={navLinkClass}>
+              Programs &amp; Postings
             </NavLink>
             {isEstateAdmin && (
               <NavLink

@@ -68,7 +68,7 @@ function jobApplicationRateLimiter(req: Request, res: Response, next: () => void
 export const SERVER_DEMO_JOBS: JobOpening[] = [
   {
     id: 'DEMO-JOB-001',
-    title: '[DEMO] Senior Real Estate Operations Specialist',
+    title: 'Senior Real Estate Operations Specialist',
     company: 'ZIMO Estate',
     division: 'ZIMO Estate',
     department: 'Property Operations',
@@ -92,7 +92,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
     applicationDeadline: '2026-12-31',
     status: 'published',
     summary:
-      '[DEMO OPENING] Lead on-ground property evaluations, Patta verifications, and client negotiations across Viluppuram, Panruti, and Cuddalore.',
+      'Lead on-ground property evaluations, Patta verifications, and client negotiations across Viluppuram, Panruti, and Cuddalore.',
     salary: '[Salary Disclosed Upon Mutual Fit / Owner to Confirm]',
     isDemo: true,
     postedAt: '2026-02-15',
@@ -100,7 +100,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
   },
   {
     id: 'DEMO-JOB-002',
-    title: '[DEMO] Full-Stack Cloud & Systems Engineer',
+    title: 'Full-Stack Cloud & Systems Engineer',
     company: 'ZIMO Networks',
     division: 'ZIMO Networks',
     department: 'Engineering',
@@ -124,7 +124,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
     applicationDeadline: '2026-12-31',
     status: 'published',
     summary:
-      '[DEMO OPENING] Build resilient digital products, scalable web platforms, and automated cloud workflows for ZIMO Networks.',
+      'Build resilient digital products, scalable web platforms, and automated cloud workflows for ZIMO Networks.',
     salary: '[Salary Disclosed Upon Mutual Fit / Owner to Confirm]',
     isDemo: true,
     postedAt: '2026-02-18',
@@ -132,7 +132,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
   },
   {
     id: 'DEMO-JOB-003',
-    title: '[DEMO] Junior Land Survey & Research Intern',
+    title: 'Junior Land Survey & Research Intern',
     company: 'ZIMO Estate',
     division: 'ZIMO Estate',
     department: 'Market Research',
@@ -155,7 +155,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
     applicationDeadline: '2026-12-31',
     status: 'published',
     summary:
-      '[DEMO INTERNSHIP] 3-month paid internship focusing on field land survey verification, document digitization, and valuation analysis.',
+      '3-month paid internship focusing on field land survey verification, document digitization, and valuation analysis.',
     salary: '[Stipend Provided / Owner to Confirm]',
     isDemo: true,
     postedAt: '2026-02-20',
@@ -163,7 +163,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
   },
   {
     id: 'DEMO-JOB-004',
-    title: '[DEMO] Frontend & UI/UX Engineering Intern',
+    title: 'Frontend & UI/UX Engineering Intern',
     company: 'ZIMO Networks',
     division: 'ZIMO Networks',
     department: 'Engineering',
@@ -186,7 +186,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
     applicationDeadline: '2026-12-31',
     status: 'published',
     summary:
-      '[DEMO INTERNSHIP] 6-month software development internship supporting web portal enhancements, component libraries, and testing.',
+      '6-month software development internship supporting web portal enhancements, component libraries, and testing.',
     salary: '[Stipend Provided / Owner to Confirm]',
     isDemo: true,
     postedAt: '2026-02-22',
@@ -195,7 +195,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
   // Test Case: EXPIRED DEADLINE - Must NEVER be returned by GET /api/jobs or accessed publicly
   {
     id: 'DEMO-JOB-EXPIRED-005',
-    title: '[DEMO] Expired Legacy Administrative Role',
+    title: 'Expired Legacy Administrative Role',
     company: 'ZIMO Groups',
     division: 'ZIMO Groups Corporate',
     department: 'Administration',
@@ -209,7 +209,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
     responsibilities: ['General office clerical support'],
     applicationDeadline: '2025-01-01', // EXPIRED!
     status: 'published',
-    summary: '[DEMO EXPIRED] Past deadline position that must be filtered out.',
+    summary: 'Past deadline position that must be filtered out.',
     isDemo: true,
     postedAt: '2024-12-01',
     createdAt: '2024-12-01T08:00:00Z',
@@ -217,7 +217,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
   // Test Case: DRAFT STATUS - Must NEVER be returned publicly
   {
     id: 'DEMO-JOB-DRAFT-006',
-    title: '[DEMO] Draft Telecommunications Lead',
+    title: 'Draft Telecommunications Lead',
     company: 'ZIMO Networks',
     division: 'ZIMO Networks',
     department: 'Engineering',
@@ -231,7 +231,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
     responsibilities: ['Draft responsibilities'],
     applicationDeadline: '2026-12-31',
     status: 'draft', // DRAFT!
-    summary: '[DEMO DRAFT] Unpublished draft role.',
+    summary: 'Unpublished draft role.',
     isDemo: true,
     postedAt: '2026-02-24',
     createdAt: '2026-02-24T08:00:00Z',
@@ -239,7 +239,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
   // Test Case: CLOSED STATUS - Must NEVER be returned publicly
   {
     id: 'DEMO-JOB-CLOSED-007',
-    title: '[DEMO] Closed Marketing Assistant',
+    title: 'Closed Marketing Assistant',
     company: 'ZIMO Groups',
     division: 'ZIMO Groups Corporate',
     department: 'Marketing',
@@ -253,7 +253,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
     responsibilities: ['Closed duties'],
     applicationDeadline: '2026-12-31',
     status: 'closed', // CLOSED!
-    summary: '[DEMO CLOSED] Position filled and closed.',
+    summary: 'Position filled and closed.',
     isDemo: true,
     postedAt: '2026-01-10',
     createdAt: '2026-01-10T08:00:00Z',

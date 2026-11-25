@@ -90,7 +90,7 @@ export const HRApplications: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-16">
-      <SEO title="Candidate Applications Review | ZIMO Groups HR" noIndex={true} />
+      <SEO title="Student Applications Review | ZIMO Networks Admin" noIndex={true} />
       <HRNav />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -234,6 +234,15 @@ export const HRApplications: React.FC = () => {
                         <td className="px-6 py-4">
                           <div className="font-medium text-gray-900">{app.positionTitle}</div>
                           <div className="text-xs text-gray-500">{app.company}</div>
+                          {app.extraFields?.programType && (
+                            <span className="inline-block mt-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-brand-violet border border-purple-200">
+                              {app.extraFields.programType === 'paid_internship'
+                                ? 'Paid (₹1,299)'
+                                : app.extraFields.programType === 'course'
+                                ? 'Course (₹899)'
+                                : 'Unpaid (Free)'}
+                            </span>
+                          )}
                         </td>
                         <td className="px-6 py-4">
                           <span

@@ -24,18 +24,18 @@ import { SEO } from '../components/common/SEO';
 const LAYOUT_DESCRIPTIONS: Record<string, { subtitle: string; location: string; tamil: string }> = {
   'Senthoor Garden': {
     subtitle: 'Residential Layout Plots (1–41) with approved road access and survey title records.',
-    location: 'Mayilam area, Tindivanam Taluk, Villupuram District, Tamil Nadu (Survey 63/2A2, 63/2B2A)',
+    location: 'Mayilam, Tindivanam Taluk, Villupuram District, Tamil Nadu (Survey 63/2A2, 63/2B2A)',
     tamil: 'செந்தூர் கார்டன்',
   },
   'Sri Vijayashakthi Nagar': {
     subtitle: 'Extensive residential layout development (Plots 1–98) with verified boundaries.',
-    location: 'Panruti / Cuddalore region, Tamil Nadu',
+    location: 'Avarakuppam, Tindivanam, Villupuram District, Tamil Nadu',
     tamil: 'ஸ்ரீ விஜயசக்தி நகர்',
   },
   'Om Sakthi Nagar': {
-    subtitle: 'Well-planned residential plots (Plots 1–52) with clean titles and peaceful environs.',
-    location: 'Villupuram / Cuddalore region, Tamil Nadu',
-    tamil: 'ஓம் சக்தி நகர்',
+    subtitle: 'Residential layout corridor along Tindivanam to Kootteripattu road.',
+    location: 'Tindivanam to Kootteripattu Road Corridor, Villupuram District, Tamil Nadu',
+    tamil: 'ஓம்சக்தி நகர்',
   },
 };
 

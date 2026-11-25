@@ -20,6 +20,11 @@ export const InternshipApplicationSchema = z.object({
     .min(2, 'Please list at least one relevant skill or area of study')
     .max(500, 'Skills list cannot exceed 500 characters'),
   portfolioUrl: z.string().url('Must be a valid URL').optional().or(z.literal('')),
+  programType: z.enum(['paid_internship', 'unpaid_internship', 'course']).optional(),
+  selectedTrack: z.string().optional(),
+  department: z.string().optional(),
+  yearOfStudy: z.string().optional(),
+  queries: z.string().max(1500, 'Queries text cannot exceed 1500 characters').optional().or(z.literal('')),
   consent: z.literal(true, {
     errorMap: () => ({ message: 'You must review and consent to candidate privacy terms before submitting.' }),
   }),

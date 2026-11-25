@@ -21,6 +21,7 @@ import { Button } from '../components/common/Button';
 import { ResponsiveImage } from '../components/common/ResponsiveImage';
 import { LoadingState } from '../components/common/LoadingState';
 import { SEO } from '../components/common/SEO';
+import { GoogleMapView } from '../components/common/GoogleMapView';
 
 export const LandPlotDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -154,12 +155,12 @@ export const LandPlotDetail: React.FC = () => {
   }
 
   const formattedPrice =
-    plot.price && plot.price > 0
+    plot.priceVisible && plot.price && plot.price > 0
       ? `₹ ${plot.price.toLocaleString('en-IN')}`
-      : 'Contact for Details';
+      : plot.priceDisplay || 'Contact for Price';
 
   const pricePerSqFt =
-    plot.price && plot.price > 0 && plot.totalAreaSqFt > 0
+    plot.priceVisible && plot.price && plot.price > 0 && plot.totalAreaSqFt > 0
       ? `(₹${Math.round(plot.price / plot.totalAreaSqFt).toLocaleString('en-IN')} / sq.ft)`
       : '';
 
@@ -425,6 +426,17 @@ export const LandPlotDetail: React.FC = () => {
                 </div>
               </div>
             )}
+
+            {/* Google Maps Location Section */}
+            <GoogleMapView
+              locationVerified={plot.locationVerified}
+              coordinates={plot.coordinates}
+              googleMapsCoordinates={plot.googleMapsCoordinates}
+              searchReference={plot.googleMapsSearchRef}
+              fullAddress={plot.fullAddress}
+              layoutName={plot.layoutName}
+              plotNumber={String(plot.plotNumber)}
+            />
           </div>
 
           {/* Right Column: Pricing & Enquiry Form (1 col) */}

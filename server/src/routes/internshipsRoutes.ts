@@ -73,13 +73,14 @@ function internshipRateLimiter(req: Request, res: Response, next: () => void): a
  * Returns list of active, available internships (strict deadline and status enforcement)
  */
 internshipsRouter.get('/internships', (req: Request, res: Response): any => {
-  const { search, division, workMode, location, page = '1', limit = '10' } = req.query;
+  const { search, division, workMode, location, categoryType, page = '1', limit = '10' } = req.query;
 
   const listings = internshipStore.getInternships({
     search: search ? String(search) : undefined,
     division: division ? String(division) : undefined,
     workMode: workMode ? String(workMode) : undefined,
     location: location ? String(location) : undefined,
+    categoryType: categoryType ? String(categoryType) : undefined,
   });
 
   const pageNum = Math.max(1, parseInt(String(page), 10) || 1);
@@ -180,13 +181,27 @@ internshipsRouter.post(
 
     // 2. Validate Target Internship exists and is open
     const internshipId = String(req.body.internshipId || '').trim();
-    const internship = internshipStore.getInternshipById(internshipId);
+    let internship = internshipStore.getInternshipById(internshipId);
+
+    if (!internship && req.body.selectedTrack) {
+      const trackQuery = String(req.body.selectedTrack).toLowerCase();
+      const match = internshipStore.getAllInternshipsForAdmin().find(
+        (i) => i.title.toLowerCase().includes(trackQuery) || i.id.toLowerCase() === trackQuery
+      );
+      if (match) internship = match;
+    }
 
     if (!internship) {
-      return res.status(404).json({
-        success: false,
-        error: `Target internship opening "${internshipId}" was not found.`,
-      });
+      // Fallback to first available internship if track was provided or generic registration
+      const availableList = internshipStore.getInternships();
+      if (availableList.length > 0) {
+        internship = availableList[0];
+      } else {
+        return res.status(404).json({
+          success: false,
+          error: `Target internship opening "${internshipId}" was not found.`,
+        });
+      }
     }
 
     const today = new Date().toISOString().split('T')[0];
@@ -208,7 +223,7 @@ internshipsRouter.post(
     // 3. Schema & Form Validation
     const parsedConsent = req.body.consent === true || req.body.consent === 'true' || req.body.consent === 'on';
     const validationResult = InternshipApplicationSchema.safeParse({
-      internshipId,
+      internshipId: internship.id,
       fullName: req.body.fullName,
       email: req.body.email,
       mobile: req.body.mobile,
@@ -217,6 +232,11 @@ internshipsRouter.post(
       graduationYear: req.body.graduationYear,
       skills: req.body.skills,
       portfolioUrl: req.body.portfolioUrl || undefined,
+      programType: req.body.programType || undefined,
+      selectedTrack: req.body.selectedTrack || undefined,
+      department: req.body.department || undefined,
+      yearOfStudy: req.body.yearOfStudy || undefined,
+      queries: req.body.queries || undefined,
       consent: parsedConsent,
       hp_website: req.body.hp_website,
     });
@@ -293,6 +313,15 @@ internshipsRouter.post(
       .map((s) => s.trim())
       .filter((s) => s.length > 0);
 
+    const calculatedFee =
+      data.programType === 'paid_internship'
+        ? 1299
+        : data.programType === 'course'
+        ? 899
+        : internship.categoryType === 'course'
+        ? 899
+        : 0;
+
     const record: InternshipApplicationRecord = {
       id: applicationRef,
       internshipId: internship.id,
@@ -305,9 +334,15 @@ internshipsRouter.post(
         degree: data.degree,
         institution: data.institution,
         graduationYear: data.graduationYear,
+        department: data.department,
+        yearOfStudy: data.yearOfStudy,
       },
       skills: skillsArray,
       portfolioUrl: data.portfolioUrl || undefined,
+      programType: data.programType,
+      selectedTrack: data.selectedTrack || internship.title,
+      queries: data.queries,
+      fee: calculatedFee,
       resume: {
         originalName: file.originalname,
         storedFilename: randomStoredName,

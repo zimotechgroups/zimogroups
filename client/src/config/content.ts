@@ -13,13 +13,12 @@
 export const homeContent = {
   header: {
     portalName: 'ZIMO Groups',
-    territoryNotice: 'ZIMO Estate serves exclusively Viluppuram, Panruti & Cuddalore',
+    territoryNotice: 'ZIMO Estate serves all over Tamil Nadu',
     navLinks: [
       { label: 'Home', href: '/' },
       { label: 'About Us', href: '/about' },
       { label: 'Our Companies', href: '/companies' },
       { label: 'Careers', href: '/careers' },
-      { label: 'Contact', href: '/contact' },
     ],
     ctaButton: 'Enquire Now',
   },
@@ -54,17 +53,17 @@ export const homeContent = {
         id: 'gal-1',
         title: 'Commercial & Land Advisory',
         category: 'ZIMO Estate',
-        src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
-        alt: 'Modern commercial architectural structure representing verified corporate real estate advisory',
-        caption: 'Commercial land and property advisory across Viluppuram, Panruti, and Cuddalore.',
+        src: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+        alt: 'Natural green open land parcel under clear sky representing verified corporate real estate advisory',
+        caption: 'Commercial land and property advisory all over Tamil Nadu.',
       },
       {
         id: 'gal-2',
-        title: 'Software, Hardware & IoT Solutions',
+        title: 'Software, Web & IoT Solutions',
         category: 'ZIMO Networks',
-        src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
-        alt: 'Advanced technology hardware and microelectronics representing ZIMO Networks solutions',
-        caption: 'End-to-end software, web & mobile applications, AI/ML, IoT systems, embedded automation, and electronic products.',
+        src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
+        alt: 'Natural modern development workspace and technology solutions',
+        caption: 'End-to-end software, web & mobile applications, AI/ML, and IoT systems.',
       },
     ],
   },
@@ -78,10 +77,10 @@ export const homeContent = {
       name: 'ZIMO Estate',
       badge: 'Real Estate Division',
       description:
-        'Premier real estate and property consultancy serving exclusively Viluppuram, Panruti, and Cuddalore in Tamil Nadu.',
-      mandatoryJurisdiction: ['Viluppuram', 'Panruti', 'Cuddalore'],
+        'Premier real estate and property consultancy serving all over Tamil Nadu.',
+      mandatoryJurisdiction: ['All Over Tamil Nadu'],
       servicesOverview:
-        '[OWNER TO CONFIRM: Official scope of confirmed ZIMO Estate brokerage, title due diligence, DTCP/Patta advisory, and land transactions]',
+        'Official scope of confirmed ZIMO Estate brokerage, title due diligence, DTCP/Patta advisory, and land transactions',
       ctaLabel: 'Explore ZIMO Estate',
       href: '/companies/estate',
     },
@@ -89,9 +88,15 @@ export const homeContent = {
       name: 'ZIMO Networks',
       badge: 'Technology Services & Products',
       description:
-        'A technology services and product-based company delivering end-to-end software, hardware, IoT, embedded systems, and student internship training.',
+        'A technology services and product-based company delivering custom software, web & mobile applications, AI/ML, IoT systems, and student internship training.',
+      coreOfferings: [
+        'Custom software development, web & mobile applications',
+        'AI and ML solutions, IoT systems, and smart automation',
+        'System integration, testing, deployment & technical support',
+        'Student internship opportunities & practical project experience',
+      ],
       servicesOverview:
-        'End-to-end software and hardware solutions, custom software development, web & mobile apps, AI/ML, IoT systems, embedded automation, electronic products, prototyping, system integration, testing, deployment, and practical industry internships.',
+        'Custom software development, web & mobile apps, AI/ML, IoT systems, system integration, testing, deployment, and practical industry internships.',
       ctaLabel: 'Explore ZIMO Networks',
       href: '/companies/networks',
     },
@@ -112,21 +117,20 @@ export const homeContent = {
     copyrightYear: '2026',
     copyrightText: 'ZIMO Groups. All rights reserved.',
     disclaimer:
-      'ZIMO Estate operates strictly within the territorial bounds of Viluppuram, Panruti, and Cuddalore, Tamil Nadu, India. Inquiries outside these jurisdictions cannot be serviced.',
+      'ZIMO Estate operates all over Tamil Nadu, India.',
     contact: {
-      addressLine1: '[OWNER TO CONFIRM: Head Office Address Line 1]',
-      addressLine2: '[OWNER TO CONFIRM: Head Office Address Line 2]',
+      addressLine1: '6/1 Muthaiya Nagar, Thattanchavadi',
+      addressLine2: 'Panruti, Cuddalore District - 607106',
       cityState: 'Tamil Nadu, India',
-      phone: '[OWNER TO CONFIRM: Official Corporate Phone Number]',
-      email: '[OWNER TO CONFIRM: Official Corporate Email]',
-      businessHours: '[OWNER TO CONFIRM: Business Working Hours]',
+      phone: '+91 82486 23651',
+      email: 'zimogroups@gmail.com',
+      businessHours: '9:30 AM to 7:00 PM',
     },
     navLinks: [
       { label: 'Home', href: '/' },
       { label: 'About Us', href: '/about' },
       { label: 'Our Companies', href: '/companies' },
       { label: 'Careers', href: '/careers' },
-      { label: 'Contact', href: '/contact' },
     ],
   },
 };
@@ -184,7 +188,7 @@ export const aboutContent = {
         id: 'val-2',
         title: 'Geographic Focus & Deep Local Competence',
         description:
-          'We do not overextend into regions where we cannot physically verify facts. Our real estate mandate is strictly confined to Viluppuram, Panruti, and Cuddalore.',
+          'We do not overextend into regions where we cannot physically verify facts. Our real estate mandate covers certified properties all over Tamil Nadu.',
       },
       {
         id: 'val-3',
@@ -257,11 +261,11 @@ export const companiesOverviewContent = {
       name: 'ZIMO Estate',
       roleBadge: 'Real Estate & Property Division',
       description:
-        'Premier property consultancy and land transaction advisory operating exclusively within three defined administrative centers: Viluppuram, Panruti, and Cuddalore.',
-      jurisdiction: ['Viluppuram', 'Panruti', 'Cuddalore'],
+        'Premier property consultancy and land transaction advisory operating all over Tamil Nadu.',
+      jurisdiction: ['All Over Tamil Nadu'],
       state: 'Tamil Nadu, India',
       highlights: [
-        'Mandatory three-district territorial boundary for thorough on-ground due diligence',
+        'Official scope of confirmed ZIMO Estate brokerage, title due diligence, DTCP/Patta advisory, and land transactions',
         'Physical land survey and municipal document verification prior to listing',
         'Strict separation between property category and transaction type (Sale, Rent, Lease)',
       ],
@@ -273,12 +277,12 @@ export const companiesOverviewContent = {
       name: 'ZIMO Networks',
       roleBadge: 'Technology Services & Products Division',
       description:
-        'A technology services and product-based enterprise delivering end-to-end software, hardware, IoT, embedded systems, and student technical training.',
+        'A technology services and product-based enterprise delivering custom software, web & mobile applications, AI/ML, IoT systems, and student technical training.',
       state: 'Tamil Nadu, India',
       highlights: [
         'End-to-end software: custom software development, web & mobile applications, AI and ML solutions',
-        'Hardware & IoT: embedded systems, automation solutions, and electronic product development',
-        'Full lifecycle: project development, prototyping, product design, system integration, and testing',
+        'IoT & Smart Systems: connected telemetry, edge devices, and intelligent IoT systems',
+        'Full lifecycle: project development, product design, system integration, and testing',
         'Talent development: hands-on internship opportunities and practical project experience for students',
       ],
       href: '/companies/networks',
@@ -295,7 +299,7 @@ export const estateDivisionContent = {
     badge: 'Real Estate Subsidiary',
     title: 'ZIMO Estate',
     subtitle:
-      'Professional property brokerage and land advisory operating exclusively within Viluppuram, Panruti, and Cuddalore in Tamil Nadu, India.',
+      'Professional property brokerage, title due diligence, and land advisory operating all over Tamil Nadu, India.',
     breadcrumb: [
       { label: 'Home', href: '/' },
       { label: 'Our Companies', href: '/companies' },
@@ -304,31 +308,19 @@ export const estateDivisionContent = {
   },
 
   jurisdiction: {
-    heading: 'Mandatory Service Locations',
+    heading: 'Territorial Service Coverage',
     description:
-      'ZIMO Estate strictly enforces a regional boundary rule. We accept, survey, and market properties situated solely within these three approved administrative regions:',
+      'ZIMO Estate provides professional brokerage, DTCP/Patta advisory, and land transaction advisory all over Tamil Nadu:',
     locations: [
       {
-        name: 'Viluppuram',
-        taluk: 'Viluppuram District',
+        name: 'All Over Tamil Nadu',
+        taluk: 'Comprehensive Coverage',
         status: 'Active Service Region',
-        description: 'Commercial plots, DTCP residential layouts, and agricultural parcels along key transportation corridors.',
-      },
-      {
-        name: 'Panruti',
-        taluk: 'Cuddalore District',
-        status: 'Active Service Region',
-        description: 'Independent residential homes, market-facing commercial spaces, and agricultural land tracts.',
-      },
-      {
-        name: 'Cuddalore',
-        taluk: 'Cuddalore District',
-        status: 'Active Service Region',
-        description: 'Industrial warehouses, SIPCOT corridor spaces, coastal plots, and commercial administrative offices.',
+        description: 'Commercial plots, DTCP residential layouts, agricultural parcels, and strategic land tracts across Tamil Nadu.',
       },
     ],
     boundaryRuleWarning:
-      'Non-Negotiable Policy: Properties located outside Viluppuram, Panruti, and Cuddalore cannot be accepted or represented by ZIMO Estate under any circumstances.',
+      'Official Mandate: ZIMO Estate operates across Tamil Nadu with rigorous title due diligence, DTCP/Patta verification, and transparent land brokerage.',
   },
 
   services: {
@@ -338,7 +330,7 @@ export const estateDivisionContent = {
       {
         title: 'Direct Property Brokerage (Sale / Rent / Lease)',
         description:
-          'Facilitating clear, transparent transactions for verified residential, commercial, agricultural, and industrial land parcels within the 3 approved locations.',
+          'Facilitating clear, transparent transactions for verified residential, commercial, agricultural, and industrial land parcels all over Tamil Nadu.',
       },
       {
         title: 'Physical On-Ground Verification',
@@ -346,13 +338,13 @@ export const estateDivisionContent = {
           'Conducting in-person boundary verification, road-facing measurements, and physical inspection prior to catalog listing.',
       },
       {
-        title: 'Municipal Record & Patta Inspection',
+        title: 'Title Due Diligence & DTCP/Patta Advisory',
         description:
           'Review of Patta extracts, survey field boundaries, and layout approvals (DTCP/local planning authority) for verified title status.',
       },
     ],
     unconfirmedNotice:
-      '[OWNER TO CONFIRM: Additional specialized real estate services, including Power of Attorney representations, property tax assessments, and joint venture development advisory]',
+      'Official scope of confirmed ZIMO Estate brokerage, title due diligence, DTCP/Patta advisory, and land transactions.',
   },
 
   ctas: {
@@ -377,32 +369,32 @@ export const networksDivisionContent = {
     badge: 'Technology Services & Products Subsidiary',
     title: 'ZIMO Networks',
     subtitle:
-      'A technology services and product-based company providing end-to-end software and hardware solutions, IoT systems, embedded automation, electronic products, and practical technical internships.',
+      'A technology services and product-based company providing custom software, web & mobile applications, AI/ML, IoT systems, and practical technical internships.',
     breadcrumb: [
       { label: 'Home', href: '/' },
       { label: 'Our Companies', href: '/companies' },
       { label: 'ZIMO Networks', href: '/companies/networks' },
     ],
     disclaimer:
-      '[CONFIRMED: Official technology services and product portfolio confirmed by corporate leadership. Project engagements are scoped individually based on verified client specifications.]',
+      'Official technology services and solutions portfolio. Project engagements are scoped individually based on verified client specifications.',
   },
 
   intro: {
     heading: 'High-Quality, Innovative & Customer-Centric Solutions',
     body:
-      'ZIMO Networks is a technology services and product-based company delivering end-to-end software and hardware solutions. Our capabilities include custom software development, web and mobile applications, AI and ML solutions, IoT systems, embedded and automation solutions, electronic product development, and customized technology products. We offer comprehensive project development, prototyping, product design, system integration, testing, deployment, and technical support services. Additionally, we provide internship opportunities, hands-on training, and practical project experience to help students develop industry-relevant technical skills. Our focus is on delivering high-quality, reliable, innovative, and customer-centric solutions for real-world needs.',
+      'ZIMO Networks delivers custom software, web & mobile applications, AI/ML, and IoT solutions. We provide high-quality digital development, technical support, and practical student internship training.',
     principles: [
       {
-        title: 'End-to-End Solutions (Software & Hardware)',
-        desc: 'Comprehensive execution covering custom software, mobile apps, embedded firmware, IoT architecture, and physical electronic products.',
+        title: 'End-to-End Software & IoT Solutions',
+        desc: 'Comprehensive execution covering custom software, mobile apps, cloud backends, IoT architecture, and tailored digital systems.',
       },
       {
         title: 'Rigorous Type Safety & Code Quality',
         desc: 'Standardized TypeScript architectures, automated linters, and strict regression test suites across all application layers.',
       },
       {
-        title: 'Rapid Prototyping & System Integration',
-        desc: 'Seamless product design, hardware-software integration, rigorous testing protocols, and dependable production deployment.',
+        title: 'System Integration & Testing',
+        desc: 'Seamless product architecture, system integration, rigorous testing protocols, and dependable production deployment.',
       },
       {
         title: 'Student Training & Skill Empowerment',
@@ -410,40 +402,6 @@ export const networksDivisionContent = {
       },
     ],
   },
-
-  /**
-   * Confirmed Active Network Infrastructure Services
-   */
-  confirmedInfrastructureServices: [
-    {
-      id: 'net-infra-1',
-      title: 'Structured Commercial Cabling & LAN',
-      isConfirmed: true,
-      confirmed: true,
-      category: 'Physical Infrastructure',
-      summary:
-        'Turnkey structured cabling solutions using certified Cat6/Cat6A copper and optical fiber backbones for enterprise offices.',
-      deliverables: [
-        'Rack design and patch panel termination',
-        'Fluke cable certification and labeling',
-        'Horizontal and vertical backbone cabling',
-      ],
-    },
-    {
-      id: 'net-infra-2',
-      title: 'Enterprise Routing & Switch Deployment',
-      isConfirmed: true,
-      confirmed: true,
-      category: 'Network Architecture',
-      summary:
-        'Configuration and deployment of managed switches, VLAN segmentation, and edge gateway routers for business continuity.',
-      deliverables: [
-        'Managed L2/L3 switch deployment',
-        'VLAN isolation for guest and corporate networks',
-        'Gateway firewall and QoS traffic shaping',
-      ],
-    },
-  ],
 
   /**
    * Confirmed Service & Product Capabilities (Driven from central configuration):
@@ -507,7 +465,7 @@ export const networksDivisionContent = {
       deliverables: [
         'Cross-platform mobile codebase architecture',
         'Offline caching, local state persistence, and background sync',
-        'Hardware API integration (biometrics, camera, location services)',
+        'Native device API integration (biometrics, camera, location services)',
         'App store compliance and packaging workflows',
       ],
     },
@@ -518,7 +476,7 @@ export const networksDivisionContent = {
       confirmed: true,
       isConfirmed: true,
       summary:
-        'Applied machine learning prototypes, natural language processing routines, and structured data analysis models.',
+        'Applied machine learning models, natural language processing routines, and structured data analysis systems.',
       deliverables: [
         'Exploratory data analysis and pipeline feasibility studies',
         'Structured natural language processing and document parsing',
@@ -529,61 +487,16 @@ export const networksDivisionContent = {
     {
       id: 'net-serv-iot',
       title: 'IoT Systems',
-      category: 'Connected Hardware',
+      category: 'IoT & Smart Systems',
       confirmed: true,
       isConfirmed: true,
       summary:
-        'End-to-end Internet of Things (IoT) systems connecting smart sensors, edge microcontrollers, and cloud telemetry.',
+        'End-to-end Internet of Things (IoT) systems connecting smart sensors, edge devices, and cloud telemetry.',
       deliverables: [
         'Sensor telemetry buffering and edge data ingestion',
         'Industrial IoT gateway configurations and MQTT messaging',
         'Real-time monitoring dashboards with threshold anomaly alerts',
         'Device provisioning, security certificates, and OTA updates',
-      ],
-    },
-    {
-      id: 'net-serv-embedded',
-      title: 'Embedded & Automation Solutions',
-      category: 'Hardware Automation',
-      confirmed: true,
-      isConfirmed: true,
-      summary:
-        'Embedded microcontroller engineering, industrial automation, and sensor-actuator control systems for smart operations.',
-      deliverables: [
-        'Microcontroller firmware development (ARM, ESP32, STM32)',
-        'Industrial PLC interfacing, sensor arrays, and relay control',
-        'Real-time operating system (RTOS) and bare-metal programming',
-        'Environmental stress and electrical safety verification',
-      ],
-    },
-    {
-      id: 'net-serv-electronic-products',
-      title: 'Electronic Product Development',
-      category: 'Product Engineering',
-      confirmed: true,
-      isConfirmed: true,
-      summary:
-        'Customized electronic product engineering from schematic capture and PCB layout to physical prototyping and enclosures.',
-      deliverables: [
-        'Custom schematic design, component sourcing, and BOM optimization',
-        'Multi-layer PCB layout, signal routing, and DFM compliance',
-        'Physical rapid prototyping, 3D CAD modeling, and enclosures',
-        'Functional verification, safety pre-testing, and pilot manufacturing',
-      ],
-    },
-    {
-      id: 'net-serv-prototyping',
-      title: 'Prototyping & Product Design',
-      category: 'Design & Prototyping',
-      confirmed: true,
-      isConfirmed: true,
-      summary:
-        'Rapid proof-of-concept prototyping, user-centered product design, and ergonomic packaging for digital and physical tech products.',
-      deliverables: [
-        'High-fidelity clickable digital prototypes and UX interaction flows',
-        'Hardware proof-of-concept breadboarding and functional prototypes',
-        'Design token architectures and scalable component design systems',
-        'Iterative user testing, ergonomic validation, and design refinement',
       ],
     },
     {
@@ -593,9 +506,9 @@ export const networksDivisionContent = {
       confirmed: true,
       isConfirmed: true,
       summary:
-        'Bridging hardware, firmware, and software into cohesive systems with rigorous automated testing and quality assurance.',
+        'Bridging software, APIs, and cloud services into cohesive systems with rigorous automated testing and quality assurance.',
       deliverables: [
-        'Hardware-software co-verification and end-to-end system validation',
+        'End-to-end software integration and system validation',
         'API contract testing, protocol conformance, and stress testing',
         'Automated regression test suites and CI/CD quality gates',
         'Performance benchmarking, fault injection, and failover validation',
@@ -642,7 +555,7 @@ export const networksDivisionContent = {
       deliverables: [
         'User journey mapping, flow diagrams, and task analysis',
         'Design tokens: color scales, typography hierarchies, and spacing grids',
-        'High-fidelity interactive prototypes in Figma',
+        'High-fidelity UI designs and interactive components in Figma',
         'Inclusive design testing across low-contrast and assistive viewports',
       ],
     },
@@ -670,9 +583,9 @@ export const networksDivisionContent = {
       summary:
         'Hands-on training, structured internships, and practical project experience helping students build industry-relevant technical skills.',
       deliverables: [
-        'Direct exposure to active software, hardware, and IoT engineering projects',
+        'Direct exposure to active software, web, mobile, and IoT engineering projects',
         'Mentorship from senior engineers on disciplined engineering practices',
-        'Practical skills in coding, circuit design, embedded debugging, and testing',
+        'Practical skills in modern programming, cloud deployment, and system testing',
         'Recognized internship completion certifications and portfolio guidance',
       ],
     },
@@ -694,9 +607,9 @@ export const networksDivisionContent = {
       },
       {
         number: '02',
-        title: 'Architecture & UX Prototyping',
+        title: 'System Architecture & Interface Design',
         summary:
-          'Design of relational schemas, API contracts, security threat models, and accessible component prototypes.',
+          'Design of relational schemas, API contracts, security threat models, and accessible design system components.',
       },
       {
         number: '03',
@@ -734,11 +647,11 @@ export const networksDivisionContent = {
    * Careers & Internships Call to Action
    */
   careersCta: {
-    heading: 'Student Internships & Technical Careers',
+    heading: 'Student Internships & Technical Courses',
     description:
-      'We provide internship opportunities, hands-on training, and practical project experience to help students develop industry-relevant technical skills across software, IoT, and embedded systems.',
-    ctaLabel: 'View Technical Openings & Internships',
-    href: '/careers',
+      'There are currently no job openings in our companies. We exclusively provide hands-on student internships and technical certification courses across software, AI, mobile apps, and IoT.',
+    ctaLabel: 'Explore Internships & Courses',
+    href: '/careers/internships',
   },
 };
 
@@ -747,16 +660,16 @@ export const networksDivisionContent = {
  */
 export const careersPageContent = {
   hero: {
-    badge: 'Careers & Talent Acquisition',
+    badge: 'Internships & Certification Courses',
     title: 'Build Your Career with ZIMO Groups',
     subtitle:
-      'Join a values-driven organization operating in corporate real estate advisory, digital engineering, and enterprise connectivity in Tamil Nadu.',
+      'There are currently no job openings in our companies. We exclusively provide structured student internships (Paid ₹1,299 / Free Unpaid) and technical certification courses (₹899).',
     breadcrumb: [
       { label: 'Home', href: '/' },
       { label: 'Careers', href: '/careers' },
     ],
     antiFabricationNotice:
-      '[NOTE: Open positions displayed below represent verified openings and demo roles. ZIMO Groups does not fabricate vacancies, salary promises, or artificial requirements. Demo positions are explicitly marked [DEMO].]',
+      'Official Policy: ZIMO Groups does not currently offer lateral job openings. We strictly provide verified student internship programs and technical courses. ZIMO Groups does not fabricate vacancies, salary promises, or artificial requirements.',
   },
 
   workCulture: {
@@ -811,16 +724,16 @@ export const careersPageContent = {
 
   internshipsPreview: {
     badge: 'Student & Graduate Programs',
-    heading: 'Internships at ZIMO Groups',
+    heading: 'Internships at ZIMO Groups & Certification Courses',
     description:
-      'We offer structured 3-month and 6-month paid internships across Real Estate Market Research, Software Engineering, and Corporate Operations for motivated students and fresh graduates.',
+      'We offer specialized student internships across Fullstack Development, Prompt Engineering, App Development, and Digital Marketing (Paid ₹1,299 / Unpaid), along with ₹899 Technical Certification Courses.',
     benefits: [
-      'Hands-on field and codebase contribution from week one',
+      'Hands-on codebase and project contribution from week one',
       'One-on-one mentorship with senior operational and technical leads',
       'Formal certificate of completion and performance-based pre-placement opportunities (PPO)',
-      'Monthly learning stipend provided for all confirmed internship tracks',
+      'Transparent pricing: Paid Internship (₹1,299), Unpaid Internship (Free), and Courses (₹899)',
     ],
-    filterActionLabel: 'View Internship Openings',
+    filterActionLabel: 'View Internship & Course Openings',
   },
 
   recruitmentProcess: {
@@ -863,7 +776,7 @@ export const careersPageContent = {
       {
         question: 'Are internships at ZIMO Groups paid?',
         answer:
-          'Yes. All confirmed internships at ZIMO Groups include a structured monthly learning stipend, comprehensive mentorship, and an official experience certificate upon successful completion.',
+          'We offer both Paid Mentored Internships (₹1,299 with comprehensive project guidance, verified credentials, and code reviews) and Unpaid Internships (Free merit-based practical milestones). We do not provide stipends. Additionally, all student certification courses are available for ₹899.',
       },
       {
         question: 'Can fresh graduates apply for full-time positions?',
@@ -886,11 +799,163 @@ export const careersPageContent = {
   applicationCta: {
     heading: 'Ready to Create What’s Next?',
     description:
-      'Explore active job and internship openings above, or submit your profile for future vacancies with our human resources desk.',
-    browseRolesLabel: 'Browse Open Positions',
+      'Explore active student internship and course programs above, or register your profile with our human resources desk.',
+    browseRolesLabel: 'Browse Student Programs',
     generalInquiryLabel: 'Contact HR Desk',
     href: '/contact',
   },
+};
+
+/**
+ * PHASE 8: ZIMO INTERNSHIPS & TECHNICAL CERTIFICATION COURSES CONTENT
+ */
+export const internshipsAndCoursesContent = {
+  hero: {
+    badge: 'Student Internships & Technical Courses',
+    title: 'Student Internships & Certification Courses',
+    subtitle:
+      'Industry-grade skill development across modern software architectures, generative AI, and digital growth. Explore verified internship tracks and skill courses designed for student success.',
+    antiFabricationNotice:
+      'Official Policy: No-stipend programs. We offer Paid Internships (₹1,299) and Unpaid Internships (Free), plus comprehensive Technical Certification Courses for ₹899.',
+  },
+  googleForm: {
+    title: 'Apply via Google Form',
+    badge: 'Alternative Quick Submission',
+    description:
+      'Prefer applying through Google Forms? You can submit your student information and resume directly via our official Google Form application portal.',
+    // Replace this link with your Google Form URL when ready:
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSc-placeholder-zimo-internships/viewform',
+    buttonLabel: 'Apply via Google Form',
+  },
+  pricing: {
+    internshipPaidFee: 1299,
+    internshipPaidLabel: 'Paid Internship (₹1,299)',
+    internshipUnpaidLabel: 'Unpaid Internship (Free)',
+    courseFee: 899,
+    courseFeeLabel: 'Course Certification (₹899)',
+  },
+  internshipTracks: [
+    {
+      id: 'INT-FSD-001',
+      title: 'Fullstack Development',
+      badge: 'Software Engineering',
+      duration: '1–3 Months',
+      workMode: 'Hybrid / Remote',
+      skills: ['React', 'Node.js', 'TypeScript', 'REST APIs', 'SQL / MongoDB', 'Tailwind CSS'],
+      summary:
+        'End-to-end fullstack development building modern React interfaces, Node.js microservices, and database systems with senior engineering code reviews.',
+      paidFee: 1299,
+      unpaidAvailable: true,
+    },
+    {
+      id: 'INT-PE-002',
+      title: 'Prompt Engineering',
+      badge: 'Generative AI',
+      duration: '1–3 Months',
+      workMode: 'Remote',
+      skills: ['Generative AI', 'LLM Prompting', 'Few-Shot Reasoning', 'RAG Pipelines', 'AI Workflows'],
+      summary:
+        'Master the design, testing, and optimization of production prompts, RAG architecture, agentic workflows, and LLM guardrails.',
+      paidFee: 1299,
+      unpaidAvailable: true,
+    },
+    {
+      id: 'INT-APP-003',
+      title: 'App Development',
+      badge: 'Mobile Engineering',
+      duration: '1–3 Months',
+      workMode: 'Hybrid / Remote',
+      skills: ['React Native / Flutter', 'Mobile UI', 'State Management', 'Android / iOS APIs', 'REST APIs'],
+      summary:
+        'Build cross-platform mobile apps for Android and iOS with native device integrations, state persistence, and responsive layouts.',
+      paidFee: 1299,
+      unpaidAvailable: true,
+    },
+    {
+      id: 'INT-DM-004',
+      title: 'Digital Marketing',
+      badge: 'Growth & Strategy',
+      duration: '1–3 Months',
+      workMode: 'Remote',
+      skills: ['Search Engine Optimization (SEO)', 'Social Media Strategy', 'Content Creation', 'Google Analytics', 'Lead Generation'],
+      summary:
+        'Execute search engine optimization (SEO), social media growth strategies, traffic analytics, and performance conversion marketing.',
+      paidFee: 1299,
+      unpaidAvailable: true,
+    },
+  ],
+  courseTracks: [
+    {
+      id: 'CRS-PY-101',
+      title: 'Python',
+      badge: 'Core Programming',
+      duration: '4 Weeks',
+      fee: 899,
+      skills: ['Python Basics', 'Control Flow', 'Data Structures', 'OOP', 'File Operations', 'Automation'],
+      summary:
+        'Comprehensive Python from scratch: syntax, data structures, object-oriented design, scripting, and practical project development for ₹899.',
+    },
+    {
+      id: 'CRS-WD-102',
+      title: 'Web Development (Python, Java, Javascript)',
+      badge: 'Multi-Stack Web',
+      duration: '6 Weeks',
+      fee: 899,
+      skills: ['HTML5 & CSS3', 'Modern JavaScript (ES6+)', 'Python Web', 'Java Backend', 'REST APIs'],
+      summary:
+        'Versatile multi-stack web development course spanning Python (Django/Flask), Java, and Modern JavaScript web frameworks for ₹899.',
+    },
+    {
+      id: 'CRS-PE-103',
+      title: 'Prompt Engineering',
+      badge: 'AI & LLMs',
+      duration: '4 Weeks',
+      fee: 899,
+      skills: ['LLM Basics', 'Zero/Few-Shot Prompting', 'Chain-of-Thought', 'Structured Output', 'AI Productivity Tools'],
+      summary:
+        'Learn to write robust, production-grade prompts, harness agentic tool patterns, and reduce AI hallucinations for ₹899.',
+    },
+    {
+      id: 'CRS-ML-104',
+      title: 'Machine Learning',
+      badge: 'Data Intelligence',
+      duration: '6 Weeks',
+      fee: 899,
+      skills: ['Python for ML', 'Supervised Learning', 'Unsupervised Learning', 'Scikit-Learn', 'Model Evaluation'],
+      summary:
+        'Hands-on Machine Learning with Python: linear regression, decision trees, clustering algorithms, and model evaluation for ₹899.',
+    },
+    {
+      id: 'CRS-DS-105',
+      title: 'Data Science',
+      badge: 'Analytics & Insights',
+      duration: '6 Weeks',
+      fee: 899,
+      skills: ['Pandas', 'NumPy', 'Data Cleaning', 'Matplotlib / Seaborn', 'Exploratory Data Analysis (EDA)'],
+      summary:
+        'Data analysis and visualization using Pandas, NumPy, and statistical charting to extract business insights from raw data for ₹899.',
+    },
+    {
+      id: 'CRS-NW-106',
+      title: 'Networking',
+      badge: 'Infrastructure & Protocols',
+      duration: '4 Weeks',
+      fee: 899,
+      skills: ['OSI Model', 'TCP/IP Protocol', 'IP Addressing & Subnetting', 'Routing & Switching', 'Network Security'],
+      summary:
+        'Foundational to intermediate computer networking: OSI layers, IP subnetting, routing, VLANs, and cyber security fundamentals for ₹899.',
+    },
+    {
+      id: 'CRS-DO-107',
+      title: 'DevOps',
+      badge: 'Cloud & CI/CD',
+      duration: '5 Weeks',
+      fee: 899,
+      skills: ['Git & GitHub', 'Docker Containerization', 'CI/CD Pipelines', 'Linux Basics', 'Cloud Deployment'],
+      summary:
+        'Master the modern deployment stack: Git collaboration, Docker containerization, and automated GitHub Actions CI/CD pipelines for ₹899.',
+    },
+  ],
 };
 
 const content = {

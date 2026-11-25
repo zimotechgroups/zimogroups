@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Maximize2, Compass, ArrowRight, MessageSquare, ShieldCheck } from 'lucide-react';
+import { MapPin, Maximize2, Compass, MessageSquare, ShieldCheck } from 'lucide-react';
 import type { LandPlot } from '../../../../shared/types';
 import { ResponsiveImage } from '../common/ResponsiveImage';
 import { Button } from '../common/Button';
@@ -105,30 +105,31 @@ export const LandPlotCard: React.FC<LandPlotCardProps> = ({ plot, onEnquire }) =
         </div>
       </div>
 
-      {/* Card Footer: Action Buttons */}
+      {/* Card Footer: Enquiry Action */}
       <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-slate-100 flex items-center justify-between gap-2">
-        <Link to={`/estate/land-plots/${plot.id}`} className="flex-1">
-          <Button
-            variant="secondary"
-            size="sm"
-            rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
-            className="w-full justify-center"
-          >
-            View Details
-          </Button>
-        </Link>
-
-        {onEnquire && (
+        {onEnquire ? (
           <Button
             variant="primary"
             size="sm"
             onClick={() => onEnquire(plot)}
             leftIcon={<MessageSquare className="w-3.5 h-3.5" />}
-            className="w-auto px-3"
-            title={`Enquire about Plot #${plot.plotNumber}`}
+            className="w-full justify-center"
+            title={`Enquire about Plot #${plot.plotNumber} to know about this place`}
           >
-            Enquire
+            Enquiry to Know About This Place
           </Button>
+        ) : (
+          <Link to={`/contact?subject=Enquiry on Plot #${plot.plotNumber} (${plot.layoutName})`} className="w-full">
+            <Button
+              variant="primary"
+              size="sm"
+              leftIcon={<MessageSquare className="w-3.5 h-3.5" />}
+              className="w-full justify-center"
+              title={`Enquire about Plot #${plot.plotNumber} to know about this place`}
+            >
+              Enquiry to Know About This Place
+            </Button>
+          </Link>
         )}
       </div>
     </article>
@@ -136,3 +137,4 @@ export const LandPlotCard: React.FC<LandPlotCardProps> = ({ plot, onEnquire }) =
 };
 
 export default LandPlotCard;
+

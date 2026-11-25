@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AlertCircle } from 'lucide-react';
 import { hrApi } from '../../api/hr';
 import { HRNav } from './HRNav';
 import { LoadingState } from '../../components/common/LoadingState';
@@ -27,7 +28,7 @@ import { useAuth } from '../../context/AuthContext';
 
 export const HRPositions: React.FC = () => {
   const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState<'jobs' | 'internships'>('jobs');
+  const [activeTab, setActiveTab] = useState<'jobs' | 'internships'>('internships');
 
   // Jobs state
   const [jobs, setJobs] = useState<JobOpening[]>([]);
@@ -70,7 +71,7 @@ export const HRPositions: React.FC = () => {
     duration: '3 Months',
     workMode: 'Hybrid' as InternshipWorkMode,
     location: 'Viluppuram, Tamil Nadu',
-    stipend: '₹10,000 / month [DEMO - Owner to Confirm]',
+    stipend: '₹10,000 / month [Owner to Confirm]',
     responsibilities: 'Assist in front-end component development and bug fixing',
     deadline: '2026-12-31',
     status: 'available' as InternshipAvailabilityStatus,
@@ -159,7 +160,7 @@ export const HRPositions: React.FC = () => {
   const handleOpenEditJob = (job: JobOpening) => {
     setEditingJobId(job.id);
     setJobFormData({
-      title: job.title,
+      title: job.title.replace(/^\[(DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/i, ''),
       company: job.company,
       department: job.department,
       location: job.location,
@@ -171,7 +172,7 @@ export const HRPositions: React.FC = () => {
       responsibilities: job.responsibilities.join('; '),
       applicationDeadline: job.applicationDeadline,
       status: job.status,
-      summary: job.summary,
+      summary: (job.summary || '').replace(/^\[(DEMO|TEST)(?:\s*(?:OPENING|INTERNSHIP|EXPIRED|DRAFT|CLOSED))?\]\s*/i, ''),
       salary: job.salary || '',
     });
     setIsJobModalOpen(true);
@@ -243,7 +244,7 @@ export const HRPositions: React.FC = () => {
   const handleOpenEditIntern = (intern: InternshipListing) => {
     setEditingInternId(intern.id);
     setInternFormData({
-      title: intern.title,
+      title: intern.title.replace(/^\[(DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/i, ''),
       division: intern.division,
       requiredSkills: intern.requiredSkills.join(', '),
       eligibility: intern.eligibility.join(', '),
@@ -254,7 +255,7 @@ export const HRPositions: React.FC = () => {
       responsibilities: intern.responsibilities.join('; '),
       deadline: intern.deadline,
       status: intern.status,
-      summary: intern.summary,
+      summary: (intern.summary || '').replace(/^\[(DEMO|TEST)(?:\s*(?:OPENING|INTERNSHIP|EXPIRED|DRAFT|CLOSED|RECORD))?\]\s*/i, ''),
     });
     setIsInternModalOpen(true);
   };
@@ -317,7 +318,7 @@ export const HRPositions: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-16">
-      <SEO title="Manage Positions & Postings | ZIMO Groups HR" noIndex={true} />
+      <SEO title="Manage Positions & Postings | ZIMO Networks Admin" noIndex={true} />
       <HRNav />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -352,17 +353,6 @@ export const HRPositions: React.FC = () => {
         {/* Tab Controls */}
         <div className="mt-6 flex border-b border-gray-200 space-x-6">
           <button
-            onClick={() => setActiveTab('jobs')}
-            className={`pb-3 text-sm font-bold border-b-2 transition-colors ${
-              activeTab === 'jobs'
-                ? 'border-blue-600 text-blue-600'
-                : 'border-transparent text-gray-500 hover:text-gray-800'
-            }`}
-            data-testid="tab-jobs"
-          >
-            Job Openings ({jobs.length})
-          </button>
-          <button
             onClick={() => setActiveTab('internships')}
             className={`pb-3 text-sm font-bold border-b-2 transition-colors ${
               activeTab === 'internships'
@@ -371,13 +361,34 @@ export const HRPositions: React.FC = () => {
             }`}
             data-testid="tab-internships"
           >
-            Internship Programs ({internships.length})
+            Internship Programs ({internships.length}) &bull; Active Offerings
+          </button>
+          <button
+            onClick={() => setActiveTab('jobs')}
+            className={`pb-3 text-sm font-bold border-b-2 transition-colors ${
+              activeTab === 'jobs'
+                ? 'border-blue-600 text-blue-600'
+                : 'border-transparent text-gray-500 hover:text-gray-800'
+            }`}
+            data-testid="tab-jobs"
+          >
+            Job Openings ({jobs.length}) &bull; No Openings
           </button>
         </div>
 
         {/* Jobs Tab Content */}
         {activeTab === 'jobs' && (
           <div className="mt-6">
+            {/* Notice: No Job Openings */}
+            <div className="mb-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+              <div>
+                <h4 className="font-bold text-xs uppercase tracking-wider text-amber-950">Company Status: No Active Job Openings</h4>
+                <p className="text-xs text-amber-800 mt-0.5 leading-relaxed">
+                  ZIMO Groups does not currently offer lateral or full-time job openings. The company exclusively provides student internships and technical certification courses. All active student applications should be managed through the <strong>Internship Programs</strong> tab.
+                </p>
+              </div>
+            </div>
             {jobsLoading ? (
               <div className="py-20 bg-white rounded-xl border border-gray-200">
                 <LoadingState message="Loading job listings..." />
@@ -405,10 +416,10 @@ export const HRPositions: React.FC = () => {
                       {jobs.map((job) => (
                         <tr key={job.id} className="hover:bg-gray-50 transition-colors">
                           <td className="px-6 py-4 font-mono font-medium text-xs text-blue-600">
-                            {job.id}
+                            {job.id.replace(/^(?:DEMO|TEST)-/, '')}
                           </td>
                           <td className="px-6 py-4">
-                            <div className="font-semibold text-gray-900">{job.title}</div>
+                            <div className="font-semibold text-gray-900">{job.title.replace(/^\[(DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/i, '')}</div>
                             <div className="text-xs text-gray-500">{job.company}</div>
                           </td>
                           <td className="px-6 py-4 text-gray-800">{job.department}</td>
@@ -534,10 +545,10 @@ export const HRPositions: React.FC = () => {
                       {internships.map((intern) => (
                         <tr key={intern.id} className="hover:bg-gray-50 transition-colors">
                           <td className="px-6 py-4 font-mono font-medium text-xs text-purple-600">
-                            {intern.id}
+                            {intern.id.replace(/^(?:DEMO|TEST)-/, '')}
                           </td>
                           <td className="px-6 py-4">
-                            <div className="font-semibold text-gray-900">{intern.title}</div>
+                            <div className="font-semibold text-gray-900">{intern.title.replace(/^\[(DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/i, '')}</div>
                             <div className="text-xs text-gray-500">{intern.division}</div>
                           </td>
                           <td className="px-6 py-4 text-xs text-gray-700">

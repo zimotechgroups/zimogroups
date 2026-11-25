@@ -217,6 +217,9 @@ export interface InternshipListing {
   deadline: string; // YYYY-MM-DD
   status: InternshipAvailabilityStatus;
   summary: string;
+  categoryType?: 'internship' | 'course';
+  paidFee?: number; // 1299 for paid internship, 899 for courses
+  unpaidAvailable?: boolean; // true for internships
   isDemo: boolean;
   createdAt?: string;
   updatedAt?: string;
@@ -236,6 +239,8 @@ export interface InternshipEducationDetails {
   degree: string;
   institution: string;
   graduationYear: string;
+  department?: string;
+  yearOfStudy?: string;
 }
 
 export interface InternshipApplicationSubmission {
@@ -246,6 +251,9 @@ export interface InternshipApplicationSubmission {
   educationDetails: InternshipEducationDetails;
   skills: string[];
   portfolioUrl?: string;
+  programType?: 'paid_internship' | 'unpaid_internship' | 'course';
+  selectedTrack?: string;
+  queries?: string;
   consent: boolean;
   hp_website?: string;
 }
@@ -261,6 +269,10 @@ export interface InternshipApplicationRecord {
   educationDetails: InternshipEducationDetails;
   skills: string[];
   portfolioUrl?: string;
+  programType?: 'paid_internship' | 'unpaid_internship' | 'course';
+  selectedTrack?: string;
+  queries?: string;
+  fee?: number;
   resume: StoredResumeFile;
   consent: boolean;
   ipAddress?: string;
@@ -379,6 +391,12 @@ export interface HRUnifiedApplication {
     noticePeriodDays?: number;
     portfolioUrl?: string;
     coverLetter?: string;
+    programType?: string;
+    selectedTrack?: string;
+    fee?: string;
+    queries?: string;
+    department?: string;
+    yearOfStudy?: string;
   };
   consent: boolean;
   status: HRApplicationStatus;
@@ -436,7 +454,9 @@ export type LandAvailabilityStatus = (typeof LAND_AVAILABILITY_STATUSES)[number]
 
 export interface LandPlot {
   id: string;
+  layoutId?: string;
   layoutName: LandLayoutName;
+  tamilLayoutName?: string;
   plotNumber: string;
   propertyType: string;
   totalAreaSqFt: number;
@@ -447,22 +467,37 @@ export interface LandPlot {
   surveyNumber?: string;
   fullAddress: string;
   village: string;
+  town?: string;
   taluk: string;
-  district: EstateLocation;
+  district: string;
   state: 'Tamil Nadu';
+  country?: 'India';
   pinCode: string;
   coordinates?: { lat: number; lng: number };
+  googleMapsCoordinates?: string;
+  googleMapsSearchRef?: string;
+  locationVerified?: boolean;
   nearbyLandmarks?: string[];
   propertyDescription: string;
   price?: number;
+  pricePerSqFt?: number;
+  pricingType?: 'fixed' | 'negotiable' | 'on_request';
+  priceVisible?: boolean;
   priceDisplay: string;
+  lastPriceUpdatedDate?: string;
   propertyImages: string[];
   layoutMap: string;
+  galleryImages?: string[];
   availabilityStatus: LandAvailabilityStatus;
+  dataVerificationStatus?: 'Verified' | 'Pending Verification' | 'Unverified';
+  approvalStatus?: 'Approved' | 'Pending' | 'Rejected';
+  approvedBy?: string;
+  penMarkingDetected?: boolean;
   soldMarkingConfirmed?: boolean;
   verificationNotes?: string;
   createdDate: string;
   lastUpdatedDate: string;
+  publishedDate?: string;
 }
 
 export interface LandEnquirySubmission {

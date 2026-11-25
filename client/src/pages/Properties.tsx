@@ -201,14 +201,14 @@ export const Properties: React.FC = () => {
     <div className="space-y-0">
       <SEO
         title="Properties & Land Registry | ZIMO Estate"
-        description="Browse verified commercial land, agricultural tracts, residential plots, and industrial properties strictly in Viluppuram, Panruti, and Cuddalore."
+        description="Browse verified commercial land, agricultural tracts, residential plots, and industrial properties all over Tamil Nadu."
         canonicalPath="/estate/properties"
       />
       {/* 1. Page Hero with single H1 */}
       <PageHero
         badge="ZIMO Estate Catalog"
         title="Verified Property Listings"
-        subtitle="Explore legally surveyed residential, commercial, agricultural, and industrial land parcels across our 3 approved administrative locations."
+        subtitle="Explore legally surveyed residential, commercial, agricultural, and industrial land parcels all over Tamil Nadu."
         breadcrumb={[
           { label: 'Home', href: '/' },
           { label: 'Our Companies', href: '/companies' },
@@ -301,7 +301,7 @@ export const Properties: React.FC = () => {
                 title="No matching properties found"
                 description={
                   rejectedLocation
-                    ? `The requested location "${rejectedLocation}" is outside our verified service areas (Viluppuram, Panruti, Cuddalore). Please select an approved location.`
+                    ? `The requested location "${rejectedLocation}" is outside our verified service areas in Tamil Nadu. Please select an approved location.`
                     : 'We could not find any active verified listings matching your specific filter criteria. Try expanding your search or clearing active filters.'
                 }
                 actionLabel="Clear All Filters"

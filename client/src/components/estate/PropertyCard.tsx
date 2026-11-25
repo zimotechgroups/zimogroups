@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Maximize2, Tag, ArrowRight } from 'lucide-react';
+import { MapPin, Maximize2, Tag, MessageSquare } from 'lucide-react';
 import type { PropertyListing } from '../../../../shared/types';
 import { ResponsiveImage } from '../common/ResponsiveImage';
 import { Button } from '../common/Button';
@@ -147,30 +147,32 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
         </div>
       </div>
 
-      {/* Card Footer: View Details Button */}
+      {/* Card Footer: Enquiry Button */}
       <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-slate-100 flex items-center justify-between gap-3">
         <span className="text-[11px] text-slate-400 font-mono">
           ID: {property.id.replace(/^DEMO-/, '')}
         </span>
         {onViewDetails ? (
           <Button
-            variant="secondary"
+            variant="primary"
             size="sm"
             onClick={() => onViewDetails(property)}
-            rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
+            leftIcon={<MessageSquare className="w-3.5 h-3.5" />}
             className="w-auto"
+            title={`Enquire about ${property.title}`}
           >
-            View Details
+            Enquiry
           </Button>
         ) : (
           <Link to={`/estate/properties/${property.id}`}>
             <Button
-              variant="secondary"
+              variant="primary"
               size="sm"
-              rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
+              leftIcon={<MessageSquare className="w-3.5 h-3.5" />}
               className="w-auto"
+              title={`Enquire about ${property.title}`}
             >
-              View Details
+              Enquiry
             </Button>
           </Link>
         )}

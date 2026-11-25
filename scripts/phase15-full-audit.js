@@ -610,6 +610,8 @@ async function runPhase15FullAudit() {
     );
 
     // Lazy loading on images
+    await page.goto(`${clientUrl}/estate/properties`, { waitUntil: 'networkidle0' });
+    await page.waitForSelector('article', { timeout: 4000 }).catch(() => {});
     const lazyImages = await page.$$eval('img[loading="lazy"]', (imgs) => imgs.length);
     assert(lazyImages > 0, `All responsive content images configured with loading="lazy"`, 'Performance');
 

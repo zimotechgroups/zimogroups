@@ -6,6 +6,7 @@ import { MainLayout } from './layouts/MainLayout';
 import { LoadingState } from './components/common/LoadingState';
 import { Home } from './pages/Home';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
+import { ScrollToTop } from './components/common/ScrollToTop';
 
 // Dynamic code splitting for optimized bundle delivery and reduced Initial JS payload
 const About = React.lazy(() => import('./pages/About').then((m) => ({ default: m.About })));
@@ -43,6 +44,7 @@ export const App: React.FC = () => {
     <ErrorBoundary>
       <AuthProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <MainLayout>
             <Suspense fallback={<div className="py-24"><LoadingState message="Loading page..." /></div>}>
               <Routes>
@@ -70,8 +72,9 @@ export const App: React.FC = () => {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/privacy" element={<Privacy />} />
 
-                {/* Administrative Routes */}
+                {/* Estate Administrative Routes */}
                 <Route path="/admin/login" element={<AdminLogin />} />
+                <Route path="/admin/estate/login" element={<AdminLogin defaultPortal="estate" />} />
                 <Route path="/admin" element={<Navigate to="/admin/estate" replace />} />
                 <Route
                   path="/admin/estate"
@@ -84,7 +87,74 @@ export const App: React.FC = () => {
                   }
                 />
 
-                {/* HR Administrative Routes */}
+                {/* Networks Administrative Routes */}
+                <Route path="/admin/networks/login" element={<AdminLogin defaultPortal="networks" />} />
+                <Route
+                  path="/admin/networks"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={[
+                        'superadmin',
+                        'super_admin',
+                        'hr_admin',
+                        'hr_manager',
+                        'hr_viewer',
+                      ]}
+                    >
+                      <HROverview />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/networks/applications"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={[
+                        'superadmin',
+                        'super_admin',
+                        'hr_admin',
+                        'hr_manager',
+                        'hr_viewer',
+                      ]}
+                    >
+                      <HRApplications />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/networks/applications/:id"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={[
+                        'superadmin',
+                        'super_admin',
+                        'hr_admin',
+                        'hr_manager',
+                        'hr_viewer',
+                      ]}
+                    >
+                      <HRApplicationDetail />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/networks/positions"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={[
+                        'superadmin',
+                        'super_admin',
+                        'hr_admin',
+                        'hr_manager',
+                        'hr_viewer',
+                      ]}
+                    >
+                      <HRPositions />
+                    </ProtectedRoute>
+                  }
+                />
+
+                {/* HR Aliases for backward compatibility */}
                 <Route
                   path="/hr"
                   element={
@@ -101,7 +171,7 @@ export const App: React.FC = () => {
                     </ProtectedRoute>
                   }
                 />
-                <Route path="/hr/overview" element={<Navigate to="/hr" replace />} />
+                <Route path="/hr/overview" element={<Navigate to="/admin/networks" replace />} />
                 <Route
                   path="/hr/applications"
                   element={

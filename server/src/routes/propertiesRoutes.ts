@@ -238,7 +238,7 @@ export const SERVER_DEMO_PROPERTIES = [
   // UNPUBLISHED DRAFT (MUST NEVER BE ACCESSIBLE VIA DETAIL PAGE)
   {
     id: 'DEMO-PROP-DRAFT-009',
-    title: '[DEMO - DRAFT] Internal Property Review Item',
+    title: 'Internal Property Review Item',
     category: 'Residential',
     transactionType: 'Sale',
     location: 'Viluppuram',
@@ -253,14 +253,14 @@ export const SERVER_DEMO_PROPERTIES = [
     shortDescription: '[DRAFT - SHOULD NEVER BE SHOWN]',
     status: 'draft',
     isComplete: true,
-    isDemo: true,
+    isDemo: false,
     createdAt: '2026-02-21T00:00:00Z',
     updatedAt: '2026-02-21T00:00:00Z',
   },
   // INCOMPLETE (MUST NEVER BE ACCESSIBLE VIA DETAIL PAGE)
   {
     id: 'DEMO-PROP-INCOMPLETE-010',
-    title: '[DEMO - INCOMPLETE] Missing Documentation Item',
+    title: 'Missing Documentation Item',
     category: 'Commercial',
     transactionType: 'Sale',
     location: 'Cuddalore',
@@ -275,7 +275,7 @@ export const SERVER_DEMO_PROPERTIES = [
     shortDescription: '[INCOMPLETE - SHOULD NEVER BE SHOWN]',
     status: 'published',
     isComplete: false,
-    isDemo: true,
+    isDemo: false,
     createdAt: '2026-02-22T00:00:00Z',
     updatedAt: '2026-02-22T00:00:00Z',
   },

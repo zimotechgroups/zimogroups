@@ -25,21 +25,19 @@ export const SITE_CONFIG = {
   },
   
   contact: {
-    officialEmail: '[OWNER TO CONFIRM: Official Corporate Email]',
-    officialPhone: '[OWNER TO CONFIRM: Official Corporate Phone Number]',
+    officialEmail: 'zimogroups@gmail.com',
+    officialPhone: '+91 82486 23651',
     headquartersAddress: {
-      line1: '[OWNER TO CONFIRM: Head Office Address Line 1]',
-      line2: '[OWNER TO CONFIRM: Head Office Address Line 2]',
-      city: '[OWNER TO CONFIRM: City / District]',
+      line1: '6/1 Muthaiya Nagar, Thattanchavadi',
+      line2: 'Panruti',
+      city: 'Cuddalore',
       state: 'Tamil Nadu',
       country: 'India',
-      postalCode: '[OWNER TO CONFIRM: Postal Code]',
+      postalCode: '607106',
     },
-    businessHours: '[OWNER TO CONFIRM: Business Working Hours]',
+    businessHours: '9:30 AM to 7:00 PM',
     estateOperatingDistricts: [
-      { name: 'Viluppuram', state: 'Tamil Nadu', country: 'India' },
-      { name: 'Panruti', state: 'Tamil Nadu', country: 'India' },
-      { name: 'Cuddalore', state: 'Tamil Nadu', country: 'India' },
+      { name: 'All Over Tamil Nadu', state: 'Tamil Nadu', country: 'India' },
     ],
   },
 
@@ -50,42 +48,41 @@ export const SITE_CONFIG = {
       label: 'Our Companies', 
       href: '/companies',
       children: [
-        { label: 'ZIMO Estate', href: '/estate', note: 'Serving Viluppuram, Panruti & Cuddalore' },
-        { label: 'ZIMO Networks', href: '/networks', note: 'Software, Hardware & IoT Solutions' }
+        { label: 'ZIMO Estate', href: '/estate', note: 'Serving All Over Tamil Nadu' },
+        { label: 'ZIMO Networks', href: '/networks', note: 'Software, Web & IoT Solutions' }
       ]
     },
     { label: 'Properties', href: '/properties' },
     { label: 'Careers', href: '/careers', badge: 'Hiring' },
-    { label: 'Contact', href: '/contact' },
   ],
 
   companies: {
     estate: {
       name: 'ZIMO Estate',
-      shortDescription: 'Premier real estate and property consultancy serving exclusively Viluppuram, Panruti, and Cuddalore in Tamil Nadu.',
-      exclusiveServiceAreas: ['Viluppuram', 'Panruti', 'Cuddalore'],
+      shortDescription: 'Premier real estate and property consultancy serving all over Tamil Nadu.',
+      exclusiveServiceAreas: ['All Over Tamil Nadu'],
       state: 'Tamil Nadu',
       country: 'India',
-      overview: '[OWNER TO CONFIRM: Official ZIMO Estate Corporate Overview]',
+      overview: 'Official scope of confirmed ZIMO Estate brokerage, title due diligence, DTCP/Patta advisory, and land transactions across Tamil Nadu.',
       coreOfferings: [
         {
           title: 'Direct Property Transactions',
           description: 'Facilitating transparent sale, rent, and lease arrangements across certified residential, commercial, and agricultural properties.'
         },
         {
-          title: 'Strict Geographic Specialization',
-          description: 'Dedicated regional focus confined exclusively to Viluppuram, Panruti, and Cuddalore for deep localized market integrity.'
+          title: 'All Over Tamil Nadu Service Reach',
+          description: 'Dedicated regional presence serving property buyers, sellers, and investors all over Tamil Nadu.'
         },
         {
           title: 'Title Verification & Documentation Support',
-          description: '[OWNER TO CONFIRM: Scope of legal and documentation support services]'
+          description: 'Official scope of confirmed ZIMO Estate brokerage, title due diligence, DTCP/Patta advisory, and land transactions.'
         }
       ]
     },
     networks: {
       name: 'ZIMO Networks',
-      shortDescription: 'A technology services and product-based company delivering end-to-end software, hardware, IoT, embedded systems, and technical training solutions.',
-      overview: 'ZIMO Networks is a technology services and product-based company providing end-to-end software and hardware solutions, including custom software development, web and mobile applications, AI and ML solutions, IoT systems, embedded and automation solutions, electronic product development, and customized technology products. We also offer project development, prototyping, product design, system integration, testing, deployment, and technical support services. Additionally, we provide internship opportunities, hands-on training, and practical project experience to help students develop industry-relevant technical skills. Our focus is on delivering high-quality, reliable, innovative, and customer-centric solutions for real-world needs.',
+      shortDescription: 'A technology services and product-based company delivering custom software, web & mobile applications, AI/ML, IoT systems, and student technical training.',
+      overview: 'ZIMO Networks delivers custom software, web & mobile applications, AI/ML, and IoT solutions. We provide high-quality digital development, technical support, and practical student internship training.',
       coreOfferings: [
         {
           title: 'Custom Software & Mobile Applications',
@@ -96,12 +93,12 @@ export const SITE_CONFIG = {
           description: 'Practical artificial intelligence, machine learning pipelines, and cloud platform architecture addressing real-world operational challenges.'
         },
         {
-          title: 'IoT, Embedded & Automation Systems',
-          description: 'Connected IoT systems, embedded microcontroller engineering, industrial automation, and custom electronic product prototyping.'
+          title: 'IoT & Smart Connected Systems',
+          description: 'Connected IoT systems, cloud telemetry, sensor networks, and smart digital automation.'
         },
         {
-          title: 'Product Design & System Integration',
-          description: 'Full lifecycle engineering spanning rapid prototyping, hardware-software integration, rigorous testing, and continuous technical support.'
+          title: 'Product Engineering & System Integration',
+          description: 'Full lifecycle engineering spanning system architecture, API integration, rigorous testing, and continuous technical support.'
         },
         {
           title: 'Internships & Practical Project Training',
@@ -162,7 +159,7 @@ export const SITE_CONFIG = {
   },
 
   disclaimers: {
-    estateJurisdiction: 'ZIMO Estate operates strictly within the territorial bounds of Viluppuram, Panruti, and Cuddalore, Tamil Nadu, India. Inquiries outside these jurisdictions cannot be serviced.',
+    estateJurisdiction: 'ZIMO Estate operates all over Tamil Nadu, India.',
     demoDataNotice: 'Items marked with "DEMO" are sample illustrations for layout verification and do not represent active business inventory or hiring positions.',
     copyrightYear: '2026',
     copyrightHolder: 'ZIMO Groups. All rights reserved.',

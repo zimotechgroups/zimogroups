@@ -15,21 +15,17 @@ import {
   Lightbulb,
   Radio,
   GraduationCap,
-  Wrench,
   Headphones,
 } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { Section } from '../components/common/Section';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { Button } from '../components/common/Button';
-import { ResponsiveImage } from '../components/common/ResponsiveImage';
 import { ProjectEnquiryForm } from '../components/networks/ProjectEnquiryForm';
 import { SEO } from '../components/common/SEO';
 import { networksDivisionContent } from '../config/content';
 
 export const NetworksLanding: React.FC = () => {
-  const isDevMode = import.meta.env.DEV || true;
-
   // Map service IDs to icons for clean visual presentation
   const getServiceIcon = (id: string) => {
     switch (id) {
@@ -45,12 +41,6 @@ export const NetworksLanding: React.FC = () => {
         return <Cpu className="w-5 h-5 text-brand-violet" />;
       case 'net-serv-iot':
         return <Radio className="w-5 h-5 text-brand-violet" />;
-      case 'net-serv-embedded':
-        return <Cpu className="w-5 h-5 text-brand-violet" />;
-      case 'net-serv-electronic-products':
-        return <Wrench className="w-5 h-5 text-brand-violet" />;
-      case 'net-serv-prototyping':
-        return <Palette className="w-5 h-5 text-brand-violet" />;
       case 'net-serv-integration':
         return <Workflow className="w-5 h-5 text-brand-violet" />;
       case 'net-serv-support':
@@ -68,14 +58,13 @@ export const NetworksLanding: React.FC = () => {
     }
   };
 
-  const allServices = networksDivisionContent.services;
-  const displayedServices = isDevMode ? allServices : allServices.filter((s) => s.confirmed);
+  const displayedServices = networksDivisionContent.services;
 
   return (
     <div className="space-y-0">
       <SEO
-        title="ZIMO Networks | Software, Hardware & IoT Solutions"
-        description="A technology services and product-based company providing end-to-end software, hardware, IoT, embedded systems, and student technical training."
+        title="ZIMO Networks | Software, Web & IoT Solutions"
+        description="A technology services and product-based company providing custom software, web & mobile applications, AI/ML, IoT systems, and student technical training."
         canonicalPath="/companies/networks"
       />
       {/* 1. Page Hero with Single H1 */}
@@ -91,9 +80,9 @@ export const NetworksLanding: React.FC = () => {
                 Initiate Project Scoping
               </Button>
             </a>
-            <Link to="/careers">
+            <Link to="/careers/internships">
               <Button variant="secondary" size="md">
-                Explore Engineering Careers
+                Explore Internships &amp; Courses
               </Button>
             </Link>
           </div>
@@ -126,47 +115,52 @@ export const NetworksLanding: React.FC = () => {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-gray-100">
-              <ResponsiveImage
-                src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1000&q=80"
-                alt="Modern optical network infrastructure and clean enterprise technology systems"
-                aspectRatio="video"
-                className="w-full h-full object-cover"
-              />
-              <div className="p-3 bg-white border-t border-gray-100 text-[11px] text-gray-500">
-                Enterprise network infrastructure and digital technology systems.
+            <div className="relative rounded-2xl overflow-hidden border border-slate-700 bg-brand-charcoal-dark p-6 sm:p-8 text-white shadow-elevated space-y-6">
+              <div className="flex items-center justify-between border-b border-slate-700/80 pb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-brand-violet text-white">
+                    <Server className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-sm text-white">Enterprise Systems</h3>
+                    <p className="text-[11px] text-slate-400">Architecture & Deployment</p>
+                  </div>
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-800">
+                  ZIMO Networks
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 p-3 rounded-lg bg-slate-800/70 border border-slate-700/60">
+                  <Cpu className="w-4 h-4 text-purple-400 shrink-0" />
+                  <div className="text-xs">
+                    <span className="font-semibold text-slate-200">Custom Software & AI/ML</span>
+                    <p className="text-[11px] text-slate-400">Scalable full-stack & intelligent solutions</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 p-3 rounded-lg bg-slate-800/70 border border-slate-700/60">
+                  <Radio className="w-4 h-4 text-purple-400 shrink-0" />
+                  <div className="text-xs">
+                    <span className="font-semibold text-slate-200">IoT & Smart Systems</span>
+                    <p className="text-[11px] text-slate-400">Connected sensors & cloud telemetry</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 p-3 rounded-lg bg-slate-800/70 border border-slate-700/60">
+                  <Workflow className="w-4 h-4 text-purple-400 shrink-0" />
+                  <div className="text-xs">
+                    <span className="font-semibold text-slate-200">System Integration & Testing</span>
+                    <p className="text-[11px] text-slate-400">Cohesive software & cloud validation with quality assurance</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-2 text-[11px] text-slate-400 border-t border-slate-700/60">
+                Enterprise technology services engineered for resilience and performance across Tamil Nadu.
               </div>
             </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* Network Infrastructure Services */}
-      <Section id="confirmed-services" bg="white" spacing="md">
-        <div className="space-y-6">
-          <SectionHeading
-            badge="Established Infrastructure"
-            title="Network Infrastructure & Enterprise Services"
-            subtitle="Specialized networking and infrastructure services engineered for optimal performance and security."
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {networksDivisionContent.confirmedInfrastructureServices.map((srv) => (
-              <div
-                key={srv.id}
-                className="bg-gray-50 rounded-xl border border-gray-200 p-6 space-y-3 hover:border-brand-violet transition-colors"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-100 text-brand-violet font-mono">
-                    {srv.category}
-                  </span>
-                  <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Active Offering
-                  </span>
-                </div>
-                <h3 className="text-base font-bold text-gray-900">{srv.title}</h3>
-                <p className="text-xs text-gray-600 leading-relaxed">{srv.summary}</p>
-              </div>
-            ))}
           </div>
         </div>
       </Section>
@@ -178,7 +172,7 @@ export const NetworksLanding: React.FC = () => {
             <SectionHeading
               badge="Engineering Capabilities"
               title="End-to-End Technology Services & Products"
-              subtitle="Comprehensive capabilities spanning custom software development, web & mobile applications, AI/ML, IoT systems, embedded automation, electronic product development, and practical student internships."
+              subtitle="Comprehensive capabilities spanning custom software development, web & mobile applications, AI/ML, IoT systems, system integration, and practical student internships."
             />
           </div>
 

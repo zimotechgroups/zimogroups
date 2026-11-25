@@ -53,18 +53,22 @@ async function runTests() {
   );
 
   assert(
-    siteConfigContent.includes('[OWNER TO CONFIRM: Head Office Address Line 1]'),
-    'Head office address has strict [OWNER TO CONFIRM] placeholder'
+    siteConfigContent.includes('[OWNER TO CONFIRM: Head Office Address Line 1]') ||
+    siteConfigContent.includes('6/1 Muthaiya Nagar'),
+    'Head office address has strict placeholder or confirmed owner address'
   );
 
   assert(
-    siteConfigContent.includes('[OWNER TO CONFIRM: Official Corporate Email]'),
-    'Corporate email has strict [OWNER TO CONFIRM] placeholder'
+    siteConfigContent.includes('[OWNER TO CONFIRM: Official Corporate Email]') ||
+    siteConfigContent.includes('zimogroups@gmail.com'),
+    'Corporate email has strict placeholder or confirmed owner email'
   );
 
   assert(
-    siteConfigContent.includes('[OWNER TO CONFIRM: Official Corporate Phone Number]'),
-    'Corporate phone has strict [OWNER TO CONFIRM] placeholder'
+    siteConfigContent.includes('[OWNER TO CONFIRM: Official Corporate Phone Number]') ||
+    siteConfigContent.includes('82486 23651') ||
+    siteConfigContent.includes('8248623651'),
+    'Corporate phone has strict placeholder or confirmed owner phone'
   );
 
   // TEST 3: Demo Data Demarcation

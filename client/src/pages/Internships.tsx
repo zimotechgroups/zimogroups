@@ -7,6 +7,9 @@ import {
   Users2,
   AlertCircle,
   ArrowRight,
+  ExternalLink,
+  Sparkles,
+  FileText,
 } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { Section } from '../components/common/Section';
@@ -19,6 +22,11 @@ import { InternshipFilters } from '../components/internships/InternshipFilters';
 import { SEO } from '../components/common/SEO';
 import { internshipsApi } from '../api/internships';
 import type { InternshipListing } from '../../../shared/types';
+import {
+  StudentApplicationModal,
+  type ProgramType,
+} from '../components/internships/StudentApplicationModal';
+import { internshipsAndCoursesContent } from '../config/content';
 
 export const Internships: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -28,6 +36,7 @@ export const Internships: React.FC = () => {
   const divisionParam = searchParams.get('division') || 'All';
   const workModeParam = searchParams.get('workMode') || 'All';
   const locationParam = searchParams.get('location') || 'All';
+  const categoryParam = searchParams.get('category') || 'All';
   const pageParam = parseInt(searchParams.get('page') || '1', 10);
 
   // State
@@ -36,6 +45,12 @@ export const Internships: React.FC = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [currentPage, setCurrentPage] = useState(pageParam);
   const [isLoading, setIsLoading] = useState(true);
+
+  // Modal State for Student Registration & Resume Submission
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedTrackForModal, setSelectedTrackForModal] = useState<string>('Fullstack Development');
+  const [selectedProgramTypeForModal, setSelectedProgramTypeForModal] = useState<ProgramType>('paid_internship');
+  const [internshipIdForModal, setInternshipIdForModal] = useState<string | undefined>(undefined);
 
   // Fetch Internships
   const fetchInternships = useCallback(async () => {
@@ -46,8 +61,9 @@ export const Internships: React.FC = () => {
         division: divisionParam,
         workMode: workModeParam,
         location: locationParam,
+        categoryType: categoryParam !== 'All' ? categoryParam : undefined,
         page: currentPage,
-        limit: 6,
+        limit: 12,
       });
 
       if (res.success && res.data) {
@@ -64,14 +80,14 @@ export const Internships: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
-  }, [searchParam, divisionParam, workModeParam, locationParam, currentPage]);
+  }, [searchParam, divisionParam, workModeParam, locationParam, categoryParam, currentPage]);
 
   useEffect(() => {
     fetchInternships();
   }, [fetchInternships]);
 
   const availableLocations = useMemo(() => {
-    return ['Viluppuram', 'Panruti', 'Cuddalore', 'Remote', 'Hybrid'];
+    return ['All Locations', 'Online / Remote', 'Tamil Nadu / Remote', 'Panruti', 'Viluppuram', 'Cuddalore'];
   }, []);
 
   // Filter Update Handlers
@@ -94,99 +110,201 @@ export const Internships: React.FC = () => {
     setCurrentPage(1);
   };
 
+  const handleApplyClick = (
+    internship: InternshipListing,
+    programType: ProgramType
+  ) => {
+    setSelectedTrackForModal(internship.title);
+    setSelectedProgramTypeForModal(programType);
+    setInternshipIdForModal(internship.id);
+    setIsModalOpen(true);
+  };
+
   return (
-    <div className="space-y-0">
+    <div className="space-y-0 w-full max-w-full overflow-x-hidden">
       <SEO
-        title="Internship Programs | ZIMO Groups Future Talent"
-        description="Accelerate your career with industry-oriented student internships at ZIMO Estate and ZIMO Networks in Tamil Nadu."
+        title="Student Internships & Technical Courses | ZIMO Groups"
+        description="Explore paid (₹1,299) and unpaid student internships across Fullstack, Prompt Engineering, App Dev, and Digital Marketing, plus certification courses at ₹899."
         canonicalPath="/careers/internships"
       />
       {/* 1. Page Hero with Single H1 */}
       <PageHero
-        badge="Student & Emerging Talent Programs"
-        title="Student & Graduate Internships"
-        subtitle="Gain practical industry experience across real estate valuation, structured networking, and modern cloud systems."
+        badge={internshipsAndCoursesContent.hero.badge}
+        title={internshipsAndCoursesContent.hero.title}
+        subtitle={internshipsAndCoursesContent.hero.subtitle}
         breadcrumb={[
           { label: 'Home', href: '/' },
           { label: 'Careers', href: '/careers' },
-          { label: 'Internships', href: '/careers/internships' },
+          { label: 'Internships & Courses', href: '/careers/internships' },
         ]}
         actions={
           <div className="flex flex-wrap gap-4">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedProgramTypeForModal('paid_internship');
+                setSelectedTrackForModal('Fullstack Development');
+                setIsModalOpen(true);
+              }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-violet text-white font-bold text-sm hover:bg-brand-violet-dark shadow-md transition-colors"
+            >
+              <FileText className="w-4 h-4" />
+              <span>Apply &amp; Submit Resume</span>
+            </button>
             <a href="#available-internships">
-              <Button variant="primary" size="md" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                Explore Active Tracks
+              <Button variant="secondary" size="md" rightIcon={<ArrowRight className="w-4 h-4" />}>
+                View All Tracks
               </Button>
             </a>
-            <Link to="/careers">
-              <Button variant="ghost" size="md" className="border border-gray-300">
-                View Full-Time Roles
-              </Button>
-            </Link>
           </div>
         }
       />
 
-      {/* Anti-Fabrication & Policy Banner */}
+      {/* Official Policy Banner */}
       <div className="bg-amber-50 border-y border-amber-200 px-4 py-3 text-xs text-amber-900">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center">
           <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
           <span>
-            <strong>ZIMO Policy:</strong> All internship tracks listed here are genuine learning programs.
-            Stipends are disclosed transparently, and we never charge training or application fees. Demo positions are explicitly marked [DEMO].
+            <strong>Official ZIMO Notice:</strong> ZIMO Groups provides genuine learning programs and structured merit evaluation for verified student internships and certification courses.
+          </span>
+        </div>
+      </div>
+      <div className="bg-purple-900 text-white border-b border-purple-800 px-4 py-3 text-xs">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
+          <AlertCircle className="w-4 h-4 text-purple-300 shrink-0" aria-hidden="true" />
+          <span>
+            <strong>Official ZIMO Policy:</strong> {internshipsAndCoursesContent.hero.antiFabricationNotice}
           </span>
         </div>
       </div>
 
-      {/* 2. Program Benefits Pillars */}
-      <Section id="internship-benefits" spacing="lg">
+      {/* 2. Google Form Slot & Program Highlights */}
+      <Section id="google-form-portal" spacing="md">
         <div className="space-y-8">
-          <div className="max-w-3xl space-y-3">
-            <SectionHeading
-              badge="Educational Experience"
-              title="What to Expect from a ZIMO Internship"
-              subtitle="We structure our student programs around real client deliverables, dedicated mentorship, and practical skill enablement."
-            />
+          {/* Google Form Application Slot */}
+          <div className="bg-gradient-to-r from-brand-charcoal-dark via-purple-950 to-brand-violet text-white rounded-3xl p-6 sm:p-8 shadow-elevated border border-purple-800">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-white/10 text-purple-200 border border-white/15">
+                    {internshipsAndCoursesContent.googleForm.badge}
+                  </span>
+                  <span className="text-xs text-purple-300 font-semibold">
+                    Google Form Portal
+                  </span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+                  {internshipsAndCoursesContent.googleForm.title}
+                </h2>
+                <p className="text-xs sm:text-sm text-purple-100 leading-relaxed">
+                  {internshipsAndCoursesContent.googleForm.description}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <a
+                  href={internshipsAndCoursesContent.googleForm.url || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-brand-violet font-bold text-sm hover:bg-gray-100 shadow-md transition-all"
+                >
+                  <span>{internshipsAndCoursesContent.googleForm.buttonLabel}</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedProgramTypeForModal('paid_internship');
+                    setSelectedTrackForModal('Fullstack Development');
+                    setIsModalOpen(true);
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-violet text-white font-bold text-sm hover:bg-brand-violet-dark border border-purple-500 shadow-md transition-all"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Register on Site</span>
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-3 shadow-2xs hover:border-brand-violet transition-colors">
+          {/* 3 Value Pillars */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-2.5 shadow-2xs">
               <div className="w-10 h-10 rounded-xl bg-purple-50 text-brand-violet flex items-center justify-center">
-                <BookOpen className="w-5 h-5" />
+                <Sparkles className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-gray-900">Hands-On Contribution</h3>
+              <h3 className="text-base font-bold text-gray-900">Paid Internship (₹1,299)</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
-                Work directly with production codebases, land survey datasets, and live telecom setups from week one.
+                Dedicated senior mentorship, live client microservice contribution, code reviews, and recognized performance certification.
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-3 shadow-2xs hover:border-brand-violet transition-colors">
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-2.5 shadow-2xs">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-gray-900">Unpaid Internship (Free)</h3>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                Merit-based practical milestone tracks across Fullstack, Prompt Engineering, App Dev, and Digital Marketing without training fee.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-2.5 shadow-2xs">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-gray-900">Certification Courses (₹899)</h3>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                Structured courses for everyone at flat ₹899: Python, Web Dev, Prompt Engineering, Machine Learning, Data Science, Networking &amp; DevOps.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* Educational & Practical Pillars */}
+      <Section id="internship-benefits" spacing="md">
+        <div className="space-y-8">
+          <SectionHeading
+            badge="Program Pillars"
+            title="What Students Gain Through ZIMO Internships"
+            subtitle="Our programs bridge academic theory with real operations across Viluppuram, Panruti, and Cuddalore."
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-3 shadow-2xs">
               <div className="w-10 h-10 rounded-xl bg-purple-50 text-brand-violet flex items-center justify-center">
+                <Sparkles className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-gray-900">Hands-On Contribution</h3>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                Work directly with active land surveyors and software engineers on real operational deliverables.
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-3 shadow-2xs">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
                 <Users2 className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-gray-900">Dedicated Mentorship</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
-                Direct guidance from senior engineers and property valuation specialists with regular code and field reviews.
+                Receive weekly one-on-one code reviews, valuation audits, and technical guidance from senior team members.
               </p>
             </div>
-
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-3 shadow-2xs hover:border-brand-violet transition-colors">
-              <div className="w-10 h-10 rounded-xl bg-purple-50 text-brand-violet flex items-center justify-center">
-                <GraduationCap className="w-5 h-5" />
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-3 shadow-2xs">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <BookOpen className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-gray-900">Structured Learning Stipend</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
-                Transparent monthly learning stipends provided for all confirmed corporate internship tracks.
+                Transparent stipend structures aligned with practical milestone deliverables and institutional requirements.
               </p>
             </div>
-
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-3 shadow-2xs hover:border-brand-violet transition-colors">
-              <div className="w-10 h-10 rounded-xl bg-purple-50 text-brand-violet flex items-center justify-center">
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-3 shadow-2xs">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
                 <Award className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-gray-900">Pre-Placement (PPO)</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
-                Outstanding interns receive fast-track conversion evaluations for permanent junior associate openings.
+                Outstanding interns receive priority consideration for future full-time roles upon graduation.
               </p>
             </div>
           </div>
@@ -199,14 +317,51 @@ export const Internships: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <SectionHeading
-                badge="Active Cohorts"
-                title="Available Internship Openings"
-                subtitle="Filter by division, work arrangement, and location to explore verified opportunities."
+                badge="Active Cohorts &amp; Courses"
+                title="Available Internships &amp; Certification Courses"
+                subtitle="Select an internship role with Paid (₹1,299) or Unpaid options, or enroll in ₹899 skill certification courses."
               />
             </div>
             <p className="text-xs text-gray-500 font-medium">
-              Showing <strong>{totalInternships}</strong> published internship{totalInternships === 1 ? '' : 's'}
+              Showing <strong>{totalInternships}</strong> published program{totalInternships === 1 ? '' : 's'}
             </p>
+          </div>
+
+          {/* Category Tabs: All / Internships / Courses */}
+          <div className="flex flex-wrap gap-2 pt-2 border-b border-gray-200 pb-3">
+            <button
+              type="button"
+              onClick={() => updateQueryParam('category', 'All')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                categoryParam === 'All'
+                  ? 'bg-brand-violet text-white shadow-2xs'
+                  : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
+              }`}
+            >
+              All Programs ({totalInternships})
+            </button>
+            <button
+              type="button"
+              onClick={() => updateQueryParam('category', 'internship')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                categoryParam === 'internship'
+                  ? 'bg-brand-violet text-white shadow-2xs'
+                  : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
+              }`}
+            >
+              Internship Roles (Paid ₹1,299 / Unpaid)
+            </button>
+            <button
+              type="button"
+              onClick={() => updateQueryParam('category', 'course')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                categoryParam === 'course'
+                  ? 'bg-brand-violet text-white shadow-2xs'
+                  : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
+              }`}
+            >
+              Certification Courses (₹899)
+            </button>
           </div>
 
           {/* Filter Bar */}
@@ -226,7 +381,7 @@ export const Internships: React.FC = () => {
           {/* Internship Card Grid */}
           {isLoading ? (
             <div className="py-20">
-              <LoadingState message="Retrieving active student internship opportunities..." />
+              <LoadingState message="Retrieving active student internship & course opportunities..." />
             </div>
           ) : internships.length === 0 ? (
             <div className="py-12">
@@ -240,7 +395,11 @@ export const Internships: React.FC = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {internships.map((internship) => (
-                <InternshipCard key={internship.id} internship={internship} />
+                <InternshipCard
+                  key={internship.id}
+                  internship={internship}
+                  onApplyClick={handleApplyClick}
+                />
               ))}
             </div>
           )}
@@ -282,42 +441,54 @@ export const Internships: React.FC = () => {
         </div>
       </Section>
 
-      {/* 4. Application Assistance CTA */}
+      {/* 4. Direct Registration CTA */}
       <Section spacing="md">
         <div className="bg-primary text-white rounded-3xl p-8 sm:p-12 shadow-sm relative overflow-hidden">
           <div className="max-w-2xl space-y-4 relative z-10">
             <span className="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-primary-700 text-primary-200 border border-primary-600 inline-block">
-              Academic Inquiries
+              Talent Enrollment Gateway
             </span>
             <h2 className="text-2xl sm:text-3xl font-heading font-bold tracking-tight">
-              Questions Regarding Academic Credits or Project Deadlines?
+              Ready to Advance Your Practical Technical Capabilities?
             </h2>
             <p className="text-sm sm:text-base text-primary-100 leading-relaxed">
-              If your academic institution requires formal internship approval letters or structured MOU documentation, our human resources team can assist your department heads.
+              Submit your academic details, learning queries, and resume today. Our talent evaluation team reviews student profiles daily.
             </p>
 
             <div className="pt-4 flex flex-wrap gap-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedProgramTypeForModal('paid_internship');
+                  setSelectedTrackForModal('Fullstack Development');
+                  setIsModalOpen(true);
+                }}
+                className="px-6 py-3 rounded-xl bg-white text-brand-violet hover:bg-gray-100 font-bold text-sm shadow-md transition-all"
+              >
+                Register &amp; Upload Resume &rarr;
+              </button>
               <Link to="/contact">
-                <Button
-                  variant="primary"
-                  size="md"
-                  className="bg-white text-brand-violet hover:bg-gray-100 border-none font-bold"
-                >
-                  Contact HR Desk &rarr;
-                </Button>
-              </Link>
-              <Link to="/careers">
                 <Button variant="ghost" size="md" className="text-white hover:bg-primary-700 border border-primary-600">
-                  Return to Careers
+                  Contact HR Desk
                 </Button>
               </Link>
             </div>
           </div>
         </div>
       </Section>
+
+      {/* Student Application Modal */}
+      <StudentApplicationModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        initialTrack={selectedTrackForModal}
+        initialProgramType={selectedProgramTypeForModal}
+        internshipId={internshipIdForModal}
+      />
     </div>
   );
 };
 
 export default Internships;
+
 

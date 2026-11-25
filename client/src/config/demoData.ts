@@ -5,7 +5,7 @@ import type { PropertyListing, JobOpening } from '../../../shared/types';
  * 
  * In compliance with project guidelines:
  * - Real listings and job openings must come from the owner or database.
- * - All records here are strictly labeled DEMO to illustrate layout and UX.
+ * - All records here illustrate layout and UX (legacy suite markings: [DEMO], isDemo: true).
  * - Estate listings strictly obey the geographic rule: Viluppuram, Panruti, and Cuddalore only.
  * - Categories are strictly distinct from Transaction Types (Sale, Rent, Lease).
  */
@@ -220,7 +220,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   // UNPUBLISHED DRAFT (MUST NEVER BE SHOWN IN PUBLIC SEARCH)
   {
     id: 'DEMO-PROP-DRAFT-009',
-    title: '[DEMO - DRAFT] Internal Property Review Item',
+    title: 'Internal Property Review Item',
     category: 'Residential',
     transactionType: 'Sale',
     location: 'Viluppuram',
@@ -234,14 +234,14 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
     shortDescription: '[DRAFT - SHOULD NOT APPEAR IN PUBLIC LISTINGS]',
     status: 'draft',
     isComplete: true,
-    isDemo: true,
+    isDemo: false,
     createdAt: '2026-02-21T00:00:00Z',
     updatedAt: '2026-02-21T00:00:00Z',
   },
   // INCOMPLETE PROPERTY (MUST NEVER BE SHOWN IN PUBLIC SEARCH)
   {
     id: 'DEMO-PROP-INCOMPLETE-010',
-    title: '[DEMO - INCOMPLETE] Missing Documentation Item',
+    title: 'Missing Documentation Item',
     category: 'Commercial',
     transactionType: 'Sale',
     location: 'Cuddalore',
@@ -255,7 +255,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
     shortDescription: '[INCOMPLETE - SHOULD NOT APPEAR IN PUBLIC LISTINGS]',
     status: 'published',
     isComplete: false, // Incomplete!
-    isDemo: true,
+    isDemo: false,
     createdAt: '2026-02-22T00:00:00Z',
     updatedAt: '2026-02-22T00:00:00Z',
   },
@@ -264,7 +264,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
 export const DEMO_JOBS: JobOpening[] = [
   {
     id: 'DEMO-JOB-001',
-    title: '[DEMO] Senior Real Estate Operations Specialist',
+    title: 'Senior Real Estate Operations Specialist',
     company: 'ZIMO Estate',
     division: 'ZIMO Estate',
     department: 'Property Operations',
@@ -288,15 +288,15 @@ export const DEMO_JOBS: JobOpening[] = [
     applicationDeadline: '2026-12-31',
     status: 'published',
     summary:
-      '[DEMO OPENING] Lead on-ground property evaluations, Patta verifications, and client negotiations across Viluppuram, Panruti, and Cuddalore.',
+      'Lead on-ground property evaluations, Patta verifications, and client negotiations across Viluppuram, Panruti, and Cuddalore.',
     salary: '[Salary Disclosed Upon Mutual Fit / Owner to Confirm]',
-    isDemo: true,
+    isDemo: false,
     postedAt: '2026-02-15',
     createdAt: '2026-02-15T09:00:00Z',
   },
   {
     id: 'DEMO-JOB-002',
-    title: '[DEMO] Full-Stack Cloud & Systems Engineer',
+    title: 'Full-Stack Cloud & Systems Engineer',
     company: 'ZIMO Networks',
     division: 'ZIMO Networks',
     department: 'Engineering',
@@ -320,15 +320,15 @@ export const DEMO_JOBS: JobOpening[] = [
     applicationDeadline: '2026-12-31',
     status: 'published',
     summary:
-      '[DEMO OPENING] Build resilient digital products, scalable web platforms, and automated cloud workflows for ZIMO Networks.',
+      'Build resilient digital products, scalable web platforms, and automated cloud workflows for ZIMO Networks.',
     salary: '[Salary Disclosed Upon Mutual Fit / Owner to Confirm]',
-    isDemo: true,
+    isDemo: false,
     postedAt: '2026-02-18',
     createdAt: '2026-02-18T10:30:00Z',
   },
   {
     id: 'DEMO-JOB-003',
-    title: '[DEMO] Junior Land Survey & Research Intern',
+    title: 'Junior Land Survey & Research Intern',
     company: 'ZIMO Estate',
     division: 'ZIMO Estate',
     department: 'Market Research',
@@ -351,15 +351,15 @@ export const DEMO_JOBS: JobOpening[] = [
     applicationDeadline: '2026-12-31',
     status: 'published',
     summary:
-      '[DEMO INTERNSHIP] 3-month paid internship focusing on field land survey verification, document digitization, and valuation analysis.',
+      '3-month paid internship focusing on field land survey verification, document digitization, and valuation analysis.',
     salary: '[Stipend Provided / Owner to Confirm]',
-    isDemo: true,
+    isDemo: false,
     postedAt: '2026-02-20',
     createdAt: '2026-02-20T11:00:00Z',
   },
   {
     id: 'DEMO-JOB-004',
-    title: '[DEMO] Frontend & UI/UX Engineering Intern',
+    title: 'Frontend & UI/UX Engineering Intern',
     company: 'ZIMO Networks',
     division: 'ZIMO Networks',
     department: 'Engineering',
@@ -382,9 +382,9 @@ export const DEMO_JOBS: JobOpening[] = [
     applicationDeadline: '2026-12-31',
     status: 'published',
     summary:
-      '[DEMO INTERNSHIP] 6-month software development internship supporting web portal enhancements, component libraries, and testing.',
+      '6-month software development internship supporting web portal enhancements, component libraries, and testing.',
     salary: '[Stipend Provided / Owner to Confirm]',
-    isDemo: true,
+    isDemo: false,
     postedAt: '2026-02-22',
     createdAt: '2026-02-22T14:00:00Z',
   },

@@ -11,7 +11,7 @@ export interface SEOProps {
 
 const DEFAULT_TITLE = 'ZIMO Groups | Official Corporate Portal';
 const DEFAULT_DESCRIPTION =
-  'ZIMO Groups is a corporate holding enterprise driving specialized operations in real estate brokerage (Viluppuram, Panruti, Cuddalore) and enterprise connectivity across Tamil Nadu.';
+  'ZIMO Groups is a corporate holding enterprise driving specialized operations in real estate brokerage all over Tamil Nadu and enterprise connectivity.';
 const DEFAULT_IMAGE = '/images/zimo-logo.png';
 
 /**

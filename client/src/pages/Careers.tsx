@@ -5,6 +5,7 @@ import {
   ChevronDown,
   GraduationCap,
   AlertCircle,
+  Upload,
 } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { Section } from '../components/common/Section';
@@ -19,6 +20,10 @@ import { careersPageContent } from '../config/content';
 import { jobsApi } from '../api/jobs';
 import type { JobOpening } from '../../../shared/types';
 import { DEMO_JOBS } from '../config/demoData';
+import {
+  StudentApplicationModal,
+  type ProgramType,
+} from '../components/internships/StudentApplicationModal';
 
 export const Careers: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -37,6 +42,11 @@ export const Careers: React.FC = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [currentPage, setCurrentPage] = useState(pageParam);
   const [isLoading, setIsLoading] = useState(true);
+
+  // Student Resume Upload Modal State
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [modalTrack, setModalTrack] = useState('Fullstack Development');
+  const [modalProgramType, setModalProgramType] = useState<ProgramType>('paid_internship');
 
   // FAQ Accordion State
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -152,26 +162,69 @@ export const Careers: React.FC = () => {
         breadcrumb={careersPageContent.hero.breadcrumb}
         actions={
           <div className="flex flex-wrap gap-4">
-            <a href="#open-positions">
-              <Button variant="primary" size="md" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                View Open Positions
-              </Button>
-            </a>
             <button
               type="button"
               onClick={() => {
-                updateQueryParam('employmentType', 'Internship');
-                const el = document.getElementById('open-positions');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                setModalProgramType('paid_internship');
+                setModalTrack('Fullstack Development');
+                setIsResumeModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-300 rounded-lg text-sm font-semibold bg-white text-gray-800 hover:bg-gray-50 shadow-2xs"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-violet text-white font-bold text-sm hover:bg-brand-violet-dark shadow-md transition-colors"
             >
-              <GraduationCap className="w-4 h-4 text-brand-violet" />
-              <span>Explore Internships</span>
+              <Upload className="w-4 h-4" />
+              <span>Upload Student Resume</span>
             </button>
+            <Link to="/careers/internships">
+              <Button variant="secondary" size="md" rightIcon={<GraduationCap className="w-4 h-4" />}>
+                Explore Internships & Courses
+              </Button>
+            </Link>
           </div>
         }
       />
+
+      {/* Full-Time Hiring Status Announcement Banner */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 mb-4">
+        <div className="bg-gradient-to-r from-brand-charcoal-dark to-purple-950 text-white p-5 rounded-2xl border border-purple-800 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <div className="p-2.5 rounded-xl bg-brand-violet text-white shrink-0 mt-0.5">
+              <GraduationCap className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  No Job Openings
+                </span>
+                <span className="text-xs text-purple-300 font-semibold">
+                  Internships &amp; Courses Only
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-purple-100 mt-1 leading-relaxed">
+                There are currently <strong>no job openings</strong> in our companies. ZIMO Groups exclusively provides hands-on <strong>Student Internships (Paid ₹1,299 / Free Unpaid)</strong> in Fullstack, Prompt Engineering, App Development, and Digital Marketing, plus <strong>Technical Certification Courses (₹899)</strong>.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2.5 shrink-0 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => {
+                setModalProgramType('paid_internship');
+                setModalTrack('Fullstack Development');
+                setIsResumeModalOpen(true);
+              }}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white text-brand-violet hover:bg-gray-100 font-bold text-xs shadow-sm transition-colors whitespace-nowrap"
+            >
+              <Upload className="w-3.5 h-3.5" />
+              <span>Upload Resume</span>
+            </button>
+            <Link to="/careers/internships" className="shrink-0">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 border border-white/20 font-bold text-xs whitespace-nowrap">
+                View All Tracks &rarr;
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
 
       {/* Anti-Fabrication Notice Banner */}
       <div className="bg-amber-50 border-y border-amber-200 px-4 py-3 text-xs text-amber-900">
@@ -240,20 +293,102 @@ export const Careers: React.FC = () => {
         </div>
       </Section>
 
+      {/* 3.5 Student Resume Upload Section */}
+      <Section id="student-resume-upload" spacing="md">
+        <div className="bg-gradient-to-r from-brand-charcoal-dark via-purple-950 to-brand-violet text-white rounded-3xl p-8 sm:p-12 shadow-elevated border border-purple-800">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-white/10 text-purple-200 border border-white/15">
+                  Student Talent Acquisition Desk
+                </span>
+                <span className="text-xs text-purple-300 font-semibold">
+                  Fast-Track Review
+                </span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-heading font-bold tracking-tight">
+                Upload Your Student Resume
+              </h2>
+              <p className="text-sm text-purple-100 leading-relaxed">
+                Looking for an industry internship or enrolling in our technical certification courses? Upload your resume (.pdf, .doc, .docx) directly to the ZIMO Groups hiring desk. We review every submission for our <strong>Paid (₹1,299)</strong> and <strong>Free Unpaid</strong> tracks across Fullstack, Prompt Engineering, App Development, and Digital Marketing, as well as <strong>₹899 certification courses</strong>.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-2 text-xs text-purple-200">
+                <span className="px-2.5 py-1 rounded-md bg-white/10 border border-white/15">✓ Paid Track (₹1,299)</span>
+                <span className="px-2.5 py-1 rounded-md bg-white/10 border border-white/15">✓ Free Unpaid Track</span>
+                <span className="px-2.5 py-1 rounded-md bg-white/10 border border-white/15">✓ Technical Courses (₹899)</span>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setModalProgramType('paid_internship');
+                  setModalTrack('Fullstack Development');
+                  setIsResumeModalOpen(true);
+                }}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-brand-violet font-bold text-sm hover:bg-gray-100 shadow-lg transition-all"
+              >
+                <Upload className="w-4 h-4" />
+                <span>Upload Student Resume Now &rarr;</span>
+              </button>
+              <Link to="/careers/internships">
+                <Button variant="ghost" size="md" className="w-full text-white border-white/30 hover:bg-white/10 text-xs">
+                  Browse All 4 Tracks &amp; 7 Courses
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </Section>
+
       {/* 4. Open Positions & Filters Section */}
       <Section id="open-positions" bg="white" spacing="lg">
         <div className="space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <SectionHeading
-                badge="Current Opportunities"
+                badge="Notice: Internships & Courses Only"
                 title="Verified Open Positions"
-                subtitle="Explore verified full-time positions, contracts, and student internships across our operating subsidiaries."
+                subtitle="There are currently no job openings in our companies. We exclusively provide student internships and certification courses."
               />
             </div>
             <p className="text-xs text-gray-500 font-medium">
               Showing <strong>{totalJobs}</strong> published opening{totalJobs === 1 ? '' : 's'}
             </p>
+          </div>
+
+          {/* Important Notice: No Job Openings */}
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-amber-900 flex flex-col sm:flex-row items-start gap-4 shadow-2xs">
+            <div className="p-2 rounded-lg bg-amber-100 text-amber-700 shrink-0">
+              <AlertCircle className="w-5 h-5" />
+            </div>
+            <div className="space-y-1.5 flex-1">
+              <h4 className="font-bold text-amber-950 text-sm">
+                Company Hiring Notice: We Only Provide Internships and Courses
+              </h4>
+              <p className="text-xs text-amber-800 leading-relaxed">
+                ZIMO Groups does not currently have any job openings. We strictly provide hands-on <strong>Student Internships (Paid ₹1,299 / Free Unpaid)</strong> in Fullstack, Prompt Engineering, App Development, and Digital Marketing, as well as <strong>Technical Certification Courses (₹899)</strong>.
+              </p>
+              <div className="pt-2 flex flex-wrap gap-2.5">
+                <Link to="/careers/internships">
+                  <Button variant="primary" size="sm" className="font-semibold text-xs">
+                    Browse All Internships &amp; Courses &rarr;
+                  </Button>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModalProgramType('paid_internship');
+                    setModalTrack('Fullstack Development');
+                    setIsResumeModalOpen(true);
+                  }}
+                  className="px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-amber-900 hover:bg-amber-50 font-semibold text-xs transition-colors"
+                >
+                  Submit Student Resume
+                </button>
+              </div>
+            </div>
           </div>
 
           {/* Search and Dropdown Filter Bar */}
@@ -483,6 +618,14 @@ export const Careers: React.FC = () => {
           </div>
         </div>
       </Section>
+
+      {/* Student Resume Upload Modal */}
+      <StudentApplicationModal
+        isOpen={isResumeModalOpen}
+        onClose={() => setIsResumeModalOpen(false)}
+        initialTrack={modalTrack}
+        initialProgramType={modalProgramType}
+      />
     </div>
   );
 };

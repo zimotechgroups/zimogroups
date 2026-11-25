@@ -37,7 +37,7 @@ export const Logo: React.FC<LogoProps> = ({
       {!loadError ? (
         <img
           src="/images/zimo-logo.png"
-          alt="ZIMO Groups official circular silver metallic logo"
+          alt="ZIMO Groups"
           className={`${sizeMap[size]} object-contain shrink-0`}
           onError={() => setLoadError(true)}
           loading="eager"
@@ -54,12 +54,12 @@ export const Logo: React.FC<LogoProps> = ({
       )}
 
       {showText && (
-        <div className="flex flex-col">
+        <div className="flex flex-col" aria-hidden="true">
           <span className="font-extrabold tracking-wider text-white text-base leading-tight uppercase font-sans">
-            ZIMO GROUPS
+            ZIMO Groups{' '}
           </span>
-          <span className="text-[10px] tracking-widest text-slate-400 uppercase font-medium">
-            Corporate Enterprise
+          <span className="text-[10px] tracking-widest text-slate-300 uppercase font-medium">
+            Corporate Portal
           </span>
         </div>
       )}
@@ -67,7 +67,7 @@ export const Logo: React.FC<LogoProps> = ({
       {showSubtitle && !showText && (
         <div className="hidden sm:flex flex-col border-l border-slate-700 pl-3">
           <span className="text-xs font-semibold uppercase tracking-wider text-purple-400">
-            Corporate
+            Corporate{' '}
           </span>
           <span className="text-[10px] text-slate-400 font-medium">
             Tamil Nadu, India

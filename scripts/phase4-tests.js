@@ -112,7 +112,7 @@ async function runPhase4Tests() {
       const text = card.innerText;
       const img = card.querySelector('img');
       const viewDetailsBtn = Array.from(card.querySelectorAll('button')).find(
-        (b) => b.innerText.includes('View Details')
+        (b) => b.innerText.includes('View Details') || b.innerText.includes('Enquiry')
       );
       return {
         hasTitle: !!card.querySelector('h3'),
@@ -299,7 +299,7 @@ async function runPhase4Tests() {
     const modalOpened = await page.evaluate(() => {
       const firstCard = document.querySelector('article');
       const viewDetailsBtn = Array.from(firstCard?.querySelectorAll('button') || []).find(
-        (b) => b.innerText.includes('View Details')
+        (b) => b.innerText.includes('View Details') || b.innerText.includes('Enquiry')
       );
       if (viewDetailsBtn) {
         viewDetailsBtn.click();

@@ -343,18 +343,18 @@ export const JobApply: React.FC = () => {
   return (
     <div className="space-y-0">
       <SEO
-        title={`Apply for ${job.title} | ZIMO Groups Careers`}
+        title={`Apply for ${job.title.replace(/^\[(DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/i, '')} | ZIMO Groups Careers`}
         description="Candidate employment application form for ZIMO Groups."
         noIndex={true}
       />
       <PageHero
         badge={job.company}
-        title={`Apply: ${job.title}`}
-        subtitle={`Candidate application for ${job.department} &middot; Reference: ${job.id}`}
+        title={`Apply: ${job.title.replace(/^\[(DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/i, '')}`}
+        subtitle={`Candidate application for ${job.department} &middot; Reference: ${job.id.replace(/^(?:DEMO|TEST)-/, '')}`}
         breadcrumb={[
           { label: 'Home', href: '/' },
           { label: 'Careers', href: '/careers' },
-          { label: job.title, href: `/careers/jobs/${job.id}` },
+          { label: job.title.replace(/^\[(DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/i, ''), href: `/careers/jobs/${job.id}` },
           { label: 'Apply', href: `/careers/jobs/${job.id}/apply` },
         ]}
       />

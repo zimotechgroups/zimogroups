@@ -32,17 +32,27 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
   const [surveyNumber, setSurveyNumber] = useState<string>('');
   const [fullAddress, setFullAddress] = useState<string>('');
   const [village, setVillage] = useState<string>('');
-  const [taluk, setTaluk] = useState<string>('');
+  const [town, setTown] = useState<string>('Tindivanam');
+  const [taluk, setTaluk] = useState<string>('Tindivanam');
   const [district, setDistrict] = useState<string>('Villupuram');
   const [state, setState] = useState<string>('Tamil Nadu');
+  const [country, setCountry] = useState<string>('India');
   const [pinCode, setPinCode] = useState<string>('');
   const [googleMapsCoordinates, setGoogleMapsCoordinates] = useState<string>('');
+  const [googleMapsSearchRef, setGoogleMapsSearchRef] = useState<string>('');
+  const [locationVerified, setLocationVerified] = useState<boolean>(false);
   const [nearbyLandmarks, setNearbyLandmarks] = useState<string>('');
   const [propertyDescription, setPropertyDescription] = useState<string>('');
   const [price, setPrice] = useState<string>('');
+  const [pricePerSqFt, setPricePerSqFt] = useState<string>('');
+  const [pricingType, setPricingType] = useState<'fixed' | 'negotiable' | 'on_request'>('on_request');
+  const [priceVisible, setPriceVisible] = useState<boolean>(false);
   const [propertyImages, setPropertyImages] = useState<string>('/images/estate/land-sample-1.jpg');
   const [layoutMap, setLayoutMap] = useState<string>('/images/estate/layouts/senthoor-garden-map.jpg');
   const [availabilityStatus, setAvailabilityStatus] = useState<LandAvailabilityStatus>('Pending Verification');
+  const [dataVerificationStatus, setDataVerificationStatus] = useState<'Pending Verification' | 'Verified' | 'Unverified'>('Pending Verification');
+  const [approvalStatus, setApprovalStatus] = useState<'Pending' | 'Approved' | 'Rejected'>('Pending');
+  const [penMarkingDetected, setPenMarkingDetected] = useState<boolean>(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -62,13 +72,17 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
         setSurveyNumber(plot.surveyNumber || '');
         setFullAddress(plot.fullAddress || '');
         setVillage(plot.village || '');
+        setTown(plot.town || 'Tindivanam');
         setTaluk(plot.taluk || '');
-        setDistrict(plot.district || 'Viluppuram');
+        setDistrict(plot.district || 'Villupuram');
         setState(plot.state || 'Tamil Nadu');
+        setCountry(plot.country || 'India');
         setPinCode(plot.pinCode || '');
         setGoogleMapsCoordinates(
           plot.coordinates ? `${plot.coordinates.lat}, ${plot.coordinates.lng}` : (plot.googleMapsCoordinates || '')
         );
+        setGoogleMapsSearchRef(plot.googleMapsSearchRef || '');
+        setLocationVerified(plot.locationVerified || false);
         setNearbyLandmarks(
           Array.isArray(plot.nearbyLandmarks)
             ? plot.nearbyLandmarks.join(', ')
@@ -76,9 +90,15 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
         );
         setPropertyDescription(plot.propertyDescription || '');
         setPrice(plot.price ? String(plot.price) : '');
+        setPricePerSqFt(plot.pricePerSqFt ? String(plot.pricePerSqFt) : '');
+        setPricingType(plot.pricingType || (plot.price ? 'fixed' : 'on_request'));
+        setPriceVisible(plot.priceVisible ?? false);
         setPropertyImages(plot.propertyImages?.join(', ') || '/images/estate/land-sample-1.jpg');
         setLayoutMap(plot.layoutMap || '');
         setAvailabilityStatus(plot.availabilityStatus);
+        setDataVerificationStatus(plot.dataVerificationStatus || 'Pending Verification');
+        setApprovalStatus(plot.approvalStatus || 'Pending');
+        setPenMarkingDetected(plot.penMarkingDetected || false);
       } else {
         // Defaults for new plot
         setLayoutName('Senthoor Garden');
@@ -92,17 +112,27 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
         setSurveyNumber('63/2A2, 63/2B2A');
         setFullAddress('Mayilam, Tindivanam Taluk, Villupuram District, Tamil Nadu');
         setVillage('Mayilam');
+        setTown('Tindivanam');
         setTaluk('Tindivanam');
         setDistrict('Villupuram');
         setState('Tamil Nadu');
+        setCountry('India');
         setPinCode('604304');
         setGoogleMapsCoordinates('');
+        setGoogleMapsSearchRef('Mayilam, Tindivanam Taluk, Villupuram District, Tamil Nadu, India');
+        setLocationVerified(false);
         setNearbyLandmarks('Near Mayilam Murugan Temple & National Highway');
         setPropertyDescription('Approved residential layout plot in Senthoor Garden with clean title and clear boundary demarcation.');
         setPrice('');
+        setPricePerSqFt('');
+        setPricingType('on_request');
+        setPriceVisible(false);
         setPropertyImages('/images/estate/land-sample-1.jpg');
         setLayoutMap('/images/estate/layouts/senthoor-garden-map.jpg');
         setAvailabilityStatus('Pending Verification');
+        setDataVerificationStatus('Pending Verification');
+        setApprovalStatus('Pending');
+        setPenMarkingDetected(false);
       }
     }
   }, [isOpen, plot]);
@@ -134,6 +164,16 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
       imageList.push('/images/estate/land-sample-1.jpg');
     }
 
+    let parsedCoordinates: { lat: number; lng: number } | undefined;
+    if (googleMapsCoordinates && googleMapsCoordinates.includes(',')) {
+      const parts = googleMapsCoordinates.split(',');
+      const lat = parseFloat(parts[0]);
+      const lng = parseFloat(parts[1]);
+      if (!isNaN(lat) && !isNaN(lng)) {
+        parsedCoordinates = { lat, lng };
+      }
+    }
+
     const payload: Partial<LandPlot> = {
       layoutName,
       plotNumber: String(parsedPlotNumber),
@@ -146,18 +186,29 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
       surveyNumber: surveyNumber || undefined,
       fullAddress: fullAddress || `${layoutName} Plot #${parsedPlotNumber}`,
       village: village || undefined,
+      town: town || 'Tindivanam',
       taluk: taluk || undefined,
       district: (district === 'Panruti' || district === 'Cuddalore' ? district : 'Viluppuram') as EstateLocation,
       state: 'Tamil Nadu' as const,
+      country: (country || 'India') as 'India',
       pinCode: pinCode || undefined,
       googleMapsCoordinates: googleMapsCoordinates || undefined,
+      googleMapsSearchRef: googleMapsSearchRef || undefined,
+      coordinates: parsedCoordinates,
+      locationVerified,
       nearbyLandmarks: nearbyLandmarks ? nearbyLandmarks.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
       propertyDescription: propertyDescription || `${layoutName} Plot #${parsedPlotNumber}`,
       price: price ? parseFloat(price) : undefined,
-      priceDisplay: price ? `₹${parseFloat(price).toLocaleString('en-IN')}` : 'Contact for Details',
+      pricePerSqFt: pricePerSqFt ? parseFloat(pricePerSqFt) : undefined,
+      pricingType,
+      priceVisible,
+      priceDisplay: priceVisible && price ? `₹${parseFloat(price).toLocaleString('en-IN')}` : 'Contact for Price',
       propertyImages: imageList,
       layoutMap: layoutMap || undefined,
       availabilityStatus,
+      dataVerificationStatus,
+      approvalStatus,
+      penMarkingDetected,
     };
 
     setIsSubmitting(true);
@@ -240,19 +291,35 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
                     if (lName === 'Senthoor Garden') {
                       setSurveyNumber('63/2A2, 63/2B2A');
                       setVillage('Mayilam');
+                      setTown('Tindivanam');
                       setTaluk('Tindivanam');
                       setDistrict('Villupuram');
                       setPinCode('604304');
+                      setGoogleMapsSearchRef('Mayilam, Tindivanam Taluk, Villupuram District, Tamil Nadu, India');
+                      setFullAddress('Mayilam, Tindivanam Taluk, Villupuram District, Tamil Nadu');
+                      setNearbyLandmarks('Near Mayilam Murugan Temple & National Highway');
                       setLayoutMap('/images/estate/layouts/senthoor-garden-map.jpg');
                     } else if (lName === 'Sri Vijayashakthi Nagar') {
-                      setVillage('Panruti');
-                      setTaluk('Panruti');
-                      setDistrict('Cuddalore');
+                      setSurveyNumber('');
+                      setVillage('Avarakuppam');
+                      setTown('Tindivanam');
+                      setTaluk('Tindivanam');
+                      setDistrict('Villupuram');
+                      setPinCode('604001');
+                      setGoogleMapsSearchRef('Avarakuppam, Tindivanam, Villupuram District, Tamil Nadu, India');
+                      setFullAddress('Avarakuppam, Tindivanam, Villupuram District, Tamil Nadu, India');
+                      setNearbyLandmarks('Near Tindivanam GST Road & Avarakuppam Corridor');
                       setLayoutMap('/images/estate/layouts/sri-vijayashakthi-nagar-map.jpg');
                     } else if (lName === 'Om Sakthi Nagar') {
-                      setVillage('Koliyanur');
-                      setTaluk('Villupuram');
+                      setSurveyNumber('');
+                      setVillage('Tindivanam');
+                      setTown('Tindivanam');
+                      setTaluk('Tindivanam');
                       setDistrict('Villupuram');
+                      setPinCode('');
+                      setGoogleMapsSearchRef('Tindivanam to Kootteripattu Road, Villupuram District, Tamil Nadu, India');
+                      setFullAddress('Tindivanam to Kootteripattu Road Corridor, Villupuram District, Tamil Nadu');
+                      setNearbyLandmarks('Tindivanam to Kootteripattu Road, Near KKD Institution, CBSE NEET Academy, Temple');
                       setLayoutMap('/images/estate/layouts/om-sakthi-nagar-map.jpg');
                     }
                   }}
@@ -529,18 +596,63 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Price in INR (₹) (Leave empty for &quot;Contact for Details&quot;)
+                  Total Plot Price in INR (₹)
                 </label>
                 <input
                   type="number"
                   step="1000"
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
-                  placeholder="e.g. 1200000"
+                  placeholder="e.g. 1200000 (Blank for Contact for Price)"
                   className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 font-semibold"
                 />
               </div>
 
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Price Per Sq.Ft (₹)
+                </label>
+                <input
+                  type="number"
+                  step="10"
+                  value={pricePerSqFt}
+                  onChange={(e) => setPricePerSqFt(e.target.value)}
+                  placeholder="e.g. 1000"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 font-semibold"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Pricing Type
+                </label>
+                <select
+                  value={pricingType}
+                  onChange={(e) => setPricingType(e.target.value as any)}
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 font-medium"
+                >
+                  <option value="on_request">Contact for Price (Default / On Request)</option>
+                  <option value="fixed">Fixed Price</option>
+                  <option value="negotiable">Negotiable</option>
+                </select>
+              </div>
+
+              <div className="flex items-center pt-5">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={priceVisible}
+                    onChange={(e) => setPriceVisible(e.target.checked)}
+                    className="w-4 h-4 rounded text-brand-violet focus:ring-brand-violet"
+                  />
+                  <span>Show Exact Price Publicly on Website</span>
+                </label>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Layout Map Image URL
@@ -550,6 +662,19 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
                   value={layoutMap}
                   onChange={(e) => setLayoutMap(e.target.value)}
                   placeholder="/images/estate/layouts/senthoor-garden-map.jpg"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Google Maps Search Reference
+                </label>
+                <input
+                  type="text"
+                  value={googleMapsSearchRef}
+                  onChange={(e) => setGoogleMapsSearchRef(e.target.value)}
+                  placeholder="e.g. Avarakuppam, Tindivanam, Villupuram District, Tamil Nadu, India"
                   className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"
                 />
               </div>
@@ -573,12 +698,83 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
                 Property Description
               </label>
               <textarea
-                rows={3}
+                rows={2}
                 value={propertyDescription}
                 onChange={(e) => setPropertyDescription(e.target.value)}
                 placeholder="Comprehensive description of the plot..."
                 className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 resize-none"
               />
+            </div>
+          </div>
+
+          {/* Section 5: Admin Verification & Governance */}
+          <div className="space-y-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-violet border-b border-slate-100 pb-1">
+              5. Admin Verification &amp; Approval Governance
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Data Verification Status
+                </label>
+                <select
+                  value={dataVerificationStatus}
+                  onChange={(e) => setDataVerificationStatus(e.target.value as any)}
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 font-semibold"
+                >
+                  <option value="Pending Verification">Pending Verification</option>
+                  <option value="Verified">Verified</option>
+                  <option value="Unverified">Unverified</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Public Approval Status
+                </label>
+                <select
+                  value={approvalStatus}
+                  onChange={(e) => setApprovalStatus(e.target.value as any)}
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 font-semibold"
+                >
+                  <option value="Pending">Pending</option>
+                  <option value="Approved">Approved (Eligible for Public Listing)</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+              <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={penMarkingDetected}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setPenMarkingDetected(checked);
+                    if (checked) {
+                      setAvailabilityStatus('Sold');
+                    }
+                  }}
+                  className="w-4 h-4 rounded text-red-600 focus:ring-red-500"
+                />
+                <span className="text-red-700 font-bold">
+                  Hand-Drawn Pen Circle / Oval Detected on Blueprint Map (Marks plot as SOLD)
+                </span>
+              </label>
+
+              <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  checked={locationVerified}
+                  onChange={(e) => setLocationVerified(e.target.checked)}
+                  className="w-4 h-4 rounded text-brand-violet focus:ring-brand-violet"
+                />
+                <span className="text-slate-700 font-semibold">
+                  Admin Confirmed Exact Google Maps Location (Renders pinpoint pin on public map)
+                </span>
+              </label>
             </div>
           </div>
         </form>

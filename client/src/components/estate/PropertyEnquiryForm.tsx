@@ -360,7 +360,7 @@ export const PropertyEnquiryForm: React.FC<PropertyEnquiryFormProps> = ({
           {/* Submit Action Button */}
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100">
             <span className="text-[11px] text-slate-600 font-medium text-center sm:text-left">
-              Guaranteed zero spam • Local Viluppuram, Panruti & Cuddalore desk only
+              Guaranteed zero spam • Official Tamil Nadu property desk only
             </span>
 
             <Button

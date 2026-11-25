@@ -15,6 +15,7 @@ export const internshipsApi = {
     division?: string;
     workMode?: string;
     location?: string;
+    categoryType?: string;
     page?: number;
     limit?: number;
   } = {}): Promise<ApiResponse<InternshipsListResponse>> {
@@ -23,6 +24,7 @@ export const internshipsApi = {
     if (params.division && params.division !== 'All') searchParams.set('division', params.division);
     if (params.workMode && params.workMode !== 'All') searchParams.set('workMode', params.workMode);
     if (params.location && params.location !== 'All') searchParams.set('location', params.location);
+    if (params.categoryType && params.categoryType !== 'All') searchParams.set('categoryType', params.categoryType);
     if (params.page) searchParams.set('page', String(params.page));
     if (params.limit) searchParams.set('limit', String(params.limit));
 

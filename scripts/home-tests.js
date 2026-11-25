@@ -176,20 +176,27 @@ async function runHomePhase2Tests() {
       const logoSrc = logoImg ? logoImg.getAttribute('src') : null;
       const logoAlt = logoImg ? logoImg.getAttribute('alt') : null;
 
-      // Check gallery images
-      const galleryImgs = Array.from(document.querySelectorAll('section img'));
+      // Check gallery and natural images
+      const gallerySection = document.getElementById('operational-domains-gallery');
+      const naturalImages = Array.from(document.querySelectorAll('img')).filter(
+        (img) => !img.getAttribute('src')?.includes('zimo-logo')
+      );
       return {
         hasLogoImg,
         logoSrc,
         logoAlt,
-        galleryCount: galleryImgs.length,
+        hasGallerySection: !!gallerySection,
+        naturalImagesCount: naturalImages.length,
       };
     });
 
     assert(imageStatus.hasLogoImg === true, 'Official Logo <img> element is rendered');
     assert(imageStatus.logoSrc === '/images/zimo-logo.png', 'Logo references byte-for-byte /images/zimo-logo.png');
     assert(imageStatus.logoAlt && imageStatus.logoAlt.includes('ZIMO Groups'), 'Logo includes descriptive alt text');
-    assert(imageStatus.galleryCount >= 2, 'Photo gallery renders representative domain imagery with lazy-loading');
+    assert(
+      imageStatus.hasGallerySection === false && imageStatus.naturalImagesCount === 0,
+      'Photo gallery and natural images removed per owner directive; clean corporate presentation'
+    );
 
     // 4. RESPONSIVE BREAKPOINT TEST (320, 375, 768, 1024, 1366, 1920)
     console.log('\nTest Suite 4: Responsive Width Overflow Audit');

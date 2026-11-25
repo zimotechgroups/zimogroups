@@ -45,7 +45,7 @@ export const HROverview: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-16 overflow-x-hidden">
-      <SEO title="HR Dashboard Overview | ZIMO Groups" noIndex={true} />
+      <SEO title="Networks Admin Dashboard | ZIMO Groups" noIndex={true} />
       <HRNav />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 w-full min-w-0">
@@ -53,10 +53,10 @@ export const HROverview: React.FC = () => {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 border-b border-gray-200 gap-4 w-full min-w-0">
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
-              Talent Acquisition & HR Dashboard
+              ZIMO Networks &amp; Internships Dashboard
             </h1>
             <p className="mt-1 text-sm text-gray-500">
-              Unified recruitment pipeline metrics across ZIMO Estate and ZIMO Networks.
+              Unified student internships, certification courses, and recruitment metrics.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">

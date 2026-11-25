@@ -137,14 +137,45 @@ export const LandImportModal: React.FC<LandImportModalProps> = ({
     try {
       const plotsToImport = stagedPlots.map((sp) => ({
         layoutName,
-        plotNumber: sp.plotNumber,
+        tamilLayoutName:
+          layoutName === 'Senthoor Garden'
+            ? 'செந்தூர் கார்டன்'
+            : layoutName === 'Sri Vijayashakthi Nagar'
+            ? 'ஸ்ரீ விஜயசக்தி நகர்'
+            : 'ஓம்சக்தி நகர்',
+        plotNumber: String(sp.plotNumber),
         totalAreaSqFt: sp.totalAreaSqFt,
         availabilityStatus: sp.status,
-        village: layoutName === 'Senthoor Garden' ? 'Mayilam' : layoutName === 'Sri Vijayashakthi Nagar' ? 'Panruti' : 'Koliyanur',
-        taluk: layoutName === 'Senthoor Garden' ? 'Tindivanam' : layoutName === 'Sri Vijayashakthi Nagar' ? 'Panruti' : 'Villupuram',
-        district: layoutName === 'Sri Vijayashakthi Nagar' ? 'Cuddalore' : 'Villupuram',
+        penMarkingDetected: sp.isPenCircledSold,
+        dataVerificationStatus: 'Verified' as const,
+        approvalStatus: (sp.status === 'Available' ? 'Approved' : 'Pending') as 'Approved' | 'Pending',
+        village:
+          layoutName === 'Senthoor Garden'
+            ? 'Mayilam'
+            : layoutName === 'Sri Vijayashakthi Nagar'
+            ? 'Avarakuppam'
+            : 'Tindivanam-Kootteripattu Area',
+        town: 'Tindivanam',
+        taluk: 'Tindivanam',
+        district: 'Viluppuram',
         state: 'Tamil Nadu',
+        country: 'India',
+        pinCode:
+          layoutName === 'Senthoor Garden'
+            ? '604304'
+            : layoutName === 'Sri Vijayashakthi Nagar'
+            ? '604001'
+            : 'Not Provided',
         surveyNumber: layoutName === 'Senthoor Garden' ? '63/2A2, 63/2B2A' : undefined,
+        googleMapsSearchRef:
+          layoutName === 'Senthoor Garden'
+            ? 'Mayilam, Tindivanam Taluk, Villupuram District, Tamil Nadu, India'
+            : layoutName === 'Sri Vijayashakthi Nagar'
+            ? 'Avarakuppam, Tindivanam, Villupuram District, Tamil Nadu, India'
+            : 'Tindivanam to Kootteripattu Road, Tamil Nadu, India',
+        propertyDescription: 'Contact ZIMO Estate for the latest property pricing and availability.',
+        priceDisplay: 'Contact for Price',
+        price: undefined,
       }));
 
       const res = await landApi.importPlots({

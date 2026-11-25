@@ -1,12 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, Briefcase, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, Upload } from 'lucide-react';
 import { Logo } from '../common/Logo';
 import { Button } from '../common/Button';
 import { homeContent } from '../../config/content';
+import { StudentApplicationModal } from '../internships/StudentApplicationModal';
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const location = useLocation();
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
@@ -78,34 +80,6 @@ export const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-brand-charcoal-dark border-b border-slate-800 transition-colors shadow-subtle">
-      {/* Top Notice Bar */}
-      <div className="bg-brand-violet text-white text-[11px] py-1.5 px-4 border-b border-brand-violet-dark">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-            <span className="text-slate-200">{homeContent.header.portalName}</span>
-            <span className="hidden md:inline text-purple-300">|</span>
-            <span className="hidden md:inline text-slate-300">{homeContent.header.territoryNotice}</span>
-          </div>
-          <div className="flex items-center gap-4 text-slate-300">
-            <Link
-              to="/contact"
-              className="hover:text-white transition-colors flex items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded"
-            >
-              <Phone className="w-3 h-3" aria-hidden="true" />
-              <span>Contact Desk</span>
-            </Link>
-            <Link
-              to="/careers"
-              className="hover:text-white transition-colors flex items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded"
-            >
-              <Briefcase className="w-3 h-3" aria-hidden="true" />
-              <span>Careers</span>
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Main Navigation Container */}
       <nav
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
@@ -139,6 +113,14 @@ export const Header: React.FC = () => {
 
         {/* Desktop Header CTA */}
         <div className="hidden lg:flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setIsResumeModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-purple-400/40 text-purple-200 hover:text-white hover:bg-white/10 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+          >
+            <Upload className="w-3.5 h-3.5" />
+            <span>Upload Resume</span>
+          </button>
           <Link to="/contact">
             <Button variant="primary" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
               {homeContent.header.ctaButton}
@@ -175,9 +157,9 @@ export const Header: React.FC = () => {
           aria-modal="true"
           aria-label="Mobile Navigation"
           onKeyDown={handleDrawerKeyDown}
-          className="fixed inset-0 top-[112px] z-40 bg-black/70 backdrop-blur-sm lg:hidden animate-in fade-in duration-150"
+          className="fixed inset-0 top-[80px] z-40 bg-black/70 backdrop-blur-sm lg:hidden animate-in fade-in duration-150"
         >
-          <div className="bg-brand-charcoal-dark border-b border-slate-800 p-6 space-y-5 shadow-2xl max-h-[calc(100vh-112px)] overflow-y-auto">
+          <div className="bg-brand-charcoal-dark border-b border-slate-800 p-6 space-y-5 shadow-2xl max-h-[calc(100vh-80px)] overflow-y-auto">
             <div className="flex flex-col space-y-1.5" role="menu">
               {homeContent.header.navLinks.map((item) => (
                 <Link
@@ -195,7 +177,18 @@ export const Header: React.FC = () => {
               ))}
             </div>
 
-            <div className="pt-4 border-t border-slate-800">
+            <div className="pt-4 border-t border-slate-800 space-y-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setIsResumeModalOpen(true);
+                }}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-purple-400 text-purple-200 hover:bg-purple-900/40 text-sm font-semibold transition-colors"
+              >
+                <Upload className="w-4 h-4" />
+                <span>Upload Student Resume</span>
+              </button>
               <Link to="/contact" className="block">
                 <Button variant="primary" fullWidth size="md">
                   {homeContent.header.ctaButton}
@@ -205,6 +198,14 @@ export const Header: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Student Resume Upload Modal */}
+      <StudentApplicationModal
+        isOpen={isResumeModalOpen}
+        onClose={() => setIsResumeModalOpen(false)}
+        initialProgramType="paid_internship"
+        initialTrack="Fullstack Development"
+      />
     </header>
   );
 };

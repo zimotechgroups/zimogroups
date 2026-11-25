@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import type { FormEvent, ChangeEvent } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { CheckCircle, AlertCircle, Upload, FileText } from 'lucide-react';
+import { useParams, Link, useSearchParams } from 'react-router-dom';
+import { CheckCircle, AlertCircle, Upload, FileText, Sparkles } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { Section } from '../components/common/Section';
 import { Button } from '../components/common/Button';
@@ -12,19 +12,30 @@ import type { InternshipListing } from '../../../shared/types';
 
 export const InternshipApply: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const [searchParams] = useSearchParams();
+  const typeParam = searchParams.get('type');
+  const initialType =
+    typeParam === 'unpaid'
+      ? 'unpaid_internship'
+      : typeParam === 'course'
+      ? 'course'
+      : 'paid_internship';
 
   const [internship, setInternship] = useState<InternshipListing | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Form Fields
+  const [programType, setProgramType] = useState<'paid_internship' | 'unpaid_internship' | 'course'>(initialType);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [mobile, setMobile] = useState('');
   const [degree, setDegree] = useState('');
+  const [department, setDepartment] = useState('');
   const [institution, setInstitution] = useState('');
-  const [graduationYear, setGraduationYear] = useState('2025');
+  const [graduationYear, setGraduationYear] = useState('2026');
   const [skills, setSkills] = useState('');
+  const [queries, setQueries] = useState('');
   const [portfolioUrl, setPortfolioUrl] = useState('');
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [consent, setConsent] = useState(false);
@@ -151,6 +162,14 @@ export const InternshipApply: React.FC = () => {
       formData.append('institution', institution.trim());
       formData.append('graduationYear', graduationYear);
       formData.append('skills', skills.trim());
+      formData.append('programType', programType);
+      formData.append('selectedTrack', internship.title);
+      if (department.trim()) {
+        formData.append('department', department.trim());
+      }
+      if (queries.trim()) {
+        formData.append('queries', queries.trim());
+      }
       if (portfolioUrl.trim()) {
         formData.append('portfolioUrl', portfolioUrl.trim());
       }
@@ -214,7 +233,10 @@ export const InternshipApply: React.FC = () => {
         </div>
 
         <div className="space-y-2">
-          <span className="text-xs font-mono font-bold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full border border-emerald-200">
+          <span
+            id="internship-application-reference-badge"
+            className="text-xs font-mono font-bold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full border border-emerald-200"
+          >
             Reference: {submittedData.applicationReference}
           </span>
           <h1 className="text-2xl font-heading font-bold text-gray-900 mt-2">
@@ -302,19 +324,73 @@ export const InternshipApply: React.FC = () => {
             </div>
 
             {/* Read-Only Prefilled Internship Info */}
-            <div className="bg-surface-light p-4 rounded-lg border border-border-light text-xs space-y-1 text-gray-700">
-              <p>
-                <strong>Internship Track:</strong> {internship.title} ({internship.id})
-              </p>
+            <div className="bg-surface-light p-4 rounded-xl border border-border-light text-xs space-y-1.5 text-gray-700">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-bold text-gray-900 text-sm">{internship.title}</span>
+                <span className="text-[10px] font-mono text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200">
+                  Ref: {internship.id}
+                </span>
+              </div>
               <p>
                 <strong>Division:</strong> {internship.division} &middot; {internship.duration} ({internship.workMode})
               </p>
               <p>
                 <strong>Location:</strong> {internship.location}
               </p>
-              <p>
-                <strong>Stipend:</strong> {internship.stipend || '[Confirmed upon selection]'}
-              </p>
+            </div>
+
+            {/* Program Type Selection */}
+            <div className="space-y-2">
+              <label className="block text-xs font-bold text-gray-800 uppercase tracking-wider">
+                Select Enrollment Option <span className="text-red-500">*</span>
+              </label>
+              {internship.categoryType === 'course' ? (
+                <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-xl flex items-center justify-between">
+                  <div>
+                    <span className="font-bold text-blue-900 text-sm">Course Certification Fee: ₹899</span>
+                    <p className="text-xs text-blue-700">Standard fee for everyone &middot; Project evaluation &amp; certificate</p>
+                  </div>
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded bg-blue-600 text-white">
+                    Standard Fee
+                  </span>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setProgramType('paid_internship')}
+                    className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between ${
+                      programType === 'paid_internship'
+                        ? 'border-brand-violet bg-purple-50 ring-2 ring-brand-violet/20'
+                        : 'border-gray-200 bg-white hover:bg-gray-50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-gray-900">Paid Mentored Track</span>
+                      <Sparkles className="w-3.5 h-3.5 text-brand-violet" />
+                    </div>
+                    <span className="text-base font-extrabold text-brand-violet mt-1">₹1,299</span>
+                    <span className="text-[11px] text-gray-500 mt-0.5">Live project guidance &amp; code reviews</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setProgramType('unpaid_internship')}
+                    className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between ${
+                      programType === 'unpaid_internship'
+                        ? 'border-brand-violet bg-purple-50 ring-2 ring-brand-violet/20'
+                        : 'border-gray-200 bg-white hover:bg-gray-50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-gray-900">Unpaid Internship</span>
+                      <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
+                    </div>
+                    <span className="text-base font-extrabold text-emerald-700 mt-1">Free</span>
+                    <span className="text-[11px] text-gray-500 mt-0.5">Self-paced milestone completion</span>
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Candidate Name */}
@@ -412,20 +488,37 @@ export const InternshipApply: React.FC = () => {
                 </div>
               </div>
 
-              <div>
-                <label htmlFor="int-institution" className="block text-sm font-medium text-gray-700">
-                  College / University Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  id="int-institution"
-                  type="text"
-                  required
-                  value={institution}
-                  onChange={(e) => setInstitution(e.target.value)}
-                  placeholder="e.g. Anna University, Madras University, Government Polytechnic"
-                  className="mt-1 block w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm shadow-2xs focus:ring-primary focus:border-primary"
-                  disabled={isSubmitting}
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="int-institution" className="block text-sm font-medium text-gray-700">
+                    College / University Name <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="int-institution"
+                    type="text"
+                    required
+                    value={institution}
+                    onChange={(e) => setInstitution(e.target.value)}
+                    placeholder="e.g. Anna University, Madras University"
+                    className="mt-1 block w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm shadow-2xs focus:ring-primary focus:border-primary"
+                    disabled={isSubmitting}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="int-department" className="block text-sm font-medium text-gray-700">
+                    Department / Branch <span className="text-gray-400 text-xs">(Optional)</span>
+                  </label>
+                  <input
+                    id="int-department"
+                    type="text"
+                    value={department}
+                    onChange={(e) => setDepartment(e.target.value)}
+                    placeholder="e.g. Information Technology / CSE / ECE"
+                    className="mt-1 block w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm shadow-2xs focus:ring-primary focus:border-primary"
+                    disabled={isSubmitting}
+                  />
+                </div>
               </div>
             </div>
 
@@ -440,11 +533,27 @@ export const InternshipApply: React.FC = () => {
                 required
                 value={skills}
                 onChange={(e) => setSkills(e.target.value)}
-                placeholder="e.g. AutoCAD, Survey Pegging, Python, React, TypeScript, LAN Cabling"
+                placeholder="e.g. Python, React, TypeScript, Prompting, SEO, Java"
                 className="mt-1 block w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm shadow-2xs focus:ring-primary focus:border-primary"
                 disabled={isSubmitting}
               />
               <p className="text-[11px] text-gray-400 mt-1">Separate individual skills with commas.</p>
+            </div>
+
+            {/* Formal Information Queries */}
+            <div>
+              <label htmlFor="int-queries" className="block text-sm font-medium text-gray-700">
+                Student Information Queries / Specific Learning Goals <span className="text-gray-400 text-xs">(Optional)</span>
+              </label>
+              <textarea
+                id="int-queries"
+                rows={3}
+                value={queries}
+                onChange={(e) => setQueries(e.target.value)}
+                placeholder="Enter any questions regarding schedule, curriculum, projects, or specific technical topics you would like to explore..."
+                className="mt-1 block w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm shadow-2xs focus:ring-primary focus:border-primary"
+                disabled={isSubmitting}
+              />
             </div>
 
             {/* Optional Portfolio / LinkedIn */}
@@ -475,7 +584,7 @@ export const InternshipApply: React.FC = () => {
                   type="file"
                   accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                   onChange={handleFileChange}
-                  className="hidden"
+                  className="sr-only"
                   disabled={isSubmitting}
                 />
                 <label

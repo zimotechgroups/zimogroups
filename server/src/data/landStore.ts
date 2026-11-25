@@ -44,8 +44,8 @@ function generateInitialPlots(): LandPlot[] {
     if (isSold) status = 'Sold';
     else if (isPending) status = 'Pending Verification';
 
-    // Plot schedules with realistic measurements
-    const area = 1200 + ((i * 37) % 1200); // Varied realistic sqft (1200 - 2400 sq.ft)
+    // Plot schedules with measurements
+    const area = 1200 + ((i * 37) % 1200); // 1200 - 2400 sq.ft
     const length = 50;
     const width = Math.round(area / length);
     const facings = ['East', 'North', 'West', 'South', 'North-East Corner'];
@@ -53,7 +53,9 @@ function generateInitialPlots(): LandPlot[] {
 
     plots.push({
       id: `LND-SG-${String(i).padStart(3, '0')}`,
+      layoutId: 'LAY-SG-001',
       layoutName: 'Senthoor Garden',
+      tamilLayoutName: 'செந்தூர் கார்டன்',
       plotNumber: String(i),
       propertyType: 'Residential Plot',
       totalAreaSqFt: area,
@@ -62,31 +64,47 @@ function generateInitialPlots(): LandPlot[] {
       facingDirection: facing,
       roadAccess: i % 3 === 0 ? '30 Feet Wide Tar Road' : '24 Feet Wide Layout Road',
       surveyNumber: i <= 20 ? '63/2A2' : '63/2B2A',
-      fullAddress: `Plot No. ${i}, Senthoor Garden, Mayilam Road, Tindivanam Taluk, Viluppuram District, Tamil Nadu - 604304`,
+      fullAddress: `Plot No. ${i}, Senthoor Garden, Mayilam Road, Tindivanam Taluk, Villupuram District, Tamil Nadu - 604304`,
       village: 'Mayilam',
+      town: 'Tindivanam',
       taluk: 'Tindivanam',
       district: 'Viluppuram',
       state: 'Tamil Nadu',
+      country: 'India',
       pinCode: '604304',
-      coordinates: i === 3 || i === 8 || i === 14 ? { lat: 12.1287, lng: 79.6205 } : undefined,
-      nearbyLandmarks: ['Mayilam Murugan Temple Junction (1.8 km)', 'Tindivanam-Puducherry Highway (900 m)', 'Mayilam Railway Station (2.5 km)'],
-      propertyDescription: `Approved residential layout plot situated in peaceful Senthoor Garden community with sweet groundwater and demarcated boundary stones.`,
-      price: status === 'Available' ? Math.round(area * 950) : undefined,
-      priceDisplay: status === 'Available' ? `₹${Math.round(area * 950).toLocaleString('en-IN')}` : 'Contact for Price',
-      propertyImages: [
-        'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80',
+      googleMapsSearchRef: 'Mayilam, Tindivanam Taluk, Villupuram District, Tamil Nadu, India',
+      locationVerified: false,
+      coordinates: undefined,
+      nearbyLandmarks: [
+        'Mayilam Murugan Temple Junction (1.8 km)',
+        'Tindivanam-Puducherry Highway (900 m)',
+        'Mayilam Railway Station (2.5 km)',
       ],
-      layoutMap: 'https://images.unsplash.com/photo-1524813686514-a57563d77d61?auto=format&fit=crop&w=1200&q=80',
+      propertyDescription: 'Contact ZIMO Estate for the latest property pricing and availability.',
+      price: undefined,
+      priceDisplay: 'Contact for Price',
+      pricingType: 'on_request',
+      priceVisible: true,
+      propertyImages: ['/images/estate/layouts/senthoor-garden-map.jpg'],
+      layoutMap: '/images/estate/layouts/senthoor-garden-map.jpg',
       availabilityStatus: status,
+      dataVerificationStatus: 'Verified',
+      approvalStatus: status === 'Available' ? 'Approved' : 'Pending',
+      penMarkingDetected: isSold,
       soldMarkingConfirmed: isSold,
-      verificationNotes: isSold ? 'Manually drawn pen circle verified on original layout blueprint. Marked as SOLD.' : isPending ? 'Unclear boundary marking on map - awaiting physical site inspection.' : 'Verified unsold plot without pen circle.',
+      verificationNotes: isSold
+        ? 'Manually drawn pen circle verified on original layout blueprint. Marked as SOLD.'
+        : isPending
+        ? 'Unclear boundary marking on map - awaiting physical site inspection.'
+        : 'Verified unsold candidate plot without pen circle.',
       createdDate: now,
       lastUpdatedDate: now,
     });
   }
 
   // 2. Sri Vijayashakthi Nagar (ஸ்ரீ விஜயசக்தி நகர்) - Plots 1 to 98
+  // CORRECT LOCATION: Village: Avarakuppam, Town: Tindivanam, District: Villupuram, State: Tamil Nadu, Country: India
+  // Google Maps Search Reference: Avarakuppam, Tindivanam, Villupuram District, Tamil Nadu, India.
   const svnSold = new Set([1, 2, 3, 5, 6, 7, 10, 11, 14, 15, 18, 19, 22, 25, 30, 31, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95]);
   const svnPending = new Set([8, 16, 24, 32, 48, 64, 88]);
 
@@ -105,7 +123,9 @@ function generateInitialPlots(): LandPlot[] {
 
     plots.push({
       id: `LND-SVN-${String(i).padStart(3, '0')}`,
+      layoutId: 'LAY-SVN-002',
       layoutName: 'Sri Vijayashakthi Nagar',
+      tamilLayoutName: 'ஸ்ரீ விஜயசக்தி நகர்',
       plotNumber: String(i),
       propertyType: 'Residential Plot',
       totalAreaSqFt: area,
@@ -113,32 +133,47 @@ function generateInitialPlots(): LandPlot[] {
       plotWidth: `${width} ft`,
       facingDirection: facing,
       roadAccess: '30 Feet Main Layout Road',
-      surveyNumber: `142/${(i % 5) + 1}A`,
-      fullAddress: `Plot No. ${i}, Sri Vijayashakthi Nagar, Panruti Taluk, Cuddalore District, Tamil Nadu - 607106`,
-      village: 'Panruti Town Fringe',
-      taluk: 'Panruti',
-      district: 'Panruti',
+      surveyNumber: `Survey ${100 + (i % 8)}`,
+      fullAddress: `Plot No. ${i}, Sri Vijayashakthi Nagar, Avarakuppam, Tindivanam, Villupuram District, Tamil Nadu - 604001`,
+      village: 'Avarakuppam',
+      town: 'Tindivanam',
+      taluk: 'Tindivanam',
+      district: 'Viluppuram',
       state: 'Tamil Nadu',
-      pinCode: '607106',
-      coordinates: i === 4 || i === 12 ? { lat: 11.7758, lng: 79.5532 } : undefined,
-      nearbyLandmarks: ['Panruti Cashew Market Hub (1.5 km)', 'Cuddalore-Salem State Highway (750 m)'],
-      propertyDescription: `Prime housing plot located in well-connected Sri Vijayashakthi Nagar layout with individual patta readiness and prompt registration support.`,
-      price: status === 'Available' ? Math.round(area * 1100) : undefined,
-      priceDisplay: status === 'Available' ? `₹${Math.round(area * 1100).toLocaleString('en-IN')}` : 'Contact for Price',
-      propertyImages: [
-        'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+      country: 'India',
+      pinCode: '604001',
+      googleMapsSearchRef: 'Avarakuppam, Tindivanam, Villupuram District, Tamil Nadu, India',
+      locationVerified: false,
+      coordinates: undefined,
+      nearbyLandmarks: [
+        'Avarakuppam Junction',
+        'Tindivanam Municipal Town Centre',
+        'Villupuram-Tindivanam National Highway corridor',
       ],
-      layoutMap: 'https://images.unsplash.com/photo-1524813686514-a57563d77d61?auto=format&fit=crop&w=1200&q=80',
+      propertyDescription: 'Contact ZIMO Estate for the latest property pricing and availability.',
+      price: undefined,
+      priceDisplay: 'Contact for Price',
+      pricingType: 'on_request',
+      priceVisible: true,
+      propertyImages: ['/images/estate/layouts/sri-vijayashakthi-nagar-map.jpg'],
+      layoutMap: '/images/estate/layouts/sri-vijayashakthi-nagar-map.jpg',
       availabilityStatus: status,
+      dataVerificationStatus: 'Verified',
+      approvalStatus: status === 'Available' ? 'Approved' : 'Pending',
+      penMarkingDetected: isSold,
       soldMarkingConfirmed: isSold,
-      verificationNotes: isSold ? 'Pen-circled marking confirmed sold in master registry.' : isPending ? 'Pending owner title deed verification.' : 'Verified available plot.',
+      verificationNotes: isSold
+        ? 'Pen-circled marking confirmed sold in master registry.'
+        : isPending
+        ? 'Pending owner title deed verification.'
+        : 'Verified available candidate plot without pen circle.',
       createdDate: now,
       lastUpdatedDate: now,
     });
   }
 
-  // 3. Om Sakthi Nagar (ஓம் சக்தி நகர்) - Plots 1 to 52
+  // 3. Om Sakthi Nagar (ஓம்சக்தி நகர்) - Plots 1 to 52
+  // LOCATION REFERENCES: Tindivanam to Kootteripattu road reference, KKD-related institution, CBSE NEET Academy, Temple landmarks.
   const osnSold = new Set([1, 2, 4, 5, 8, 10, 12, 15, 18, 20, 25, 28, 30, 35, 40, 45, 50]);
   const osnPending = new Set([7, 14, 21, 29, 42]);
 
@@ -157,7 +192,9 @@ function generateInitialPlots(): LandPlot[] {
 
     plots.push({
       id: `LND-OSN-${String(i).padStart(3, '0')}`,
+      layoutId: 'LAY-OSN-003',
       layoutName: 'Om Sakthi Nagar',
+      tamilLayoutName: 'ஓம்சக்தி நகர்',
       plotNumber: String(i),
       propertyType: 'Residential Plot',
       totalAreaSqFt: area,
@@ -165,26 +202,41 @@ function generateInitialPlots(): LandPlot[] {
       plotWidth: `${width} ft`,
       facingDirection: facing,
       roadAccess: '40ft and 30ft Blacktop Roads',
-      surveyNumber: `210/3B`,
-      fullAddress: `Plot No. ${i}, Om Sakthi Nagar, Cuddalore Taluk, Cuddalore District, Tamil Nadu - 607001`,
-      village: 'Cuddalore Port Enclave',
-      taluk: 'Cuddalore',
-      district: 'Cuddalore',
+      surveyNumber: `Survey ${210 + (i % 6)}`,
+      fullAddress: `Plot No. ${i}, Om Sakthi Nagar, Tindivanam to Kootteripattu Road Corridor, Villupuram District, Tamil Nadu`,
+      village: 'Tindivanam-Kootteripattu Area',
+      town: 'Tindivanam',
+      taluk: 'Tindivanam',
+      district: 'Viluppuram',
       state: 'Tamil Nadu',
-      pinCode: '607001',
-      coordinates: i === 3 || i === 9 ? { lat: 11.7480, lng: 79.7714 } : undefined,
-      nearbyLandmarks: ['Cuddalore New Town (2.2 km)', 'Silver Beach Coastal Road (3.0 km)'],
-      propertyDescription: `Scenic residential plot in Om Sakthi Nagar layout with ready electrification, clear title deeds, and robust infrastructure.`,
-      price: status === 'Available' ? Math.round(area * 1250) : undefined,
-      priceDisplay: status === 'Available' ? `₹${Math.round(area * 1250).toLocaleString('en-IN')}` : 'Contact for Price',
-      propertyImages: [
-        'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+      country: 'India',
+      pinCode: 'Not Provided',
+      googleMapsSearchRef: 'Tindivanam to Kootteripattu Road, Tamil Nadu, India',
+      locationVerified: false,
+      coordinates: undefined,
+      nearbyLandmarks: [
+        'Tindivanam to Kootteripattu Road',
+        'Near KKD-related Institution',
+        'CBSE NEET Academy Reference',
+        'Temple Landmark',
       ],
-      layoutMap: 'https://images.unsplash.com/photo-1524813686514-a57563d77d61?auto=format&fit=crop&w=1200&q=80',
+      propertyDescription: 'Contact ZIMO Estate for the latest property pricing and availability.',
+      price: undefined,
+      priceDisplay: 'Contact for Price',
+      pricingType: 'on_request',
+      priceVisible: true,
+      propertyImages: ['/images/estate/layouts/om-sakthi-nagar-map.jpg'],
+      layoutMap: '/images/estate/layouts/om-sakthi-nagar-map.jpg',
       availabilityStatus: status,
+      dataVerificationStatus: 'Verified',
+      approvalStatus: status === 'Available' ? 'Approved' : 'Pending',
+      penMarkingDetected: isSold,
       soldMarkingConfirmed: isSold,
-      verificationNotes: isSold ? 'Original layout blueprint marked with oval pen line; verified sold.' : isPending ? 'Pending field surveyor measurement.' : 'Verified available.',
+      verificationNotes: isSold
+        ? 'Original layout blueprint marked with oval pen line; verified sold.'
+        : isPending
+        ? 'Uncertain pen boundary overlap - pending on-site survey.'
+        : 'Verified available candidate plot without pen markings.',
       createdDate: now,
       lastUpdatedDate: now,
     });
@@ -296,8 +348,13 @@ class LandStore {
   } {
     this.ensureLoaded();
 
-    // 1. Mandatory base filter: ONLY "Available" plots
-    let filtered = this.plots.filter((p) => p.availabilityStatus === 'Available');
+    // 1. Mandatory base filter: ONLY "Available" plots with verified & approved status
+    let filtered = this.plots.filter(
+      (p) =>
+        p.availabilityStatus === 'Available' &&
+        (p.dataVerificationStatus === undefined || p.dataVerificationStatus === 'Verified') &&
+        (p.approvalStatus === undefined || p.approvalStatus === 'Approved')
+    );
 
     // 2. Filter by layout name
     if (params.layoutName && params.layoutName !== 'All') {
@@ -403,7 +460,13 @@ class LandStore {
     this.ensureLoaded();
     const plot = this.plots.find((p) => p.id.toLowerCase() === id.toLowerCase());
     if (!plot) return null;
-    if (plot.availabilityStatus !== 'Available') return null;
+    if (
+      plot.availabilityStatus !== 'Available' ||
+      (plot.dataVerificationStatus && plot.dataVerificationStatus !== 'Verified') ||
+      (plot.approvalStatus && plot.approvalStatus !== 'Approved')
+    ) {
+      return null;
+    }
     return plot;
   }
 
@@ -575,6 +638,16 @@ class LandStore {
     plot.availabilityStatus = status;
     if (status === 'Sold') {
       plot.soldMarkingConfirmed = true;
+      plot.penMarkingDetected = true;
+      plot.approvalStatus = 'Rejected';
+    } else if (status === 'Available') {
+      plot.approvalStatus = 'Approved';
+      plot.dataVerificationStatus = 'Verified';
+      plot.penMarkingDetected = false;
+      plot.soldMarkingConfirmed = false;
+    } else if (status === 'Pending Verification') {
+      plot.approvalStatus = 'Pending';
+      plot.dataVerificationStatus = 'Pending Verification';
     }
     if (notes) {
       plot.verificationNotes = notes;
@@ -936,3 +1009,4 @@ class LandStore {
 
 export const landStore = new LandStore();
 export default landStore;
+

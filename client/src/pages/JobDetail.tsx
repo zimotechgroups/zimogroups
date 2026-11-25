@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowRight,
   AlertTriangle,
+  AlertCircle,
 } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { Section } from '../components/common/Section';
@@ -91,22 +92,28 @@ export const JobDetail: React.FC = () => {
     );
   }
 
+  const displayTitle = job.title.replace(/^\[(DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/i, '');
+  const displaySummary = job.summary.replace(
+    /^\[(DEMO|TEST)(?:\s*(?:OPENING|INTERNSHIP|EXPIRED|DRAFT|CLOSED))?\]\s*/i,
+    ''
+  );
+
   return (
     <div className="space-y-0">
       <SEO
-        title={`${job.title} | Careers at ZIMO Groups`}
-        description={`${job.title} position in ${job.location} with ${job.company}. Experience: ${job.experience}. Apply online.`}
+        title={`${displayTitle} | Careers at ZIMO Groups`}
+        description={`${displayTitle} position in ${job.location} with ${job.company}. Experience: ${job.experience}. Apply online.`}
         canonicalPath={`/careers/jobs/${job.id}`}
       />
       {/* 1. Page Hero with Single H1 for the Job Title */}
       <PageHero
         badge={job.company}
-        title={job.title}
+        title={displayTitle}
         subtitle={`${job.department} &middot; ${job.location} (${job.workplaceType})`}
         breadcrumb={[
           { label: 'Home', href: '/' },
           { label: 'Careers', href: '/careers' },
-          { label: job.title, href: `/careers/jobs/${job.id}` },
+          { label: displayTitle, href: `/careers/jobs/${job.id}` },
         ]}
         actions={
           <Link to={`/careers/jobs/${job.id}/apply`}>
@@ -117,6 +124,19 @@ export const JobDetail: React.FC = () => {
         }
       />
 
+      {/* Notice Banner */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 mb-2">
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-900 flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+          <div>
+            <span className="font-bold text-amber-950">Company Hiring Notice: Internships &amp; Courses Only</span>
+            <p className="mt-0.5 leading-relaxed">
+              ZIMO Groups does not currently offer regular lateral job openings. We exclusively provide structured student internships and certification courses. Visit our <Link to="/careers/internships" className="font-bold underline text-amber-950">Internships &amp; Courses Portal &rarr;</Link>
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Main Specifications Section */}
       <Section spacing="lg">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -126,7 +146,7 @@ export const JobDetail: React.FC = () => {
             <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-2xs space-y-4">
               <h2 className="text-lg font-bold text-gray-900">Position Overview</h2>
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                {job.summary}
+                {displaySummary}
               </p>
             </div>
 

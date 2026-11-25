@@ -1,4 +1,6 @@
 import bcrypt from 'bcryptjs';
+import fs from 'fs';
+import path from 'path';
 import type { AuthUser, UserRole } from '../types.js';
 
 export interface StoredUser extends AuthUser {
@@ -6,8 +8,60 @@ export interface StoredUser extends AuthUser {
   createdAt: string;
 }
 
+const STORAGE_DIR = path.resolve(process.cwd(), 'server/storage/private');
+const USERS_FILE = path.join(STORAGE_DIR, 'users.json');
+
 class UserStore {
   private users: StoredUser[] = [];
+
+  constructor() {
+    this.loadFromDisk();
+    if (this.users.length === 0 && process.env.NODE_ENV !== 'test') {
+      this.seedDefaultAdmin();
+    }
+  }
+
+  private loadFromDisk(): void {
+    try {
+      if (fs.existsSync(USERS_FILE)) {
+        const raw = fs.readFileSync(USERS_FILE, 'utf-8');
+        this.users = JSON.parse(raw);
+      }
+    } catch (e) {
+      console.warn('[USER STORE] Could not load users from disk, using in-memory store:', e);
+    }
+  }
+
+  private saveToDisk(): void {
+    if (process.env.NODE_ENV === 'test') return;
+    try {
+      if (!fs.existsSync(STORAGE_DIR)) {
+        fs.mkdirSync(STORAGE_DIR, { recursive: true });
+      }
+      fs.writeFileSync(USERS_FILE, JSON.stringify(this.users, null, 2), 'utf-8');
+    } catch (e) {
+      console.error('[USER STORE] Failed to save users to disk:', e);
+    }
+  }
+
+  private seedDefaultAdmin(): void {
+    try {
+      // Sync hash so admin is available immediately
+      const salt = bcrypt.genSaltSync(10);
+      const passwordHash = bcrypt.hashSync('ZimoAdmin@2026!', salt);
+      this.users.push({
+        id: 'USR-ADMIN-001',
+        email: 'admin@zimogroups.com',
+        name: 'ZIMO Estate Administrator',
+        role: 'superadmin',
+        passwordHash,
+        createdAt: '2026-01-01T00:00:00.000Z',
+      });
+      this.saveToDisk();
+    } catch (e) {
+      console.error('[USER STORE] Failed to seed default administrator:', e);
+    }
+  }
 
   /**
    * Register a new user with hashed password
@@ -53,6 +107,7 @@ class UserStore {
     };
 
     this.users.push(newUser);
+    this.saveToDisk();
     return {
       id: newUser.id,
       email: newUser.email,
@@ -100,6 +155,7 @@ class UserStore {
 
     const salt = await bcrypt.genSalt(10);
     user.passwordHash = await bcrypt.hash(newPassword, salt);
+    this.saveToDisk();
     return true;
   }
 

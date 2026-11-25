@@ -26,7 +26,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   }
 
   if (!isAuthenticated || !user) {
-    return <Navigate to={`/admin/login?returnUrl=${encodeURIComponent(location.pathname)}`} replace />;
+    const isNetworks = location.pathname.startsWith('/admin/networks') || location.pathname.startsWith('/hr');
+    const portal = isNetworks ? 'networks' : 'estate';
+    return <Navigate to={`/admin/login?portal=${portal}&returnUrl=${encodeURIComponent(location.pathname)}`} replace />;
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {

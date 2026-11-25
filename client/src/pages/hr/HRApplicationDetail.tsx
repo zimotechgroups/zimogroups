@@ -131,7 +131,7 @@ export const HRApplicationDetail: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-16">
-      <SEO title="Candidate Application Evaluation | ZIMO Groups HR" noIndex={true} />
+      <SEO title="Candidate Application Evaluation | ZIMO Networks Admin" noIndex={true} />
       <HRNav />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -296,30 +296,87 @@ export const HRApplicationDetail: React.FC = () => {
 
               {/* Extra Parameters */}
               {application.extraFields && (
-                <div className="mt-6 pt-6 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                  {application.extraFields.portfolioUrl && (
-                    <div>
-                      <span className="font-semibold text-gray-500 uppercase block">Portfolio / Work</span>
-                      <a
-                        href={application.extraFields.portfolioUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-blue-600 hover:underline break-all"
-                      >
-                        {application.extraFields.portfolioUrl}
-                      </a>
-                    </div>
-                  )}
-                  {application.extraFields.currentLocation && (
-                    <div>
-                      <span className="font-semibold text-gray-500 uppercase block">Current Location</span>
-                      <span className="text-gray-800">{application.extraFields.currentLocation}</span>
-                    </div>
-                  )}
-                  {application.extraFields.noticePeriodDays !== undefined && (
-                    <div>
-                      <span className="font-semibold text-gray-500 uppercase block">Notice Period</span>
-                      <span className="text-gray-800">{application.extraFields.noticePeriodDays} Days</span>
+                <div className="mt-6 pt-6 border-t border-gray-100 space-y-4 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {application.extraFields.programType && (
+                      <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <span className="font-semibold text-purple-900 uppercase block text-[10px]">
+                          Program Category
+                        </span>
+                        <span className="text-brand-violet font-bold text-sm">
+                          {application.extraFields.programType === 'paid_internship'
+                            ? 'Paid Internship'
+                            : application.extraFields.programType === 'course'
+                            ? 'Certification Course'
+                            : 'Unpaid Internship'}
+                        </span>
+                      </div>
+                    )}
+                    {application.extraFields.fee && (
+                      <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                        <span className="font-semibold text-emerald-900 uppercase block text-[10px]">
+                          Program Fee / Pricing
+                        </span>
+                        <span className="text-emerald-800 font-extrabold text-sm">
+                          {application.extraFields.fee}
+                        </span>
+                      </div>
+                    )}
+                    {application.extraFields.selectedTrack && (
+                      <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                        <span className="font-semibold text-gray-500 uppercase block text-[10px]">
+                          Selected Track / Course
+                        </span>
+                        <span className="text-gray-900 font-bold">
+                          {application.extraFields.selectedTrack}
+                        </span>
+                      </div>
+                    )}
+                    {application.extraFields.yearOfStudy && (
+                      <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                        <span className="font-semibold text-gray-500 uppercase block text-[10px]">
+                          Academic Year
+                        </span>
+                        <span className="text-gray-900 font-semibold">
+                          {application.extraFields.yearOfStudy}
+                        </span>
+                      </div>
+                    )}
+                    {application.extraFields.portfolioUrl && (
+                      <div>
+                        <span className="font-semibold text-gray-500 uppercase block">Portfolio / Work</span>
+                        <a
+                          href={application.extraFields.portfolioUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-blue-600 hover:underline break-all"
+                        >
+                          {application.extraFields.portfolioUrl}
+                        </a>
+                      </div>
+                    )}
+                    {application.extraFields.currentLocation && (
+                      <div>
+                        <span className="font-semibold text-gray-500 uppercase block">Current Location</span>
+                        <span className="text-gray-800">{application.extraFields.currentLocation}</span>
+                      </div>
+                    )}
+                    {application.extraFields.noticePeriodDays !== undefined && (
+                      <div>
+                        <span className="font-semibold text-gray-500 uppercase block">Notice Period</span>
+                        <span className="text-gray-800">{application.extraFields.noticePeriodDays} Days</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {application.extraFields.queries && (
+                    <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-xl space-y-1">
+                      <span className="font-bold text-amber-900 text-xs block">
+                        Student Queries / Learning Goals:
+                      </span>
+                      <p className="text-gray-800 text-xs leading-relaxed whitespace-pre-wrap">
+                        {application.extraFields.queries}
+                      </p>
                     </div>
                   )}
                 </div>

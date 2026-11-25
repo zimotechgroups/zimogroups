@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { MapPin, Mail, Phone, ShieldAlert, ArrowUpRight, Clock } from 'lucide-react';
 import { Logo } from '../common/Logo';
 import { homeContent } from '../../config/content';
-import { ALLOWED_ESTATE_LOCATIONS } from '../../../../shared/types';
 
 export const Footer: React.FC = () => {
   return (
@@ -16,8 +15,8 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-2 text-center md:text-left">
             <MapPin className="w-4 h-4 text-purple-300 shrink-0" aria-hidden="true" />
             <span>
-              <strong>ZIMO Estate Service Mandate:</strong> Serving solely{' '}
-              <span className="text-white font-semibold">{ALLOWED_ESTATE_LOCATIONS.join(', ')}</span> in Tamil Nadu, India.
+              <strong>ZIMO Estate Service Mandate:</strong> Serving{' '}
+              <span className="text-white font-semibold">All Over Tamil Nadu</span>, India.
             </span>
           </div>
           <div className="flex items-center gap-1.5 text-slate-300 text-[11px]">
@@ -39,11 +38,15 @@ export const Footer: React.FC = () => {
             <div className="pt-2 text-xs text-slate-400 space-y-1.5 border-t border-slate-800">
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />
-                <span className="font-mono">{homeContent.footer.contact.email}</span>
+                <a href={`mailto:${homeContent.footer.contact.email}`} className="font-mono hover:text-white transition-colors">
+                  {homeContent.footer.contact.email}
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />
-                <span className="font-mono">{homeContent.footer.contact.phone}</span>
+                <a href={`tel:${homeContent.footer.contact.phone.replace(/[^0-9+]/g, '')}`} className="font-mono hover:text-white transition-colors">
+                  {homeContent.footer.contact.phone}
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />
@@ -68,6 +71,30 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/careers/internships"
+                  className="hover:text-white text-purple-300 transition-colors flex items-center gap-1"
+                >
+                  <span>Student Internships &amp; Courses</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/careers#student-resume-upload"
+                  className="hover:text-white text-emerald-400 transition-colors flex items-center gap-1 text-xs"
+                >
+                  <span>Upload Student Resume</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/land-plots"
+                  className="hover:text-white transition-colors text-xs text-slate-400"
+                >
+                  <span>Available Land Plots</span>
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -80,7 +107,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/companies/estate" className="hover:text-white transition-colors block">
                   <span className="font-medium text-slate-200">ZIMO Estate</span>
-                  <span className="block text-xs text-slate-400">Viluppuram, Panruti & Cuddalore</span>
+                  <span className="block text-xs text-slate-400">All Over Tamil Nadu</span>
                 </Link>
               </li>
               <li>
@@ -91,7 +118,12 @@ export const Footer: React.FC = () => {
               <li className="pt-2">
                 <Link to="/companies/networks" className="hover:text-white transition-colors block">
                   <span className="font-medium text-slate-200">ZIMO Networks</span>
-                  <span className="block text-xs text-slate-400">Enterprise Infrastructure</span>
+                  <span className="block text-xs text-slate-400">Software &amp; IoT Solutions</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/careers/internships" className="hover:text-white transition-colors text-xs text-purple-300 pl-2 border-l border-slate-700 block mt-1">
+                  Student Technical Training →
                 </Link>
               </li>
             </ul>
@@ -128,13 +160,22 @@ export const Footer: React.FC = () => {
               Privacy Notice
             </Link>
             <span aria-hidden="true">&middot;</span>
-            <Link to="/admin/estate" className="hover:text-slate-300 transition-colors underline decoration-slate-700 underline-offset-2">
+            <Link
+              to="/admin/estate"
+              onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
+              className="hover:text-slate-300 transition-colors underline decoration-slate-700 underline-offset-2"
+            >
               Estate Admin Portal
             </Link>
+            <span aria-hidden="true">&middot;</span>
+            <Link
+              to="/admin/networks"
+              onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
+              className="hover:text-slate-300 transition-colors underline decoration-slate-700 underline-offset-2"
+            >
+              Networks Admin Portal
+            </Link>
           </div>
-          <p className="text-center sm:text-right text-[11px] text-slate-400">
-            All copy managed centrally in <code className="text-slate-300">src/config/content</code>. Unconfirmed items marked [OWNER TO CONFIRM].
-          </p>
         </div>
       </div>
     </footer>

@@ -56,8 +56,8 @@ export const PropertyFilters: React.FC<PropertyFiltersProps> = ({
           <div className="space-y-1">
             <span className="font-bold block">Invalid Location Filter Rejected:</span>
             <p className="leading-relaxed">
-              ZIMO Estate serves exclusively <strong>Viluppuram</strong>, <strong>Panruti</strong>, and <strong>Cuddalore</strong> in Tamil Nadu, India.
-              The location filter <code>"{rejectedLocation}"</code> is outside our authorized service boundaries and was automatically rejected.
+              ZIMO Estate serves verified property corridors all over <strong>Tamil Nadu</strong>, India.
+              The location filter <code>"{rejectedLocation}"</code> is currently outside our active listings and was automatically cleared.
             </p>
           </div>
         </div>

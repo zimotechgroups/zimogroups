@@ -112,7 +112,7 @@ export const PropertyDetail: React.FC = () => {
           title="Property Reference Not Found or Unpublished"
           description={
             errorMessage ||
-            `The requested property reference "${id}" is either non-existent or has not received published status. ZIMO Estate operates strictly within verified bounds in Viluppuram, Panruti, and Cuddalore.`
+            `The requested property reference "${id}" is either non-existent or has not received published status. ZIMO Estate operates all over Tamil Nadu.`
           }
           actionLabel="Browse Verified Listings"
           onAction={() => {
