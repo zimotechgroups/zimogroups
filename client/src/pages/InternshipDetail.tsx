@@ -89,7 +89,7 @@ export const InternshipDetail: React.FC = () => {
       <PageHero
         badge={internship.division}
         title={internship.title}
-        subtitle={`${internship.duration} &middot; ${internship.location} (${internship.workMode})`}
+        subtitle={`${internship.duration} · ${internship.location} (${internship.workMode})`}
         breadcrumb={[
           { label: 'Home', href: '/' },
           { label: 'Careers', href: '/careers' },
@@ -175,21 +175,21 @@ export const InternshipDetail: React.FC = () => {
 
               <div className="space-y-4 text-xs">
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Internship Reference ID
                   </span>
                   <span className="font-mono font-bold text-gray-900 text-sm">{internship.id}</span>
                 </div>
 
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Operating Division
                   </span>
                   <span className="font-semibold text-gray-900 text-sm">{internship.division}</span>
                 </div>
 
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Duration &amp; Arrangement
                   </span>
                   <span className="font-semibold text-gray-900">
@@ -198,14 +198,14 @@ export const InternshipDetail: React.FC = () => {
                 </div>
 
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Location
                   </span>
                   <span className="font-semibold text-gray-900">{internship.location}</span>
                 </div>
 
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Learning Stipend
                   </span>
                   <span className="font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-block">
@@ -214,14 +214,14 @@ export const InternshipDetail: React.FC = () => {
                 </div>
 
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Application Deadline
                   </span>
                   <span className="font-bold text-primary text-sm">{internship.deadline}</span>
                 </div>
 
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Availability Status
                   </span>
                   <span className="font-bold text-gray-900 uppercase tracking-wide text-xs">

@@ -3,6 +3,7 @@ import { ALLOWED_ESTATE_LOCATIONS } from '../validators/estateValidators.js';
 import { PropertyEnquirySubmissionSchema } from '../validators/propertyEnquiryValidator.js';
 import { enquiryStore } from '../data/enquiryStore.js';
 import { notificationService } from '../services/notificationService.js';
+import { createSubmissionRateLimiter } from '../middleware/enquiryRateLimit.js';
 
 // Server-side demo properties with gallery photos
 export const SERVER_DEMO_PROPERTIES = [
@@ -281,45 +282,23 @@ export const SERVER_DEMO_PROPERTIES = [
   },
 ];
 
-// In-memory IP rate limiter: max 5 requests per 15 minutes per IP
-interface RateLimitEntry {
-  count: number;
-  resetAt: number;
-}
-const rateLimitMap = new Map<string, RateLimitEntry>();
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 mins
-const MAX_ENQUIRIES_PER_WINDOW = 5;
+const propertyEnquiryLimiter = createSubmissionRateLimiter({
+  maxSubmissions: 5,
+  maxTotalAttempts: 30,
+  onlyCountSuccess: true,
+  errorMessage:
+    'Too many enquiry submissions from this IP address. Please wait a few minutes before submitting again.',
+});
 
 export function resetRateLimits(): void {
-  rateLimitMap.clear();
+  propertyEnquiryLimiter.reset();
 }
 
 /**
- * Rate Limiter Middleware for Property Enquiries
+ * Rate Limiter Middleware for Property Enquiries and Public Contact Forms
  */
 export function enquiryRateLimiter(req: Request, res: Response, next: NextFunction): any {
-  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
-  const now = Date.now();
-  const entry = rateLimitMap.get(clientIp);
-
-  if (!entry || now > entry.resetAt) {
-    rateLimitMap.set(clientIp, {
-      count: 1,
-      resetAt: now + RATE_LIMIT_WINDOW_MS,
-    });
-    return next();
-  }
-
-  if (entry.count >= MAX_ENQUIRIES_PER_WINDOW) {
-    return res.status(429).json({
-      success: false,
-      error: 'Too many enquiry submissions from this IP address. Please wait a few minutes before submitting again.',
-      retryAfterSeconds: Math.ceil((entry.resetAt - now) / 1000),
-    });
-  }
-
-  entry.count += 1;
-  return next();
+  return propertyEnquiryLimiter.middleware(req, res, next);
 }
 
 /**

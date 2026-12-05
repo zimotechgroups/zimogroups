@@ -142,7 +142,7 @@ export const ProjectEnquiryForm: React.FC<ProjectEnquiryFormProps> = ({
               <strong>Organization:</strong> {organization}
             </p>
           )}
-          <p className="text-gray-400 text-[11px] pt-1">
+          <p className="text-gray-600 text-[11px] pt-1">
             Logged into ZIMO Networks technical evaluation queue.
           </p>
         </div>
@@ -264,7 +264,7 @@ export const ProjectEnquiryForm: React.FC<ProjectEnquiryFormProps> = ({
             <label htmlFor="project-desc" className="block text-sm font-medium text-gray-700">
               Project Description &amp; Technical Requirements <span className="text-red-500">*</span>
             </label>
-            <span className="text-xs text-gray-400">{projectDescription.length} / 2000</span>
+            <span className="text-xs text-gray-600">{projectDescription.length} / 2000</span>
           </div>
           <textarea
             id="project-desc"
@@ -310,7 +310,7 @@ export const ProjectEnquiryForm: React.FC<ProjectEnquiryFormProps> = ({
           >
             {isSubmitting ? 'Registering Technical Scoping...' : 'Submit Project Enquiry'}
           </Button>
-          <p className="text-[11px] text-gray-400 mt-2">
+          <p className="text-[11px] text-gray-600 mt-2">
             Protected by server-side input validation and sliding-window rate limiting.
           </p>
         </div>

@@ -112,25 +112,25 @@ export const HROverview: React.FC = () => {
 
               <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-2xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-gray-500">Pending Review</span>
-                  <span className="p-2 bg-amber-50 text-amber-600 rounded-lg">
+                  <span className="text-sm font-semibold text-gray-600">Pending Review</span>
+                  <span className="p-2 bg-amber-50 text-amber-700 rounded-lg">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </span>
                 </div>
                 <div className="mt-4 flex items-baseline">
-                  <span className="text-3xl font-extrabold text-amber-600" data-testid="metric-pending-review">
+                  <span className="text-3xl font-extrabold text-amber-700" data-testid="metric-pending-review">
                     {metrics.pendingReviewCount}
                   </span>
-                  <span className="ml-2 text-xs text-gray-500 font-medium">Require talent evaluation</span>
+                  <span className="ml-2 text-xs text-gray-600 font-medium">Require talent evaluation</span>
                 </div>
               </div>
 
               <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-2xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-gray-500">Published Jobs</span>
-                  <span className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+                  <span className="text-sm font-semibold text-gray-600">Published Jobs</span>
+                  <span className="p-2 bg-emerald-50 text-emerald-700 rounded-lg">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
@@ -140,14 +140,14 @@ export const HROverview: React.FC = () => {
                   <span className="text-3xl font-extrabold text-gray-900" data-testid="metric-published-jobs">
                     {metrics.publishedJobsCount}
                   </span>
-                  <span className="ml-2 text-xs text-emerald-600 font-semibold">Active Openings</span>
+                  <span className="ml-2 text-xs text-emerald-700 font-semibold">Active Openings</span>
                 </div>
               </div>
 
               <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-2xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-gray-500">Published Internships</span>
-                  <span className="p-2 bg-purple-50 text-purple-600 rounded-lg">
+                  <span className="text-sm font-semibold text-gray-600">Published Internships</span>
+                  <span className="p-2 bg-purple-50 text-purple-700 rounded-lg">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
@@ -158,7 +158,7 @@ export const HROverview: React.FC = () => {
                   <span className="text-3xl font-extrabold text-gray-900" data-testid="metric-published-internships">
                     {metrics.publishedInternshipsCount}
                   </span>
-                  <span className="ml-2 text-xs text-purple-600 font-semibold">Live Tracks</span>
+                  <span className="ml-2 text-xs text-purple-700 font-semibold">Live Tracks</span>
                 </div>
               </div>
             </div>

@@ -260,7 +260,7 @@ export const InternshipApply: React.FC = () => {
           <p>
             <strong>Initial HR Status:</strong> <span className="font-semibold text-brand-violet">Submitted</span>
           </p>
-          <p className="text-gray-400 text-[11px] pt-1">
+          <p className="text-gray-600 text-[11px] pt-1">
             Our talent acquisition team will review your application and resume. Keep your reference ID for all correspondence.
           </p>
         </div>
@@ -287,7 +287,7 @@ export const InternshipApply: React.FC = () => {
       <PageHero
         badge={internship.division}
         title={`Apply: ${internship.title}`}
-        subtitle={`Student application for ${internship.division} &middot; Ref: ${internship.id}`}
+        subtitle={`Student application for ${internship.division} · Ref: ${internship.id.replace(/^(?:DEMO|TEST)-/, '')}`}
         breadcrumb={[
           { label: 'Home', href: '/' },
           { label: 'Careers', href: '/careers' },
@@ -327,8 +327,8 @@ export const InternshipApply: React.FC = () => {
             <div className="bg-surface-light p-4 rounded-xl border border-border-light text-xs space-y-1.5 text-gray-700">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-bold text-gray-900 text-sm">{internship.title}</span>
-                <span className="text-[10px] font-mono text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200">
-                  Ref: {internship.id}
+                <span className="text-[10px] font-mono text-gray-600 bg-white px-2 py-0.5 rounded border border-gray-200">
+                  Ref: {internship.id.replace(/^(?:DEMO|TEST)-/, '')}
                 </span>
               </div>
               <p>
@@ -507,7 +507,7 @@ export const InternshipApply: React.FC = () => {
 
                 <div>
                   <label htmlFor="int-department" className="block text-sm font-medium text-gray-700">
-                    Department / Branch <span className="text-gray-400 text-xs">(Optional)</span>
+                    Department / Branch <span className="text-gray-600 text-xs">(Optional)</span>
                   </label>
                   <input
                     id="int-department"
@@ -537,13 +537,13 @@ export const InternshipApply: React.FC = () => {
                 className="mt-1 block w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm shadow-2xs focus:ring-primary focus:border-primary"
                 disabled={isSubmitting}
               />
-              <p className="text-[11px] text-gray-400 mt-1">Separate individual skills with commas.</p>
+              <p className="text-[11px] text-gray-600 mt-1">Separate individual skills with commas.</p>
             </div>
 
             {/* Formal Information Queries */}
             <div>
               <label htmlFor="int-queries" className="block text-sm font-medium text-gray-700">
-                Student Information Queries / Specific Learning Goals <span className="text-gray-400 text-xs">(Optional)</span>
+                Student Information Queries / Specific Learning Goals <span className="text-gray-600 text-xs">(Optional)</span>
               </label>
               <textarea
                 id="int-queries"
@@ -559,7 +559,7 @@ export const InternshipApply: React.FC = () => {
             {/* Optional Portfolio / LinkedIn */}
             <div>
               <label htmlFor="int-portfolio" className="block text-sm font-medium text-gray-700">
-                Portfolio, LinkedIn, or GitHub URL <span className="text-gray-400 text-xs">(Optional)</span>
+                Portfolio, LinkedIn, or GitHub URL <span className="text-gray-600 text-xs">(Optional)</span>
               </label>
               <input
                 id="int-portfolio"
@@ -604,7 +604,7 @@ export const InternshipApply: React.FC = () => {
                       <span className="text-sm font-semibold text-brand-violet">
                         Click to select resume document
                       </span>
-                      <span className="text-xs text-gray-400">
+                      <span className="text-xs text-gray-600">
                         PDF, Word (.docx) or legacy Word (.doc) up to 5MB
                       </span>
                     </>

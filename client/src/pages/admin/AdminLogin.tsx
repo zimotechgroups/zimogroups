@@ -152,7 +152,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
   };
 
   return (
-    <div className="min-h-[85vh] flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-surface-light">
+    <div className="min-h-[85vh] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 bg-surface-light">
       <SEO
         title={
           portal === 'estate'
@@ -234,7 +234,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
             className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-xs font-bold transition-all ${
               authMode === 'signin'
                 ? 'bg-white text-brand-charcoal-dark shadow-sm'
-                : 'text-gray-500 hover:text-gray-900'
+                : 'text-gray-700 hover:text-gray-900'
             }`}
           >
             <LogIn className="w-3.5 h-3.5" />
@@ -249,7 +249,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
             className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-xs font-bold transition-all ${
               authMode === 'register'
                 ? 'bg-white text-brand-violet shadow-sm'
-                : 'text-gray-500 hover:text-gray-900'
+                : 'text-gray-700 hover:text-gray-900'
             }`}
           >
             <UserPlus className="w-3.5 h-3.5" />
@@ -433,7 +433,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
                     disabled={isSubmitting}
                   />
                 </div>
-                <p className="text-[10px] text-gray-500 mt-1">
+                <p className="text-[10px] text-gray-600 mt-1">
                   Requires 8+ chars, uppercase, lowercase, number, and symbol (e.g. Zimo@2026!).
                 </p>
               </div>

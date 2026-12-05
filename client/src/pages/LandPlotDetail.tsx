@@ -132,7 +132,7 @@ export const LandPlotDetail: React.FC = () => {
           <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-600 mx-auto flex items-center justify-center">
             <AlertCircle className="w-6 h-6" />
           </div>
-          <h2 className="text-xl font-bold text-slate-900">Plot Unavailable or Sold</h2>
+          <h1 className="text-xl font-bold text-slate-900">Plot Unavailable or Sold</h1>
           <p className="text-xs text-slate-600 leading-relaxed">
             {error || 'The requested plot is not currently available for public sale or enquiry.'}
           </p>

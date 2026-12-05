@@ -3,41 +3,24 @@ import { ProjectEnquirySchema } from '../validators/projectEnquiryValidator.js';
 import { projectEnquiryStore } from '../data/projectEnquiryStore.js';
 import { auditStore } from '../data/auditStore.js';
 import { notificationService } from '../services/notificationService.js';
+import { createSubmissionRateLimiter } from '../middleware/enquiryRateLimit.js';
 
 export const networksRouter = Router();
 
-// In-Memory Rate Limiting: 5 submissions per 15 minutes per IP
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
-const MAX_ENQUIRIES_PER_WINDOW = 5;
-const projectRateLimitMap = new Map<string, { count: number; resetAt: number }>();
+// Sliding-window Rate Limiter: 5 submissions per 15 minutes per client/endpoint/UA
+const networksLimiter = createSubmissionRateLimiter({
+  maxSubmissions: 5,
+  onlyCountSuccess: false,
+  errorMessage:
+    'Too many project enquiry submissions from this IP address. Please wait before submitting another enquiry.',
+});
 
 export function resetProjectRateLimits(): void {
-  projectRateLimitMap.clear();
+  networksLimiter.reset();
 }
 
 export function projectEnquiryRateLimiter(req: Request, res: Response, next: NextFunction): any {
-  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
-  const now = Date.now();
-  const entry = projectRateLimitMap.get(clientIp);
-
-  if (!entry || now > entry.resetAt) {
-    projectRateLimitMap.set(clientIp, {
-      count: 1,
-      resetAt: now + RATE_LIMIT_WINDOW_MS,
-    });
-    return next();
-  }
-
-  if (entry.count >= MAX_ENQUIRIES_PER_WINDOW) {
-    return res.status(429).json({
-      success: false,
-      error: 'Too many project enquiry submissions from this IP address. Please wait before submitting another enquiry.',
-      retryAfterSeconds: Math.ceil((entry.resetAt - now) / 1000),
-    });
-  }
-
-  entry.count += 1;
-  return next();
+  return networksLimiter.middleware(req, res, next);
 }
 
 export function projectRequestSizeLimit(maxBytes = 10240) {

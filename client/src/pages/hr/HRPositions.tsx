@@ -498,7 +498,7 @@ export const HRPositions: React.FC = () => {
                                 )}
                               </div>
                             ) : (
-                              <span className="text-xs text-gray-400">Read-Only</span>
+                              <span className="text-xs text-gray-600">Read-Only</span>
                             )}
                           </td>
                         </tr>
@@ -637,7 +637,7 @@ export const HRPositions: React.FC = () => {
                                 )}
                               </div>
                             ) : (
-                              <span className="text-xs text-gray-400">Read-Only</span>
+                              <span className="text-xs text-gray-600">Read-Only</span>
                             )}
                           </td>
                         </tr>

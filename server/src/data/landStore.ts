@@ -85,8 +85,8 @@ function generateInitialPlots(): LandPlot[] {
       priceDisplay: 'Contact for Price',
       pricingType: 'on_request',
       priceVisible: true,
-      propertyImages: ['/images/estate/layouts/senthoor-garden-map.jpg'],
-      layoutMap: '/images/estate/layouts/senthoor-garden-map.jpg',
+      propertyImages: ['/images/estate/layouts/senthoor-garden-map.svg'],
+      layoutMap: '/images/estate/layouts/senthoor-garden-map.svg',
       availabilityStatus: status,
       dataVerificationStatus: 'Verified',
       approvalStatus: status === 'Available' ? 'Approved' : 'Pending',
@@ -155,8 +155,8 @@ function generateInitialPlots(): LandPlot[] {
       priceDisplay: 'Contact for Price',
       pricingType: 'on_request',
       priceVisible: true,
-      propertyImages: ['/images/estate/layouts/sri-vijayashakthi-nagar-map.jpg'],
-      layoutMap: '/images/estate/layouts/sri-vijayashakthi-nagar-map.jpg',
+      propertyImages: ['/images/estate/layouts/sri-vijayashakthi-nagar-map.svg'],
+      layoutMap: '/images/estate/layouts/sri-vijayashakthi-nagar-map.svg',
       availabilityStatus: status,
       dataVerificationStatus: 'Verified',
       approvalStatus: status === 'Available' ? 'Approved' : 'Pending',
@@ -225,8 +225,8 @@ function generateInitialPlots(): LandPlot[] {
       priceDisplay: 'Contact for Price',
       pricingType: 'on_request',
       priceVisible: true,
-      propertyImages: ['/images/estate/layouts/om-sakthi-nagar-map.jpg'],
-      layoutMap: '/images/estate/layouts/om-sakthi-nagar-map.jpg',
+      propertyImages: ['/images/estate/layouts/om-sakthi-nagar-map.svg'],
+      layoutMap: '/images/estate/layouts/om-sakthi-nagar-map.svg',
       availabilityStatus: status,
       dataVerificationStatus: 'Verified',
       approvalStatus: status === 'Available' ? 'Approved' : 'Pending',
@@ -268,6 +268,16 @@ export interface AdminLandQueryParams {
   limit?: number;
 }
 
+const LEGACY_LAYOUT_IMAGE_RE = /^(\/images\/estate\/(?:layouts\/(?:senthoor-garden-map|sri-vijayashakthi-nagar-map|om-sakthi-nagar-map|layout-placeholder)|land-sample-1))\.jpg$/i;
+
+function normalizeLegacyImageUrl(url: string): { value: string; changed: boolean } {
+  const match = url.match(LEGACY_LAYOUT_IMAGE_RE);
+  if (match) {
+    return { value: `${match[1]}.svg`, changed: true };
+  }
+  return { value: url, changed: false };
+}
+
 class LandStore {
   private plots: LandPlot[] = [];
   private enquiries: LandEnquiryRecord[] = [];
@@ -287,7 +297,32 @@ class LandStore {
 
       if (fs.existsSync(PLOTS_FILE)) {
         const raw = fs.readFileSync(PLOTS_FILE, 'utf-8');
-        this.plots = JSON.parse(raw);
+        const parsed: LandPlot[] = JSON.parse(raw);
+        let migrated = false;
+        this.plots = parsed.map((plot) => {
+          let nextPlot = plot;
+          if (typeof plot.layoutMap === 'string') {
+            const norm = normalizeLegacyImageUrl(plot.layoutMap);
+            if (norm.changed) {
+              nextPlot = { ...nextPlot, layoutMap: norm.value };
+              migrated = true;
+            }
+          }
+          if (Array.isArray(plot.propertyImages)) {
+            const nextImages = plot.propertyImages.map((img) => {
+              const norm = normalizeLegacyImageUrl(img);
+              if (norm.changed) migrated = true;
+              return norm.value;
+            });
+            if (migrated) {
+              nextPlot = { ...nextPlot, propertyImages: nextImages };
+            }
+          }
+          return nextPlot;
+        });
+        if (migrated) {
+          this.savePlotsToFile();
+        }
       } else {
         this.plots = generateInitialPlots();
         this.savePlotsToFile();

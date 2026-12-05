@@ -7,6 +7,7 @@ import type { JobOpening, JobStatus } from '../types.js';
 import { auditStore } from '../data/auditStore.js';
 import { jobApplicationStore } from '../data/jobApplicationStore.js';
 import { notificationService } from '../services/notificationService.js';
+import { createSubmissionRateLimiter } from '../middleware/enquiryRateLimit.js';
 import {
   JobApplicationSchema,
   verifyResumeSignature,
@@ -29,40 +30,20 @@ const upload = multer({
   },
 });
 
-// Sliding-window Rate Limiter (5 submissions per 15 minutes per IP)
-interface JobRateLimitRecord {
-  timestamps: number[];
-}
-const jobRateLimitMap = new Map<string, JobRateLimitRecord>();
+// Sliding-window Rate Limiter (5 submissions per 15 minutes per client/endpoint/UA)
+const jobLimiter = createSubmissionRateLimiter({
+  maxSubmissions: 5,
+  onlyCountSuccess: false,
+  errorMessage:
+    'Too many job applications submitted from this IP address. Please try again after 15 minutes.',
+});
 
 export function resetJobApplicationRateLimits(): void {
-  jobRateLimitMap.clear();
+  jobLimiter.reset();
 }
 
 function jobApplicationRateLimiter(req: Request, res: Response, next: () => void): any {
-  const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress || '127.0.0.1';
-  const now = Date.now();
-  const windowMs = 15 * 60 * 1000;
-  const maxRequests = 5;
-
-  let record = jobRateLimitMap.get(ip);
-  if (!record) {
-    record = { timestamps: [] };
-    jobRateLimitMap.set(ip, record);
-  }
-
-  // Filter timestamps within window
-  record.timestamps = record.timestamps.filter((t) => now - t < windowMs);
-
-  if (record.timestamps.length >= maxRequests) {
-    return res.status(429).json({
-      success: false,
-      error: 'Too many job applications submitted from this IP address. Please try again after 15 minutes.',
-    });
-  }
-
-  record.timestamps.push(now);
-  next();
+  return jobLimiter.middleware(req, res, next);
 }
 
 export const SERVER_DEMO_JOBS: JobOpening[] = [

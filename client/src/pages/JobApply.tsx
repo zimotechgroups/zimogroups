@@ -350,7 +350,7 @@ export const JobApply: React.FC = () => {
       <PageHero
         badge={job.company}
         title={`Apply: ${job.title.replace(/^\[(DEMO|TEST)(?:\s*-\s*[A-Z]+)?\]\s*/i, '')}`}
-        subtitle={`Candidate application for ${job.department} &middot; Reference: ${job.id.replace(/^(?:DEMO|TEST)-/, '')}`}
+        subtitle={`Candidate application for ${job.department} · Reference: ${job.id.replace(/^(?:DEMO|TEST)-/, '')}`}
         breadcrumb={[
           { label: 'Home', href: '/' },
           { label: 'Careers', href: '/careers' },
@@ -599,7 +599,7 @@ export const JobApply: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="app-location" className="block text-sm font-medium text-gray-700">
-                    Current Location <span className="text-gray-400 text-xs">(City, State)</span>
+                    Current Location <span className="text-gray-600 text-xs">(City, State)</span>
                   </label>
                   <input
                     id="app-location"
@@ -634,7 +634,7 @@ export const JobApply: React.FC = () => {
 
               <div>
                 <label htmlFor="app-portfolio" className="block text-sm font-medium text-gray-700">
-                  Portfolio / LinkedIn / GitHub URL <span className="text-gray-400 text-xs">(Optional)</span>
+                  Portfolio / LinkedIn / GitHub URL <span className="text-gray-600 text-xs">(Optional)</span>
                 </label>
                 <input
                   id="app-portfolio"
@@ -651,7 +651,7 @@ export const JobApply: React.FC = () => {
 
               <div>
                 <label htmlFor="app-cover-letter" className="block text-sm font-medium text-gray-700">
-                  Cover Note / Brief Statement of Interest <span className="text-gray-400 text-xs">(Optional)</span>
+                  Cover Note / Brief Statement of Interest <span className="text-gray-600 text-xs">(Optional)</span>
                 </label>
                 <textarea
                   id="app-cover-letter"

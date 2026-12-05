@@ -109,7 +109,7 @@ export const JobDetail: React.FC = () => {
       <PageHero
         badge={job.company}
         title={displayTitle}
-        subtitle={`${job.department} &middot; ${job.location} (${job.workplaceType})`}
+        subtitle={`${job.department} · ${job.location} (${job.workplaceType})`}
         breadcrumb={[
           { label: 'Home', href: '/' },
           { label: 'Careers', href: '/careers' },
@@ -207,28 +207,28 @@ export const JobDetail: React.FC = () => {
 
               <div className="space-y-4 text-xs">
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Company / Subsidiary
                   </span>
                   <span className="font-semibold text-gray-900 text-sm">{job.company}</span>
                 </div>
 
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Department
                   </span>
                   <span className="font-semibold text-gray-900">{job.department}</span>
                 </div>
 
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Employment Type
                   </span>
                   <span className="font-semibold text-gray-900">{job.employmentType}</span>
                 </div>
 
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Location &amp; Arrangement
                   </span>
                   <span className="font-semibold text-gray-900">
@@ -237,14 +237,14 @@ export const JobDetail: React.FC = () => {
                 </div>
 
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Experience Required
                   </span>
                   <span className="font-semibold text-gray-900">{job.experience}</span>
                 </div>
 
                 <div>
-                  <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                  <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                     Application Deadline
                   </span>
                   <span className="font-bold text-primary text-sm">{job.applicationDeadline}</span>
@@ -252,7 +252,7 @@ export const JobDetail: React.FC = () => {
 
                 {job.salary && (
                   <div>
-                    <span className="text-gray-400 block uppercase font-mono tracking-wider text-[10px]">
+                    <span className="text-gray-600 block uppercase font-mono tracking-wider text-[10px]">
                       Compensation
                     </span>
                     <span className="text-gray-700 italic">{job.salary}</span>

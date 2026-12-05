@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Om Sakthi Nagar Layout Schematic">
+  <rect width="800" height="450" fill="#f8fafc" />
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+  <rect x="24" y="24" width="752" height="64" rx="12" fill="#312e81" />
+  <rect x="24" y="64" width="752" height="24" fill="#312e81" />
+  <text x="48" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#ffffff">OM SAKTHI NAGAR — SITE SCHEMATIC</text>
+  <text x="48" y="80" font-family="ui-monospace, monospace" font-size="12" fill="#c7d2fe">TINDIVANAM TO KOOTTERIPATTU CORRIDOR, VILUPPURAM DISTRICT, TAMIL NADU</text>
+  <rect x="52" y="112" width="696" height="40" rx="4" fill="#e2e8f0" />
+  <text x="400" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">40 FT &amp; 30 FT BLACKTOP APPROACH CORRIDOR • PLOTS 1 – 52</text>
+  <g fill="#f1f5f9" stroke="#64748b" stroke-width="1.5">
+    <rect x="52" y="172" width="160" height="90" rx="4" />
+    <rect x="228" y="172" width="160" height="90" rx="4" />
+    <rect x="412" y="172" width="160" height="90" rx="4" />
+    <rect x="588" y="172" width="160" height="90" rx="4" />
+    <rect x="52" y="278" width="160" height="90" rx="4" />
+    <rect x="228" y="278" width="160" height="90" rx="4" />
+    <rect x="412" y="278" width="160" height="90" rx="4" />
+    <rect x="588" y="278" width="160" height="90" rx="4" />
+  </g>
+  <text x="48" y="405" font-family="ui-monospace, monospace" font-size="11" fill="#475569">ZIMO ESTATE REGISTERED LAYOUT SCHEMATIC • REQUEST FULL BLUEPRINT VIA ENQUIRY</text>
+</svg>

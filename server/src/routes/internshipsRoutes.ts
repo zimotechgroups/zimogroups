@@ -6,6 +6,7 @@ import path from 'path';
 import { internshipStore } from '../data/internshipStore.js';
 import { auditStore } from '../data/auditStore.js';
 import { notificationService } from '../services/notificationService.js';
+import { createSubmissionRateLimiter } from '../middleware/enquiryRateLimit.js';
 import {
   InternshipApplicationSchema,
   verifyResumeSignature,
@@ -32,40 +33,20 @@ const upload = multer({
   },
 });
 
-// Sliding-window Rate Limiter (5 submissions per 15 minutes)
-interface RateLimitRecord {
-  timestamps: number[];
-}
-const rateLimitMap = new Map<string, RateLimitRecord>();
+// Sliding-window Rate Limiter (5 submissions per 15 minutes per client/endpoint/UA)
+const internLimiter = createSubmissionRateLimiter({
+  maxSubmissions: 5,
+  onlyCountSuccess: false,
+  errorMessage:
+    'Too many internship applications submitted from this IP address. Please try again after 15 minutes.',
+});
 
 export function resetInternshipRateLimits(): void {
-  rateLimitMap.clear();
+  internLimiter.reset();
 }
 
 function internshipRateLimiter(req: Request, res: Response, next: () => void): any {
-  const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress || '127.0.0.1';
-  const now = Date.now();
-  const windowMs = 15 * 60 * 1000;
-  const maxRequests = 5;
-
-  let record = rateLimitMap.get(ip);
-  if (!record) {
-    record = { timestamps: [] };
-    rateLimitMap.set(ip, record);
-  }
-
-  // Filter timestamps within window
-  record.timestamps = record.timestamps.filter((t) => now - t < windowMs);
-
-  if (record.timestamps.length >= maxRequests) {
-    return res.status(429).json({
-      success: false,
-      error: 'Too many internship applications submitted from this IP address. Please try again after 15 minutes.',
-    });
-  }
-
-  record.timestamps.push(now);
-  next();
+  return internLimiter.middleware(req, res, next);
 }
 
 /**

@@ -47,8 +47,8 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
   const [pricePerSqFt, setPricePerSqFt] = useState<string>('');
   const [pricingType, setPricingType] = useState<'fixed' | 'negotiable' | 'on_request'>('on_request');
   const [priceVisible, setPriceVisible] = useState<boolean>(false);
-  const [propertyImages, setPropertyImages] = useState<string>('/images/estate/land-sample-1.jpg');
-  const [layoutMap, setLayoutMap] = useState<string>('/images/estate/layouts/senthoor-garden-map.jpg');
+  const [propertyImages, setPropertyImages] = useState<string>('/images/estate/land-sample-1.svg');
+  const [layoutMap, setLayoutMap] = useState<string>('/images/estate/layouts/senthoor-garden-map.svg');
   const [availabilityStatus, setAvailabilityStatus] = useState<LandAvailabilityStatus>('Pending Verification');
   const [dataVerificationStatus, setDataVerificationStatus] = useState<'Pending Verification' | 'Verified' | 'Unverified'>('Pending Verification');
   const [approvalStatus, setApprovalStatus] = useState<'Pending' | 'Approved' | 'Rejected'>('Pending');
@@ -93,7 +93,7 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
         setPricePerSqFt(plot.pricePerSqFt ? String(plot.pricePerSqFt) : '');
         setPricingType(plot.pricingType || (plot.price ? 'fixed' : 'on_request'));
         setPriceVisible(plot.priceVisible ?? false);
-        setPropertyImages(plot.propertyImages?.join(', ') || '/images/estate/land-sample-1.jpg');
+        setPropertyImages(plot.propertyImages?.join(', ') || '/images/estate/land-sample-1.svg');
         setLayoutMap(plot.layoutMap || '');
         setAvailabilityStatus(plot.availabilityStatus);
         setDataVerificationStatus(plot.dataVerificationStatus || 'Pending Verification');
@@ -127,8 +127,8 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
         setPricePerSqFt('');
         setPricingType('on_request');
         setPriceVisible(false);
-        setPropertyImages('/images/estate/land-sample-1.jpg');
-        setLayoutMap('/images/estate/layouts/senthoor-garden-map.jpg');
+        setPropertyImages('/images/estate/land-sample-1.svg');
+        setLayoutMap('/images/estate/layouts/senthoor-garden-map.svg');
         setAvailabilityStatus('Pending Verification');
         setDataVerificationStatus('Pending Verification');
         setApprovalStatus('Pending');
@@ -161,7 +161,7 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
       .filter(Boolean);
 
     if (imageList.length === 0) {
-      imageList.push('/images/estate/land-sample-1.jpg');
+      imageList.push('/images/estate/land-sample-1.svg');
     }
 
     let parsedCoordinates: { lat: number; lng: number } | undefined;
@@ -298,7 +298,7 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
                       setGoogleMapsSearchRef('Mayilam, Tindivanam Taluk, Villupuram District, Tamil Nadu, India');
                       setFullAddress('Mayilam, Tindivanam Taluk, Villupuram District, Tamil Nadu');
                       setNearbyLandmarks('Near Mayilam Murugan Temple & National Highway');
-                      setLayoutMap('/images/estate/layouts/senthoor-garden-map.jpg');
+                      setLayoutMap('/images/estate/layouts/senthoor-garden-map.svg');
                     } else if (lName === 'Sri Vijayashakthi Nagar') {
                       setSurveyNumber('');
                       setVillage('Avarakuppam');
@@ -309,7 +309,7 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
                       setGoogleMapsSearchRef('Avarakuppam, Tindivanam, Villupuram District, Tamil Nadu, India');
                       setFullAddress('Avarakuppam, Tindivanam, Villupuram District, Tamil Nadu, India');
                       setNearbyLandmarks('Near Tindivanam GST Road & Avarakuppam Corridor');
-                      setLayoutMap('/images/estate/layouts/sri-vijayashakthi-nagar-map.jpg');
+                      setLayoutMap('/images/estate/layouts/sri-vijayashakthi-nagar-map.svg');
                     } else if (lName === 'Om Sakthi Nagar') {
                       setSurveyNumber('');
                       setVillage('Tindivanam');
@@ -320,7 +320,7 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
                       setGoogleMapsSearchRef('Tindivanam to Kootteripattu Road, Villupuram District, Tamil Nadu, India');
                       setFullAddress('Tindivanam to Kootteripattu Road Corridor, Villupuram District, Tamil Nadu');
                       setNearbyLandmarks('Tindivanam to Kootteripattu Road, Near KKD Institution, CBSE NEET Academy, Temple');
-                      setLayoutMap('/images/estate/layouts/om-sakthi-nagar-map.jpg');
+                      setLayoutMap('/images/estate/layouts/om-sakthi-nagar-map.svg');
                     }
                   }}
                   className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 font-semibold"
@@ -661,7 +661,7 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
                   type="text"
                   value={layoutMap}
                   onChange={(e) => setLayoutMap(e.target.value)}
-                  placeholder="/images/estate/layouts/senthoor-garden-map.jpg"
+                  placeholder="/images/estate/layouts/senthoor-garden-map.svg"
                   className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"
                 />
               </div>
@@ -688,7 +688,7 @@ export const LandPlotFormModal: React.FC<LandPlotFormModalProps> = ({
                 type="text"
                 value={propertyImages}
                 onChange={(e) => setPropertyImages(e.target.value)}
-                placeholder="/images/estate/plot1.jpg, /images/estate/plot1-alt.jpg"
+                placeholder="/images/estate/land-sample-1.svg"
                 className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"
               />
             </div>

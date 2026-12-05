@@ -41,7 +41,7 @@ export const LandPlotCreateSchema = z.object({
   priceDisplay: z.string().optional().default('Contact for Price'),
   lastPriceUpdatedDate: z.string().optional(),
   propertyImages: z.array(z.string()).optional().default([]),
-  layoutMap: z.string().optional().default('/images/estate/layouts/layout-placeholder.jpg'),
+  layoutMap: z.string().optional().default('/images/estate/layouts/layout-placeholder.svg'),
   galleryImages: z.array(z.string()).optional().default([]),
   availabilityStatus: z.enum(LAND_AVAILABILITY_STATUSES).default('Available'),
   dataVerificationStatus: z.enum(['Verified', 'Pending Verification', 'Unverified']).optional().default('Verified'),

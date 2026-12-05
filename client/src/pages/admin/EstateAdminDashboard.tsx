@@ -485,24 +485,24 @@ export const EstateAdminDashboard: React.FC = () => {
                 {/* Key Numbers Grid */}
                 <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
                   <div className="bg-white p-5 rounded-lg border border-gray-200 shadow-2xs">
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Listings</p>
+                    <p className="text-xs font-medium text-gray-600 uppercase tracking-wider">Total Listings</p>
                     <p className="text-2xl font-bold text-gray-900 mt-1">{summary.properties.total}</p>
-                    <p className="text-xs text-gray-400 mt-1">Managed assets</p>
+                    <p className="text-xs text-gray-600 mt-1">Managed assets</p>
                   </div>
                   <div className="bg-white p-5 rounded-lg border border-green-200 shadow-2xs bg-green-50/20">
                     <p className="text-xs font-medium text-green-700 uppercase tracking-wider">Published (Live)</p>
                     <p className="text-2xl font-bold text-green-900 mt-1">{summary.properties.published}</p>
-                    <p className="text-xs text-green-600 mt-1">Visible to buyers</p>
+                    <p className="text-xs text-green-700 mt-1">Visible to buyers</p>
                   </div>
                   <div className="bg-white p-5 rounded-lg border border-amber-200 shadow-2xs bg-amber-50/20">
-                    <p className="text-xs font-medium text-amber-700 uppercase tracking-wider">Drafts</p>
+                    <p className="text-xs font-medium text-amber-800 uppercase tracking-wider">Drafts</p>
                     <p className="text-2xl font-bold text-amber-900 mt-1">{summary.properties.drafts}</p>
-                    <p className="text-xs text-amber-600 mt-1">Pending publication</p>
+                    <p className="text-xs text-amber-800 mt-1">Pending publication</p>
                   </div>
                   <div className="bg-white p-5 rounded-lg border border-gray-200 shadow-2xs">
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Archived</p>
-                    <p className="text-2xl font-bold text-gray-700 mt-1">{summary.properties.archived}</p>
-                    <p className="text-xs text-gray-400 mt-1">Soft deleted records</p>
+                    <p className="text-xs font-medium text-gray-600 uppercase tracking-wider">Archived</p>
+                    <p className="text-2xl font-bold text-gray-800 mt-1">{summary.properties.archived}</p>
+                    <p className="text-xs text-gray-600 mt-1">Soft deleted records</p>
                   </div>
                   <div className="bg-white p-5 rounded-lg border border-primary-200 shadow-2xs bg-primary-50/20 col-span-2 lg:col-span-1">
                     <p className="text-xs font-medium text-primary-800 uppercase tracking-wider">Pending Enquiries</p>
@@ -721,7 +721,7 @@ export const EstateAdminDashboard: React.FC = () => {
                           {/* Location */}
                           <td className="px-4 py-3 whitespace-nowrap">
                             <span className="font-semibold text-gray-800">{prop.location}</span>
-                            <span className="block text-[10px] text-gray-400">Tamil Nadu</span>
+                            <span className="block text-[10px] text-gray-600">Tamil Nadu</span>
                           </td>
 
                           {/* Category & Type */}
@@ -1476,19 +1476,19 @@ export const EstateAdminDashboard: React.FC = () => {
                     {/* Buyer Contact Information (Protected PII) */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 text-xs">
                       <div>
-                        <span className="text-gray-400 block uppercase tracking-wider text-[10px]">Mobile Number</span>
+                        <span className="text-gray-600 block uppercase tracking-wider text-[10px]">Mobile Number</span>
                         <a href={`tel:${enq.mobileNumber}`} className="font-semibold text-gray-900 hover:text-primary">
                           {enq.mobileNumber}
                         </a>
                       </div>
                       <div>
-                        <span className="text-gray-400 block uppercase tracking-wider text-[10px]">Email Address</span>
+                        <span className="text-gray-600 block uppercase tracking-wider text-[10px]">Email Address</span>
                         <a href={`mailto:${enq.email}`} className="font-semibold text-gray-900 hover:text-primary">
                           {enq.email}
                         </a>
                       </div>
                       <div>
-                        <span className="text-gray-400 block uppercase tracking-wider text-[10px]">Submitted At</span>
+                        <span className="text-gray-600 block uppercase tracking-wider text-[10px]">Submitted At</span>
                         <span className="text-gray-700">{new Date(enq.createdAt).toLocaleString('en-IN')}</span>
                       </div>
                     </div>

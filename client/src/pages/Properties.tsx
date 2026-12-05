@@ -179,14 +179,15 @@ export const Properties: React.FC = () => {
         }),
       });
 
+      const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setEnquirySuccess(true);
       } else {
-        // Fallback for static demo environments
-        setEnquirySuccess(true);
+        const issueMessage = Array.isArray(data?.issues) && data.issues[0]?.message ? data.issues[0].message : null;
+        setEnquiryError(issueMessage || data?.error || 'Unable to register your enquiry. Please check your details and try again.');
       }
     } catch {
-      setEnquirySuccess(true);
+      setEnquiryError('Network error while connecting to ZIMO Estate desk. Please try again shortly.');
     } finally {
       setEnquirySubmitting(false);
     }

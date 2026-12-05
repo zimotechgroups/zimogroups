@@ -153,7 +153,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Disclaimers */}
         <div className="mt-12 pt-8 border-t border-slate-800 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-2">
             <p>© {homeContent.footer.copyrightYear} {homeContent.footer.copyrightText}</p>
             <span aria-hidden="true">&middot;</span>
             <Link to="/privacy" className="hover:text-slate-300 transition-colors underline decoration-slate-700 underline-offset-2">

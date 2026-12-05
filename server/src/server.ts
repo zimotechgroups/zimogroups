@@ -135,10 +135,17 @@ app.get('/sitemap.xml', (_req: Request, res: Response) => {
 
 // Production Client-Side Routing Fallback (SPA fallback)
 if (fs.existsSync(CLIENT_DIST)) {
+  const STATIC_ASSET_EXT_REGEX =
+    /\.(jpg|jpeg|png|svg|gif|webp|ico|css|js|mjs|map|woff2?|ttf|eot|pdf|json|xml|txt)$/i;
+
   app.use(express.static(CLIENT_DIST));
   app.get('*', (req: Request, res: Response, next) => {
-    // If request is under /api, delegate to API 404 handler
+    // Delegate /api requests to API 404 handler
     if (req.path.startsWith('/api')) {
+      return next();
+    }
+    // Delegate missing static asset extensions to 404 instead of returning HTML
+    if (STATIC_ASSET_EXT_REGEX.test(req.path)) {
       return next();
     }
     res.sendFile(path.join(CLIENT_DIST, 'index.html'));

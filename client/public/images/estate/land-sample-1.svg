@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="ZIMO Estate Land Parcel Demarcation">
+  <rect width="800" height="450" fill="#f1f5f9" />
+  <rect x="28" y="28" width="744" height="394" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+  <rect x="60" y="64" width="680" height="270" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2" stroke-dasharray="8 6" />
+  <rect x="60" y="346" width="680" height="40" rx="6" fill="#0f172a" />
+  <text x="400" y="371" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#ffffff">ZIMO ESTATE • VERIFIED LAND PARCEL BOUNDARY RECORD</text>
+  <text x="400" y="190" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#065f46">DEMARCATED RESIDENTIAL / COMMERCIAL PLOT</text>
+  <text x="400" y="224" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#047857">USE CUSTOMER ENQUIRY FOR SITE INSPECTION &amp; DOCUMENTATION</text>
+</svg>

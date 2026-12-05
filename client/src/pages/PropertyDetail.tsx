@@ -107,6 +107,10 @@ export const PropertyDetail: React.FC = () => {
           </Link>
         </div>
 
+        <h1 className="text-2xl sm:text-3xl font-heading font-bold text-gray-900">
+          Property Listing Unavailable
+        </h1>
+
         <EmptyState
           icon={<AlertTriangle className="w-8 h-8 text-amber-600" />}
           title="Property Reference Not Found or Unpublished"
@@ -148,7 +152,7 @@ export const PropertyDetail: React.FC = () => {
         title={`${property.title} | ZIMO Estate`}
         description={`${property.title} in ${property.location}, Tamil Nadu. Verified ${property.category} parcel available for ${property.transactionType}.`}
         canonicalPath={`/estate/properties/${property.id}`}
-        ogImage={property.images?.[0]?.url}
+        ogImage={property.mainImage || property.images?.[0]?.url}
       />
       {/* Reusable PageHero with Single H1 and Breadcrumbs */}
       <PageHero
@@ -172,11 +176,11 @@ export const PropertyDetail: React.FC = () => {
               Enquire About This Property
             </Button>
             <Button
-              variant="ghost"
+              variant="secondary"
               size="md"
               onClick={handleShare}
               leftIcon={copiedShare ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" />}
-              className="bg-white/10 text-white hover:bg-white/20 border border-white/20"
+              className="bg-white text-brand-charcoal-dark hover:bg-gray-100 border border-gray-300 shadow-xs"
             >
               {copiedShare ? 'Link Copied!' : 'Share'}
             </Button>

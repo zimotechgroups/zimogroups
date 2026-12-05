@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Senthoor Garden DTCP Layout Schematic">
+  <rect width="800" height="450" fill="#f8fafc" />
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+  <rect x="24" y="24" width="752" height="64" rx="12" fill="#0f172a" />
+  <rect x="24" y="64" width="752" height="24" fill="#0f172a" />
+  <text x="48" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#ffffff">SENTHOOR GARDEN — SITE SCHEMATIC</text>
+  <text x="48" y="80" font-family="ui-monospace, monospace" font-size="12" fill="#94a3b8">MAYILAM, TINDIVANAM TALUK, VILUPPURAM DISTRICT, TAMIL NADU</text>
+  <rect x="48" y="114" width="704" height="36" rx="4" fill="#e2e8f0" />
+  <text x="400" y="137" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">TINDIVANAM – PUDUCHERRY HIGHWAY ACCESS ROAD (30 FT BLACKTOP)</text>
+  <g fill="#f1f5f9" stroke="#64748b" stroke-width="1.5">
+    <rect x="56" y="170" width="96" height="90" rx="4" />
+    <rect x="164" y="170" width="96" height="90" rx="4" />
+    <rect x="272" y="170" width="96" height="90" rx="4" />
+    <rect x="432" y="170" width="96" height="90" rx="4" />
+    <rect x="540" y="170" width="96" height="90" rx="4" />
+    <rect x="648" y="170" width="96" height="90" rx="4" />
+    <rect x="56" y="280" width="96" height="90" rx="4" />
+    <rect x="164" y="280" width="96" height="90" rx="4" />
+    <rect x="272" y="280" width="96" height="90" rx="4" />
+    <rect x="432" y="280" width="96" height="90" rx="4" />
+    <rect x="540" y="280" width="96" height="90" rx="4" />
+    <rect x="648" y="280" width="96" height="90" rx="4" />
+  </g>
+  <rect x="380" y="168" width="40" height="204" rx="4" fill="#e0e7ff" stroke="#818cf8" stroke-width="1.5" />
+  <text x="400" y="274" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#4338ca" transform="rotate(-90 400 274)">INTERNAL 30 FT ROAD</text>
+  <text x="104" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#0f172a">PLOT ROW A</text>
+  <text x="588" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#0f172a">PLOT ROW B</text>
+  <text x="48" y="405" font-family="ui-monospace, monospace" font-size="11" fill="#475569">ZIMO ESTATE REGISTERED LAYOUT SCHEMATIC • REQUEST FULL BLUEPRINT VIA ENQUIRY</text>
+</svg>

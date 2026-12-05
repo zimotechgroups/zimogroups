@@ -23,14 +23,14 @@ export const HRNav: React.FC = () => {
     user?.role === 'estate_manager';
 
   return (
-    <div className="bg-white border-b border-gray-200 sticky top-16 z-30 shadow-2xs w-full max-w-full overflow-hidden">
+    <div className="bg-white border-b border-gray-200 sticky top-20 z-30 shadow-2xs w-full max-w-full overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full min-w-0">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center py-3 gap-3 w-full min-w-0">
           <div className="flex items-center space-x-2 shrink-0">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
               Networks Administration
             </span>
-            <span className="text-xs text-gray-500 font-mono bg-gray-100 px-2 py-0.5 rounded">
+            <span className="text-xs text-gray-700 font-mono bg-gray-100 px-2 py-0.5 rounded">
               Role: {user?.role}
             </span>
           </div>

@@ -143,7 +143,7 @@ export const HRApplicationDetail: React.FC = () => {
           >
             &larr; Back to Candidate Applications
           </Link>
-          <span className="text-xs font-mono text-gray-400 bg-gray-100 px-2 py-1 rounded">
+          <span className="text-xs font-mono text-gray-700 bg-gray-100 px-2 py-1 rounded">
             ID: {id}
           </span>
         </div>
@@ -162,7 +162,7 @@ export const HRApplicationDetail: React.FC = () => {
             <div className="bg-white rounded-xl border border-gray-200 shadow-2xs p-6 sm:p-8">
               <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 border-b border-gray-200 pb-6">
                 <div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
                       {application.fullName}
                     </h1>
@@ -220,7 +220,7 @@ export const HRApplicationDetail: React.FC = () => {
               {/* Profile Details Grid */}
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
                 <div>
-                  <span className="block text-xs font-semibold text-gray-400 uppercase">
+                  <span className="block text-xs font-semibold text-gray-600 uppercase">
                     Contact Email
                   </span>
                   <a
@@ -231,13 +231,13 @@ export const HRApplicationDetail: React.FC = () => {
                   </a>
                 </div>
                 <div>
-                  <span className="block text-xs font-semibold text-gray-400 uppercase">
+                  <span className="block text-xs font-semibold text-gray-600 uppercase">
                     Phone / Mobile
                   </span>
                   <span className="font-medium text-gray-900">{application.mobile}</span>
                 </div>
                 <div>
-                  <span className="block text-xs font-semibold text-gray-400 uppercase">
+                  <span className="block text-xs font-semibold text-gray-600 uppercase">
                     Submitted Date
                   </span>
                   <span className="font-medium text-gray-900">
@@ -245,7 +245,7 @@ export const HRApplicationDetail: React.FC = () => {
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs font-semibold text-gray-400 uppercase">
+                  <span className="block text-xs font-semibold text-gray-600 uppercase">
                     Retention Compliance
                   </span>
                   <span className="font-medium text-gray-600">
@@ -257,7 +257,7 @@ export const HRApplicationDetail: React.FC = () => {
               {/* Educational & Experience Background */}
               <div className="mt-6 pt-6 border-t border-gray-100 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
                 <div>
-                  <span className="block text-xs font-semibold text-gray-400 uppercase mb-1">
+                  <span className="block text-xs font-semibold text-gray-600 uppercase mb-1">
                     Education & Credentials
                   </span>
                   <p className="text-gray-800 font-medium bg-gray-50 p-3 rounded-lg border border-gray-200">
@@ -266,7 +266,7 @@ export const HRApplicationDetail: React.FC = () => {
                 </div>
 
                 <div>
-                  <span className="block text-xs font-semibold text-gray-400 uppercase mb-1">
+                  <span className="block text-xs font-semibold text-gray-600 uppercase mb-1">
                     Relevant Experience
                   </span>
                   <p className="text-gray-800 font-medium bg-gray-50 p-3 rounded-lg border border-gray-200">
@@ -279,7 +279,7 @@ export const HRApplicationDetail: React.FC = () => {
 
               {/* Key Competencies & Skills */}
               <div className="mt-6 pt-6 border-t border-gray-100">
-                <span className="block text-xs font-semibold text-gray-400 uppercase mb-2">
+                <span className="block text-xs font-semibold text-gray-600 uppercase mb-2">
                   Verified Candidate Skills & Competencies
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -505,7 +505,7 @@ export const HRApplicationDetail: React.FC = () => {
                                     {item.notes}
                                   </p>
                                 )}
-                                <p className="mt-0.5 text-xs text-gray-400">
+                                <p className="mt-0.5 text-xs text-gray-600">
                                   Updated by: {item.changedBy}
                                 </p>
                               </div>
