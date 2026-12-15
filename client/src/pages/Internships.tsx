@@ -160,15 +160,6 @@ export const Internships: React.FC = () => {
         }
       />
 
-      {/* Official Policy Banner */}
-      <div className="bg-amber-50 border-y border-amber-200 px-4 py-3 text-xs text-amber-900">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center">
-          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
-          <span>
-            <strong>Official ZIMO Notice:</strong> ZIMO Groups provides genuine learning programs and structured merit evaluation for verified student internships and certification courses.
-          </span>
-        </div>
-      </div>
       <div className="bg-purple-900 text-white border-b border-purple-800 px-4 py-3 text-xs">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
           <AlertCircle className="w-4 h-4 text-purple-300 shrink-0" aria-hidden="true" />

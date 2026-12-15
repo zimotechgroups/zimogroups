@@ -40,6 +40,14 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- ZIMO Estate Land Plots -->
+  <url>
+    <loc>https://zimogroups.com/estate/land-plots</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <!-- ZIMO Estate Property Listings -->
   <url>
     <loc>https://zimogroups.com/estate/properties</loc>

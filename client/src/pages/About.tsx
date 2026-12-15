@@ -1,5 +1,5 @@
 import React from 'react';
-import { Target, Award, ShieldCheck, HeartHandshake, AlertCircle, Users, BookOpen } from 'lucide-react';
+import { Target, Award, ShieldCheck, HeartHandshake, Users, BookOpen } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { Section } from '../components/common/Section';
 import { SectionHeading } from '../components/common/SectionHeading';
@@ -33,15 +33,6 @@ export const About: React.FC = () => {
           <div className="space-y-4 text-base text-brand-charcoal-light leading-relaxed">
             <p>{aboutContent.intro.body1}</p>
             <p>{aboutContent.intro.body2}</p>
-
-            {/* Unconfirmed Legal Incorporation Notice */}
-            <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <span className="font-bold block mb-0.5">Corporate Incorporation Record:</span>
-                <span className="italic">{aboutContent.intro.legalNote}</span>
-              </div>
-            </div>
           </div>
         </div>
       </Section>

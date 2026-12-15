@@ -17,10 +17,15 @@ validateEnv();
 const app = express();
 const PORT = process.env.PORT || 5000;
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+const configuredOrigins = CLIENT_ORIGIN.split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
 
 // Approved origins whitelist
 const allowedOrigins = [
-  CLIENT_ORIGIN,
+  ...configuredOrigins,
+  'https://zimogroups.com',
+  'https://www.zimogroups.com',
   `http://localhost:${PORT}`,
   `http://127.0.0.1:${PORT}`,
   'http://localhost:5000',

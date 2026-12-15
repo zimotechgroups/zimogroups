@@ -9,6 +9,7 @@ Allow: /about
 Allow: /companies
 Allow: /companies/estate
 Allow: /companies/networks
+Allow: /estate/land-plots
 Allow: /estate/properties
 Allow: /careers
 Allow: /careers/internships

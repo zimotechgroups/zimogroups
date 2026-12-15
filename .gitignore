@@ -39,6 +39,7 @@ credentials.json
 server/storage/
 server/storage/private/
 server/storage/public/
+server/server/storage/
 uploads/
 */uploads/
 resumes/
