@@ -823,8 +823,8 @@ export const internshipsAndCoursesContent = {
     badge: 'Alternative Quick Submission',
     description:
       'Prefer applying through Google Forms? You can submit your student information and resume directly via our official Google Form application portal.',
-    // Replace this link with your Google Form URL when ready:
-    url: 'https://docs.google.com/forms/d/e/1FAIpQLSc-placeholder-zimo-internships/viewform',
+    // Official ZIMO Internships & Courses Google Form URL:
+    url: 'https://forms.gle/wS6J3ibd2yYVdaJB7',
     buttonLabel: 'Apply via Google Form',
   },
   pricing: {
