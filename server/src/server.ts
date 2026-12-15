@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
+import { fileURLToPath } from 'url';
 import { apiRouter } from './routes/apiRoutes.js';
 import { validateEnv } from './config/env.js';
 import { centralizedErrorHandler } from './middleware/apiStandards.js';
@@ -110,9 +111,14 @@ app.use(morgan('dev'));
 // Mount API routes
 app.use('/api', apiRouter);
 
-// Resolve static client build and public asset directories
-const CLIENT_DIST = path.resolve(process.cwd(), 'client/dist');
-const CLIENT_PUBLIC = path.resolve(process.cwd(), 'client/public');
+// Resolve static client build and public asset directories (cwd or relative to server/dist)
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const PROJECT_ROOT = fs.existsSync(path.resolve(process.cwd(), 'client/dist'))
+  ? process.cwd()
+  : path.resolve(__dirname, '../..');
+const CLIENT_DIST = path.join(PROJECT_ROOT, 'client/dist');
+const CLIENT_PUBLIC = path.join(PROJECT_ROOT, 'client/public');
 
 // Serve robots.txt directly
 app.get('/robots.txt', (_req: Request, res: Response) => {
