@@ -115,29 +115,25 @@ async function runPhase3Tests() {
       assert(headingStructure.hasH2, `Route ${route} has proper semantic <h2> sections`);
     }
 
-    // TEST 2: /about Content and Placeholders Verification
-    console.log('\n--- 2. /about Content & [OWNER TO CONFIRM] Checks ---');
+    // TEST 2: /about Content & Confirmed Corporate Mission/Vision Checks
+    console.log('\n--- 2. /about Content & Vision/Mission Checks ---');
     await page.goto(`http://localhost:${port}/about`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('h1', { timeout: 5000 });
     const aboutData = await page.evaluate(() => {
       const text = document.body.innerText;
       return {
-        hasVision: text.includes('Corporate Vision') || text.includes('Vision & Mission'),
-        hasMission: text.includes('Corporate Mission') || text.includes('Mission'),
+        hasVision: text.includes('Corporate Vision') && text.includes('ZIMO Estate') && text.includes('ZIMO Networks'),
+        hasMission: text.includes('Corporate Mission') && text.includes('Tamil Nadu'),
         hasValues: text.includes('Governing Values') || text.includes('Corporate Ethics'),
         hasCulture: text.includes('Workplace Culture') || text.includes('Talent Development'),
-        hasOwnerConfirmPlaceholders:
-          text.includes('[OWNER TO CONFIRM') &&
-          text.includes('Vision Statement') &&
-          text.includes('Mission Statement') &&
-          text.includes('Board of Directors and Executive Leadership'),
+        hasNoOwnerPlaceholders: !text.includes('[OWNER TO CONFIRM'),
       };
     });
-    assert(aboutData.hasVision, '/about renders Vision section');
-    assert(aboutData.hasMission, '/about renders Mission section');
+    assert(aboutData.hasVision, '/about renders confirmed Vision section');
+    assert(aboutData.hasMission, '/about renders confirmed Mission section');
     assert(aboutData.hasValues, '/about renders Governing Values');
     assert(aboutData.hasCulture, '/about renders Workplace Culture');
-    assert(aboutData.hasOwnerConfirmPlaceholders, '/about contains uninvented [OWNER TO CONFIRM] placeholders for vision, mission, and leadership');
+    assert(aboutData.hasNoOwnerPlaceholders, '/about contains zero [OWNER TO CONFIRM] placeholders');
 
     // TEST 3: /companies Overview Page Checks
     console.log('\n--- 3. /companies Overview Checks ---');

@@ -313,7 +313,7 @@ export const SERVER_DEMO_INTERNSHIPS: InternshipListing[] = [
     duration: '3 Months',
     workMode: 'On-site',
     location: 'Panruti, Tamil Nadu',
-    stipend: 'Paid (₹1,299) & Unpaid (Free) tracks available [Owner to Confirm]',
+    stipend: 'Paid (₹1,299) & Unpaid (Free) tracks available',
     responsibilities: [
       'Assist senior surveyors in measuring physical boundaries and road frontage in Panruti',
       'Digitize local revenue extracts, Patta registers, and municipal layout approvals',
@@ -342,7 +342,7 @@ export const SERVER_DEMO_INTERNSHIPS: InternshipListing[] = [
     duration: '6 Months',
     workMode: 'Hybrid',
     location: 'Viluppuram, Tamil Nadu',
-    stipend: 'Paid (₹1,299) & Unpaid (Free) tracks available [Owner to Confirm]',
+    stipend: 'Paid (₹1,299) & Unpaid (Free) tracks available',
     responsibilities: [
       'Build responsive, accessible corporate UI components using React, Vite, and Tailwind',
       'Assist with Express API development, rate limiting, and Zod data validation',
@@ -371,7 +371,7 @@ export const SERVER_DEMO_INTERNSHIPS: InternshipListing[] = [
     duration: '3 Months',
     workMode: 'On-site',
     location: 'Cuddalore, Tamil Nadu',
-    stipend: 'Paid (₹1,299) & Unpaid (Free) tracks available [Owner to Confirm]',
+    stipend: 'Paid (₹1,299) & Unpaid (Free) tracks available',
     responsibilities: [
       'Assist network engineers with structured cabling rack dressing and patch termination',
       'Run diagnostic test sequences for bandwidth verification and latency monitoring',

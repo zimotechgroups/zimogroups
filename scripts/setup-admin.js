@@ -25,12 +25,17 @@ function parseArgs() {
 
 async function run() {
   const cliArgs = parseArgs();
-  const email = cliArgs.email || process.env.ADMIN_EMAIL || 'admin@zimogroups.com';
-  const password = cliArgs.password || process.env.ADMIN_PASSWORD || 'ZimoAdmin@2026!';
+  const email = cliArgs.email || process.env.ADMIN_EMAIL;
+  const password = cliArgs.password || process.env.ADMIN_PASSWORD;
   const name = cliArgs.name || process.env.ADMIN_NAME || 'ZIMO Executive Administrator';
   const role = cliArgs.role || process.env.ADMIN_ROLE || 'superadmin';
-  const setupToken = cliArgs.token || process.env.INITIAL_ADMIN_SETUP_TOKEN || 'zimo-initial-setup-token-2026-secure';
+  const setupToken = cliArgs.token || process.env.INITIAL_ADMIN_SETUP_TOKEN;
   const port = process.env.PORT || 5000;
+
+  if (!email || !password || !setupToken) {
+    console.error('Missing required credentials: provide --email, --password, and --token (or set ADMIN_EMAIL, ADMIN_PASSWORD, INITIAL_ADMIN_SETUP_TOKEN).');
+    process.exit(1);
+  }
 
   console.log('----------------------------------------------------');
   console.log('ZIMO Groups - Initial Administrator Provisioning CLI');

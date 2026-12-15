@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Clock, ShieldCheck, Share2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Clock, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteContent';
 import { ALLOWED_ESTATE_LOCATIONS } from '../../../shared/types';
 import { SEO } from '../components/common/SEO';
@@ -171,36 +171,6 @@ export const Contact: React.FC = () => {
                       <p>{SITE_CONFIG.contact.headquartersAddress.country} - {SITE_CONFIG.contact.headquartersAddress.postalCode}</p>
                     </div>
                   </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Official Social & Digital Presence (Owner Confirmation Placeholders) */}
-            <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-subtle space-y-4">
-              <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-                <Share2 className="w-4 h-4 text-brand-violet" />
-                <h2 className="text-sm font-bold text-brand-charcoal-dark">
-                  Official Channels & Social Links
-                </h2>
-              </div>
-              <div className="space-y-3 text-xs">
-                <div>
-                  <span className="font-semibold text-slate-700 block">LinkedIn Corporate Presence</span>
-                  <span className="text-slate-500 font-mono text-[11px] block mt-0.5">
-                    [OWNER TO CONFIRM: Official Corporate LinkedIn Profile]
-                  </span>
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-700 block">X / Corporate Announcements</span>
-                  <span className="text-slate-500 font-mono text-[11px] block mt-0.5">
-                    [OWNER TO CONFIRM: Official Corporate X / Twitter Profile]
-                  </span>
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-700 block">Media & Public Relations</span>
-                  <span className="text-slate-500 font-mono text-[11px] block mt-0.5">
-                    [OWNER TO CONFIRM: Official Corporate Media Desk]
-                  </span>
                 </div>
               </div>
             </div>

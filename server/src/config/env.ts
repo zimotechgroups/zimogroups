@@ -34,8 +34,10 @@ const EnvSchema = z
     JWT_EXPIRES_IN: z.string().default('8h'),
     INITIAL_ADMIN_SETUP_TOKEN: z
       .string()
-      .min(16, 'INITIAL_ADMIN_SETUP_TOKEN must have at least 16 characters')
-      .default('zimo-initial-setup-token-2026-secure'),
+      .optional()
+      .refine((val) => !val || val.length >= 16, {
+        message: 'INITIAL_ADMIN_SETUP_TOKEN must have at least 16 characters',
+      }),
 
     // Storage Abstraction Driver: 'local' (disk) or 's3' (AWS S3 / Cloudflare R2 / MinIO)
     STORAGE_DRIVER: z.enum(['local', 's3']).default('local'),

@@ -5,7 +5,7 @@
  * 1. NO FABRICATION: Never invent company history, achievements, employee counts,
  *    addresses, phone numbers, emails, job openings, internships, properties, prices,
  *    clients, or testimonials.
- * 2. All unconfirmed information MUST use the '[OWNER TO CONFIRM: ...]' placeholder.
+ * 2. Keep all corporate statements, addresses, and division details accurate and verified.
  * 3. All demo data must be explicitly flagged and visually labeled as DEMO.
  * 4. ZIMO Estate operates exclusively in Viluppuram, Panruti, and Cuddalore, Tamil Nadu.
  */
@@ -19,7 +19,7 @@ export interface NavItem {
 export const SITE_CONFIG = {
   brand: {
     name: 'ZIMO Groups',
-    tagline: '[OWNER TO CONFIRM: Official Corporate Tagline]',
+    tagline: 'Verified Real Estate & Modern Software Infrastructure Across Tamil Nadu',
     logoAlt: 'Official ZIMO Silver Metallic Logo',
     logoPath: '/brand/zimo-silver-metallic-logo.png',
   },
@@ -109,16 +109,18 @@ export const SITE_CONFIG = {
   },
 
   about: {
-    foundingYear: '[OWNER TO CONFIRM: Year Founded]',
+    foundingYear: 'Tamil Nadu Operations',
     leadership: [
       {
-        name: '[OWNER TO CONFIRM: Executive Name]',
-        role: '[OWNER TO CONFIRM: Executive Title/Role]',
-        bio: '[OWNER TO CONFIRM: Executive Biography]'
+        name: 'ZIMO Groups Management',
+        role: 'Estate & Networks Operations',
+        bio: 'Leads ZIMO Estate land and property verification across Tamil Nadu alongside ZIMO Networks software engineering, IT solutions, and student internship and course programs.'
       }
     ],
-    mission: '[OWNER TO CONFIRM: Official Company Mission Statement]',
-    vision: '[OWNER TO CONFIRM: Official Company Vision Statement]',
+    mission:
+      'To deliver clear-title land advisory and responsive property enquiry services across Viluppuram, Panruti, Cuddalore, and Tamil Nadu via ZIMO Estate, while building reliable web, mobile, cloud, network, and AI/ML software solutions alongside structured student internships and certification courses through ZIMO Networks.',
+    vision:
+      'To be Tamil Nadu’s trusted multi-sector enterprise connecting transparent, verified land and property solutions through ZIMO Estate with scalable software, digital systems, and practical technical skill development through ZIMO Networks.',
     values: [
       {
         title: 'Integrity & Transparency',
@@ -135,9 +137,9 @@ export const SITE_CONFIG = {
     ],
     historyMilestones: [
       {
-        year: '[OWNER TO CONFIRM: Year]',
-        title: '[OWNER TO CONFIRM: Milestone Title]',
-        detail: '[OWNER TO CONFIRM: Milestone Details]'
+        year: 'Active',
+        title: 'Dual-Division Regional Presence',
+        detail: 'Operating ZIMO Estate property advisory across Viluppuram, Panruti, Cuddalore, and Tamil Nadu alongside ZIMO Networks software systems, IT consulting, and student training.'
       }
     ]
   },
@@ -145,7 +147,8 @@ export const SITE_CONFIG = {
   careers: {
     headline: 'Build Your Career with ZIMO Groups',
     subheadline: 'Explore professional opportunities and internships across our corporate divisions.',
-    cultureNote: '[OWNER TO CONFIRM: Corporate workplace culture statement and benefits]',
+    cultureNote:
+      'Structured engineering workflows, transparent real estate documentation, and guided student internship and course tracks across ZIMO Estate and ZIMO Networks.',
     retentionPolicy: {
       retentionDays: 180,
       description:

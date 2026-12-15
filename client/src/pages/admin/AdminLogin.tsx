@@ -41,7 +41,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
   const [regRole, setRegRole] = useState<'estate_admin' | 'superadmin' | 'hr_admin'>(
     portal === 'estate' ? 'estate_admin' : 'hr_admin'
   );
-  const [setupToken, setSetupToken] = useState('zimo-initial-setup-token-2026-secure');
+  const [setupToken, setSetupToken] = useState('');
 
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -95,6 +95,11 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
       return;
     }
 
+    if (!setupToken.trim()) {
+      setError('Administrative setup key is required to register an account.');
+      return;
+    }
+
     if (
       regPassword.length < 8 ||
       !/[A-Z]/.test(regPassword) ||
@@ -103,7 +108,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
       !/[!@#$%^&*(),.?":{}|<>]/.test(regPassword)
     ) {
       setError(
-        'Password complexity requirement: Minimum 8 characters, with at least 1 uppercase, 1 lowercase, 1 number, and 1 special symbol (e.g. ZimoAdmin@2026!).'
+        'Password complexity requirement: Minimum 8 characters, with at least 1 uppercase, 1 lowercase, 1 number, and 1 special symbol.'
       );
       return;
     }
@@ -118,7 +123,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
           email: regEmail.trim(),
           password: regPassword,
           role: regRole,
-          setupToken: setupToken.trim() || 'zimo-initial-setup-token-2026-secure',
+          setupToken: setupToken.trim(),
         }),
       });
 
@@ -144,11 +149,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const handleQuickFill = () => {
-    setEmail('admin@zimogroups.com');
-    setPassword('ZimoAdmin@2026!');
   };
 
   return (
@@ -299,7 +299,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="appearance-none block w-full px-3.5 py-2.5 border border-gray-300 rounded-xl shadow-xs placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-violet text-sm"
-                    placeholder="admin@zimogroups.com"
+                    placeholder="Enter administrator email"
                     disabled={isSubmitting}
                   />
                 </div>
@@ -342,17 +342,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
                     ? 'Sign In to Estate Admin Portal'
                     : 'Sign In to Networks Admin Portal'}
                 </Button>
-              </div>
-
-              <div className="bg-purple-50/60 p-3 rounded-xl border border-purple-100 flex items-center justify-between text-xs">
-                <span className="text-slate-600 font-medium">Default Credentials:</span>
-                <button
-                  type="button"
-                  onClick={handleQuickFill}
-                  className="font-bold text-brand-violet hover:underline text-xs"
-                >
-                  Click to Auto-fill
-                </button>
               </div>
 
               <div className="pt-2 text-center">
@@ -412,7 +401,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
                     className="appearance-none block w-full px-3.5 py-2.5 border border-gray-300 rounded-xl shadow-xs placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-violet text-sm"
-                    placeholder="vishwa@zimogroups.com"
+                    placeholder="Enter corporate email"
                     disabled={isSubmitting}
                   />
                 </div>
@@ -456,18 +445,23 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultPortal }) => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 flex items-center justify-between">
+                <label
+                  htmlFor="admin-setup-key"
+                  className="block text-xs font-bold uppercase tracking-wider text-gray-700 flex items-center justify-between"
+                >
                   <span>Administrative Setup Key</span>
                   <KeyRound className="w-3 h-3 text-gray-400" />
                 </label>
                 <div className="mt-1.5">
                   <input
-                    type="text"
+                    id="admin-setup-key"
+                    type="password"
                     required
+                    autoComplete="off"
                     value={setupToken}
                     onChange={(e) => setSetupToken(e.target.value)}
-                    className="appearance-none block w-full px-3.5 py-2 border border-gray-300 rounded-xl shadow-xs text-xs font-mono bg-gray-50 text-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-violet"
-                    placeholder="zimo-initial-setup-token-2026-secure"
+                    className="appearance-none block w-full px-3.5 py-2 border border-gray-300 rounded-xl shadow-xs text-xs font-mono bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-violet"
+                    placeholder="Enter secret administrative setup key"
                     disabled={isSubmitting}
                   />
                 </div>

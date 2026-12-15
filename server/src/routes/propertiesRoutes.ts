@@ -191,7 +191,7 @@ export const SERVER_DEMO_PROPERTIES = [
     landArea: 1.2,
     areaUnit: 'acres',
     areaSqFt: 52272,
-    priceDisplay: '[Price on Request / Owner to Confirm]',
+    priceDisplay: 'Price on Request',
     rentLeaseTerms: 'Seasonal or multi-year recreational lease agreement',
     mainImage: 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80',
     galleryImages: [

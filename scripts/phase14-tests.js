@@ -461,18 +461,10 @@ async function runPhase14Tests() {
       'Confirmation view displays generated Reference ID and registration confirmation'
     );
 
-    // Check Owner-approved placeholders
+    // Check Contact page contains zero [OWNER TO CONFIRM] placeholders
     assert(
-      contactCode.includes('[OWNER TO CONFIRM: Official Corporate LinkedIn Profile]'),
-      'LinkedIn social link shows [OWNER TO CONFIRM] placeholder'
-    );
-    assert(
-      contactCode.includes('[OWNER TO CONFIRM: Official Corporate X / Twitter Profile]'),
-      'X / Twitter social link shows [OWNER TO CONFIRM] placeholder'
-    );
-    assert(
-      contactCode.includes('[OWNER TO CONFIRM: Official Corporate Media Desk]'),
-      'Media social link shows [OWNER TO CONFIRM] placeholder'
+      !contactCode.includes('[OWNER TO CONFIRM'),
+      'Contact page contains zero [OWNER TO CONFIRM] placeholders'
     );
 
     // Check docs/notifications.md exists

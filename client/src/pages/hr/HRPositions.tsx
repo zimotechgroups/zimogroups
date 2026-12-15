@@ -57,7 +57,7 @@ export const HRPositions: React.FC = () => {
     applicationDeadline: '2026-12-31',
     status: 'published' as JobStatus,
     summary: 'Full-stack software engineering role supporting ZIMO Networks platforms.',
-    salary: 'Commensurate with experience [Owner to Confirm]',
+    salary: 'Disclosed upon discussion',
   });
 
   // Internship Modal / Form State
@@ -71,7 +71,7 @@ export const HRPositions: React.FC = () => {
     duration: '3 Months',
     workMode: 'Hybrid' as InternshipWorkMode,
     location: 'Viluppuram, Tamil Nadu',
-    stipend: '₹10,000 / month [Owner to Confirm]',
+    stipend: 'As per selected program track',
     responsibilities: 'Assist in front-end component development and bug fixing',
     deadline: '2026-12-31',
     status: 'available' as InternshipAvailabilityStatus,
@@ -151,7 +151,7 @@ export const HRPositions: React.FC = () => {
       applicationDeadline: '2026-12-31',
       status: 'draft',
       summary: 'New position opening at ZIMO.',
-      salary: '[Owner to Confirm]',
+      salary: 'Disclosed upon discussion',
     });
     setIsJobModalOpen(true);
   };
@@ -1055,11 +1055,11 @@ export const HRPositions: React.FC = () => {
 
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">
-                      Stipend Terms (Only confirmed, never assumed)
+                      Stipend / Track Fee Terms
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. ₹10,000 / month [Owner to Confirm]"
+                      placeholder="e.g. Unpaid (Free) or Paid Track"
                       value={internFormData.stipend}
                       onChange={(e) =>
                         setInternFormData({ ...internFormData, stipend: e.target.value })

@@ -16,9 +16,6 @@ class UserStore {
 
   constructor() {
     this.loadFromDisk();
-    if (this.users.length === 0 && process.env.NODE_ENV !== 'test') {
-      this.seedDefaultAdmin();
-    }
   }
 
   private loadFromDisk(): void {
@@ -41,25 +38,6 @@ class UserStore {
       fs.writeFileSync(USERS_FILE, JSON.stringify(this.users, null, 2), 'utf-8');
     } catch (e) {
       console.error('[USER STORE] Failed to save users to disk:', e);
-    }
-  }
-
-  private seedDefaultAdmin(): void {
-    try {
-      // Sync hash so admin is available immediately
-      const salt = bcrypt.genSaltSync(10);
-      const passwordHash = bcrypt.hashSync('ZimoAdmin@2026!', salt);
-      this.users.push({
-        id: 'USR-ADMIN-001',
-        email: 'admin@zimogroups.com',
-        name: 'ZIMO Estate Administrator',
-        role: 'superadmin',
-        passwordHash,
-        createdAt: '2026-01-01T00:00:00.000Z',
-      });
-      this.saveToDisk();
-    } catch (e) {
-      console.error('[USER STORE] Failed to seed default administrator:', e);
     }
   }
 

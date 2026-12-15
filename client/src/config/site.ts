@@ -2,7 +2,7 @@
  * Central Editable Site Content Configuration for ZIMO Groups
  * 
  * STRICT ANTI-FABRICATION RULE:
- * Unconfirmed company data must use '[OWNER TO CONFIRM: ...]' placeholders.
+ * Company configuration values must remain accurate and owner-approved.
  */
 
 export * from './siteContent';

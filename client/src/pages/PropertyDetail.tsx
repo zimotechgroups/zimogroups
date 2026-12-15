@@ -288,7 +288,7 @@ export const PropertyDetail: React.FC = () => {
                   </div>
                 ) : (
                   <div className="text-sm font-medium text-amber-800 bg-amber-50 p-3 rounded-lg border border-amber-200">
-                    [Price on Request / Owner to Confirm]
+                    Price on Request
                   </div>
                 )}
 

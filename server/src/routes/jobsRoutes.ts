@@ -74,7 +74,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
     status: 'published',
     summary:
       'Lead on-ground property evaluations, Patta verifications, and client negotiations across Viluppuram, Panruti, and Cuddalore.',
-    salary: '[Salary Disclosed Upon Mutual Fit / Owner to Confirm]',
+    salary: 'Disclosed Upon Mutual Fit',
     isDemo: true,
     postedAt: '2026-02-15',
     createdAt: '2026-02-15T09:00:00Z',
@@ -106,7 +106,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
     status: 'published',
     summary:
       'Build resilient digital products, scalable web platforms, and automated cloud workflows for ZIMO Networks.',
-    salary: '[Salary Disclosed Upon Mutual Fit / Owner to Confirm]',
+    salary: 'Disclosed Upon Mutual Fit',
     isDemo: true,
     postedAt: '2026-02-18',
     createdAt: '2026-02-18T10:30:00Z',
@@ -137,7 +137,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
     status: 'published',
     summary:
       '3-month paid internship focusing on field land survey verification, document digitization, and valuation analysis.',
-    salary: '[Stipend Provided / Owner to Confirm]',
+    salary: 'As Per Selected Program',
     isDemo: true,
     postedAt: '2026-02-20',
     createdAt: '2026-02-20T11:00:00Z',
@@ -168,7 +168,7 @@ export const SERVER_DEMO_JOBS: JobOpening[] = [
     status: 'published',
     summary:
       '6-month software development internship supporting web portal enhancements, component libraries, and testing.',
-    salary: '[Stipend Provided / Owner to Confirm]',
+    salary: 'As Per Selected Program',
     isDemo: true,
     postedAt: '2026-02-22',
     createdAt: '2026-02-22T14:00:00Z',

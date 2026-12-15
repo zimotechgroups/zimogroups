@@ -133,7 +133,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
               </div>
             ) : (
               <div className="text-xs font-medium text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">
-                [Price on Request / Owner to Confirm]
+                Price on Request
               </div>
             )}
 

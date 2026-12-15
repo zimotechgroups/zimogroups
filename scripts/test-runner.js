@@ -48,8 +48,18 @@ async function runTests() {
   const siteConfigContent = fs.readFileSync(siteConfigPath, 'utf8');
 
   assert(
-    siteConfigContent.includes('[OWNER TO CONFIRM: Official Corporate Tagline]'),
-    'Corporate tagline has strict [OWNER TO CONFIRM] placeholder'
+    siteConfigContent.includes('Verified Real Estate & Modern Software Infrastructure Across Tamil Nadu') &&
+      !siteConfigContent.includes('[OWNER TO CONFIRM'),
+    'Corporate config has confirmed tagline and no remaining [OWNER TO CONFIRM] placeholders'
+  );
+
+  const adminLoginPath = path.resolve(__dirname, '../client/src/pages/admin/AdminLogin.tsx');
+  const adminLoginContent = fs.readFileSync(adminLoginPath, 'utf8');
+  assert(
+    !adminLoginContent.includes('zimo-initial-setup-token-2026-secure') &&
+      !adminLoginContent.includes('Click to Auto-fill') &&
+      !adminLoginContent.includes('ZimoAdmin@2026!'),
+    'Admin login enforces manual credential & setup key entry with zero hardcoded defaults'
   );
 
   assert(

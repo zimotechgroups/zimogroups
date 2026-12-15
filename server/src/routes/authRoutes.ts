@@ -16,9 +16,7 @@ import {
 
 export const authRouter = Router();
 
-// Setup Token from ENV (Zero hardcoded default credentials)
-const INITIAL_ADMIN_SETUP_TOKEN =
-  process.env.INITIAL_ADMIN_SETUP_TOKEN || 'zimo-initial-setup-token-2026-secure';
+// Setup Token must come exclusively from environment configuration
 
 // In-memory Secure Password Reset Token Store
 interface PasswordResetRecord {
@@ -61,8 +59,18 @@ authRouter.post('/setup-initial-admin', async (req: Request, res: Response): Pro
 
   const { setupToken, email, password, name, role } = result.data;
 
-  // Verify setup token against environment secret
-  if (setupToken !== INITIAL_ADMIN_SETUP_TOKEN) {
+  // Verify setup token dynamically against environment secret (timing-safe comparison)
+  const expectedSetupToken = process.env.INITIAL_ADMIN_SETUP_TOKEN?.trim();
+  if (!expectedSetupToken || expectedSetupToken.length < 16) {
+    return res.status(503).json({
+      success: false,
+      error: 'Administrative setup key is not configured on this server.',
+    });
+  }
+
+  const providedBuf = Buffer.from(setupToken.trim(), 'utf8');
+  const expectedBuf = Buffer.from(expectedSetupToken, 'utf8');
+  if (providedBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(providedBuf, expectedBuf)) {
     return res.status(403).json({
       success: false,
       error: 'Forbidden: Invalid administrative setup token.',

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Target, Award, ShieldCheck, HeartHandshake, Users, BookOpen } from 'lucide-react';
+import { Target, Award, ShieldCheck, HeartHandshake, BookOpen } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { Section } from '../components/common/Section';
 import { SectionHeading } from '../components/common/SectionHeading';
@@ -141,33 +141,6 @@ export const About: React.FC = () => {
             ))}
           </div>
 
-          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-            <span className="font-semibold block mb-0.5">Workplace Policy Status:</span>
-            <p className="italic text-[11px] leading-relaxed">
-              {aboutContent.workCulture.benefitsNote}
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      {/* 6. Corporate Leadership (Marked [OWNER TO CONFIRM]) */}
-      <Section id="leadership-section" spacing="md">
-        <div className="max-w-4xl space-y-6">
-          <SectionHeading
-            badge="Executive Direction"
-            title={aboutContent.leadership.heading}
-            subtitle={aboutContent.leadership.subheading}
-          />
-
-          <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-subtle space-y-3">
-            <div className="flex items-center gap-2 text-brand-charcoal-dark font-semibold">
-              <Users className="w-5 h-5 text-brand-violet" />
-              <span>Executive Directory Status</span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-600 italic leading-relaxed">
-              {aboutContent.leadership.placeholderNotice}
-            </p>
-          </div>
         </div>
       </Section>
     </div>

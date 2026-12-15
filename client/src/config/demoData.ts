@@ -179,8 +179,8 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
     landArea: 1.2,
     areaUnit: 'acres',
     areaSqFt: 52272,
-    // Price intentionally omitted to demonstrate "[Price on Request / Owner to Confirm]"
-    priceDisplay: '[Price on Request / Owner to Confirm]',
+    // Price intentionally omitted to display "Price on Request"
+    priceDisplay: 'Price on Request',
     rentLeaseTerms: 'Seasonal or multi-year recreational lease agreement',
     mainImage: 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=800&q=80',
     shortDescription: 'Scenic green parcel ideal for sports turf, open-air recreational resort, or nursery.',
@@ -289,7 +289,7 @@ export const DEMO_JOBS: JobOpening[] = [
     status: 'published',
     summary:
       'Lead on-ground property evaluations, Patta verifications, and client negotiations across Viluppuram, Panruti, and Cuddalore.',
-    salary: '[Salary Disclosed Upon Mutual Fit / Owner to Confirm]',
+    salary: 'Disclosed Upon Mutual Fit',
     isDemo: false,
     postedAt: '2026-02-15',
     createdAt: '2026-02-15T09:00:00Z',
@@ -321,7 +321,7 @@ export const DEMO_JOBS: JobOpening[] = [
     status: 'published',
     summary:
       'Build resilient digital products, scalable web platforms, and automated cloud workflows for ZIMO Networks.',
-    salary: '[Salary Disclosed Upon Mutual Fit / Owner to Confirm]',
+    salary: 'Disclosed Upon Mutual Fit',
     isDemo: false,
     postedAt: '2026-02-18',
     createdAt: '2026-02-18T10:30:00Z',
@@ -352,7 +352,7 @@ export const DEMO_JOBS: JobOpening[] = [
     status: 'published',
     summary:
       '3-month paid internship focusing on field land survey verification, document digitization, and valuation analysis.',
-    salary: '[Stipend Provided / Owner to Confirm]',
+    salary: 'As Per Selected Program',
     isDemo: false,
     postedAt: '2026-02-20',
     createdAt: '2026-02-20T11:00:00Z',
@@ -383,7 +383,7 @@ export const DEMO_JOBS: JobOpening[] = [
     status: 'published',
     summary:
       '6-month software development internship supporting web portal enhancements, component libraries, and testing.',
-    salary: '[Stipend Provided / Owner to Confirm]',
+    salary: 'As Per Selected Program',
     isDemo: false,
     postedAt: '2026-02-22',
     createdAt: '2026-02-22T14:00:00Z',
