@@ -30,6 +30,8 @@ export const LandPlotCard: React.FC<LandPlotCardProps> = ({ plot, onEnquire }) =
           <ResponsiveImage
             src={plot.propertyImages[0] || plot.layoutMap}
             alt={`${plot.layoutName} Plot #${plot.plotNumber} in ${plot.district}, Tamil Nadu`}
+            width={640}
+            height={400}
             aspectRatio="auto"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             fallbackText="Plot photograph unavailable"

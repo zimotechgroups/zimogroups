@@ -27,6 +27,13 @@ import {
   type ProgramType,
 } from '../components/internships/StudentApplicationModal';
 import { internshipsAndCoursesContent } from '../config/content';
+import { networksDivisionContent } from '../config/content';
+import {
+  buildBreadcrumbSchema,
+  buildNetworksBusinessSchema,
+  buildWebPageSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 
 export const Internships: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -120,23 +127,40 @@ export const Internships: React.FC = () => {
     setIsModalOpen(true);
   };
 
+  const origin = resolveSiteOrigin();
+  const internshipsTitle = 'Student Internships (Paid ₹1,299 / Free) & IT Courses (₹899) | ZIMO Networks';
+  const internshipsDescription =
+    'Explore ZIMO Networks paid (₹1,299) and free unpaid student internships across Fullstack, Prompt Engineering, App Dev, and Digital Marketing, plus ₹899 certification courses.';
+  const breadcrumbItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Careers', href: '/careers' },
+    { label: 'Internships & Courses', href: '/careers/internships' },
+  ];
+
   return (
     <div className="space-y-0 w-full max-w-full overflow-x-hidden">
       <SEO
-        title="Student Internships & Technical Courses | ZIMO Groups"
-        description="Explore paid (₹1,299) and unpaid student internships across Fullstack, Prompt Engineering, App Dev, and Digital Marketing, plus certification courses at ₹899."
+        title={internshipsTitle}
+        description={internshipsDescription}
         canonicalPath="/careers/internships"
+        schema={[
+          buildWebPageSchema({
+            origin,
+            path: '/careers/internships',
+            name: internshipsTitle,
+            description: internshipsDescription,
+            type: 'CollectionPage',
+          }),
+          buildNetworksBusinessSchema(networksDivisionContent.services, origin),
+          buildBreadcrumbSchema(breadcrumbItems, origin, '/careers/internships'),
+        ]}
       />
       {/* 1. Page Hero with Single H1 */}
       <PageHero
         badge={internshipsAndCoursesContent.hero.badge}
         title={internshipsAndCoursesContent.hero.title}
         subtitle={internshipsAndCoursesContent.hero.subtitle}
-        breadcrumb={[
-          { label: 'Home', href: '/' },
-          { label: 'Careers', href: '/careers' },
-          { label: 'Internships & Courses', href: '/careers/internships' },
-        ]}
+        breadcrumb={breadcrumbItems}
         actions={
           <div className="flex flex-wrap gap-4">
             <button

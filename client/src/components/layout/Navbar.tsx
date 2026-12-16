@@ -92,7 +92,7 @@ export const Navbar: React.FC = () => {
                   Business Divisions
                 </div>
                 <Link
-                  to="/estate"
+                  to="/companies/estate"
                   className="flex items-start gap-3 px-4 py-3 hover:bg-slate-50 transition-colors group"
                 >
                   <div className="p-2 rounded-md bg-brand-violet-surface text-brand-violet group-hover:bg-brand-violet group-hover:text-white transition-colors">
@@ -103,13 +103,13 @@ export const Navbar: React.FC = () => {
                       ZIMO Estate
                     </div>
                     <div className="text-xs text-brand-charcoal-muted line-clamp-2">
-                      All over Tamil Nadu property solutions.
+                      Viluppuram, Panruti &amp; Cuddalore property solutions.
                     </div>
                   </div>
                 </Link>
 
                 <Link
-                  to="/networks"
+                  to="/companies/networks"
                   className="flex items-start gap-3 px-4 py-3 hover:bg-slate-50 transition-colors group"
                 >
                   <div className="p-2 rounded-md bg-slate-100 text-slate-700 group-hover:bg-brand-violet group-hover:text-white transition-colors">
@@ -138,7 +138,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           <Link
-            to="/properties"
+            to="/estate/properties"
             className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
               isActive('/properties')
                 ? 'text-brand-violet bg-brand-violet-surface font-semibold'
@@ -234,17 +234,17 @@ export const Navbar: React.FC = () => {
                   Our Companies
                 </div>
                 <Link
-                  to="/estate"
+                  to="/companies/estate"
                   className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-brand-charcoal hover:bg-slate-50"
                 >
                   <Building2 className="w-4 h-4 text-brand-violet" />
                   <div>
                     <span className="font-semibold block">ZIMO Estate</span>
-                    <span className="text-xs text-slate-500">All Over Tamil Nadu</span>
+                    <span className="text-xs text-slate-500">Viluppuram, Panruti &amp; Cuddalore</span>
                   </div>
                 </Link>
                 <Link
-                  to="/networks"
+                  to="/companies/networks"
                   className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-brand-charcoal hover:bg-slate-50"
                 >
                   <Radio className="w-4 h-4 text-brand-violet" />
@@ -255,7 +255,7 @@ export const Navbar: React.FC = () => {
                 </Link>
               </div>
               <Link
-                to="/properties"
+                to="/estate/properties"
                 className={`px-3 py-2.5 rounded-md text-base font-medium ${
                   isActive('/properties') ? 'text-brand-violet bg-brand-violet-surface font-semibold' : 'text-brand-charcoal hover:bg-slate-50'
                 }`}

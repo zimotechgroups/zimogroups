@@ -24,6 +24,12 @@ import { Button } from '../components/common/Button';
 import { ProjectEnquiryForm } from '../components/networks/ProjectEnquiryForm';
 import { SEO } from '../components/common/SEO';
 import { networksDivisionContent } from '../config/content';
+import {
+  buildBreadcrumbSchema,
+  buildNetworksBusinessSchema,
+  buildWebPageSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 
 export const NetworksLanding: React.FC = () => {
   // Map service IDs to icons for clean visual presentation
@@ -59,13 +65,27 @@ export const NetworksLanding: React.FC = () => {
   };
 
   const displayedServices = networksDivisionContent.services;
+  const origin = resolveSiteOrigin();
+  const title = 'ZIMO Networks | Custom Software, Web Development, Mobile Apps, AI/ML & IoT';
+  const description =
+    'ZIMO Networks provides custom software development, website and web app engineering, mobile apps, AI/ML solutions, IoT systems, cloud deployment, IT consulting, and student internships.';
 
   return (
     <div className="space-y-0">
       <SEO
-        title="ZIMO Networks | Software, Web & IoT Solutions"
-        description="A technology services and product-based company providing custom software, web & mobile applications, AI/ML, IoT systems, and student technical training."
+        title={title}
+        description={description}
         canonicalPath="/companies/networks"
+        schema={[
+          buildWebPageSchema({
+            origin,
+            path: '/companies/networks',
+            name: title,
+            description,
+          }),
+          buildNetworksBusinessSchema(displayedServices, origin),
+          buildBreadcrumbSchema(networksDivisionContent.hero.breadcrumb, origin, '/companies/networks'),
+        ]}
       />
       {/* 1. Page Hero with Single H1 */}
       <PageHero

@@ -20,6 +20,12 @@ import { EmptyState } from '../components/common/EmptyState';
 import { LandPlotCard } from '../components/estate/LandPlotCard';
 import { LandEnquiryModal } from '../components/estate/LandEnquiryModal';
 import { SEO } from '../components/common/SEO';
+import {
+  buildBreadcrumbSchema,
+  buildEstateBusinessSchema,
+  buildWebPageSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 
 const LAYOUT_DESCRIPTIONS: Record<string, { subtitle: string; location: string; tamil: string }> = {
   'Senthoor Garden': {
@@ -181,25 +187,42 @@ export const LandPlots: React.FC = () => {
     setIsEnquiryModalOpen(true);
   };
 
+  const origin = resolveSiteOrigin();
+  const landPlotsTitle = 'Available Residential Land Plots in Tindivanam & Viluppuram | ZIMO Estate';
+  const landPlotsDescription =
+    'Explore verified residential land opportunities with ZIMO Estate. Browse available plots across Senthoor Garden, Sri Vijayashakthi Nagar, and Om Sakthi Nagar in Viluppuram district, Tamil Nadu.';
+  const breadcrumbItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Our Companies', href: '/companies' },
+    { label: 'ZIMO Estate', href: '/companies/estate' },
+    { label: 'Available Land Plots', href: '/estate/land-plots' },
+  ];
+
   return (
     <div className="space-y-0">
       <SEO
-        title="Available Land Plots | ZIMO Estate Tamil Nadu"
-        description="Explore verified residential land opportunities with ZIMO Estate. Browse available plots across Senthoor Garden, Sri Vijayashakthi Nagar, and Om Sakthi Nagar."
+        title={landPlotsTitle}
+        description={landPlotsDescription}
         canonicalPath="/estate/land-plots"
+        schema={[
+          buildWebPageSchema({
+            origin,
+            path: '/estate/land-plots',
+            name: landPlotsTitle,
+            description: landPlotsDescription,
+            type: 'CollectionPage',
+          }),
+          buildEstateBusinessSchema(origin),
+          buildBreadcrumbSchema(breadcrumbItems, origin, '/estate/land-plots'),
+        ]}
       />
 
       {/* Hero Header */}
       <PageHero
         badge="ZIMO Estate • Land Division"
         title="Available Land Plots"
-        subtitle="Explore verified residential land opportunities with ZIMO Estate."
-        breadcrumb={[
-          { label: 'Home', href: '/' },
-          { label: 'Companies', href: '/companies' },
-          { label: 'ZIMO Estate', href: '/companies/estate' },
-          { label: 'Available Land Plots' },
-        ]}
+        subtitle="Explore verified residential land opportunities with ZIMO Estate across Viluppuram district, Tamil Nadu."
+        breadcrumb={breadcrumbItems}
       />
 
       {/* Layout Tabs Section */}
@@ -405,13 +428,20 @@ export const LandPlots: React.FC = () => {
           </div>
 
           {/* Results Summary Bar */}
-          <div className="flex items-center justify-between text-xs sm:text-sm text-slate-600 px-1">
-            <p>
-              Showing <span className="font-bold text-slate-900">{plots.length}</span> verified available{' '}
-              {plots.length === 1 ? 'plot' : 'plots'}
-              {activeLayout !== 'All' ? ` in ${activeLayout}` : ' across all layouts'}
-            </p>
-            <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 text-xs font-semibold">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 px-1">
+            <div>
+              <h2 className="text-base sm:text-lg font-bold text-brand-charcoal-dark">
+                {activeLayout !== 'All'
+                  ? `${activeLayout} — Verified Available Plots`
+                  : 'Verified Available Land Plots'}
+              </h2>
+              <p>
+                Showing <span className="font-bold text-slate-900">{plots.length}</span> verified available{' '}
+                {plots.length === 1 ? 'plot' : 'plots'}
+                {activeLayout !== 'All' ? ` in ${activeLayout}` : ' across all approved layouts'}
+              </p>
+            </div>
+            <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 text-xs font-semibold shrink-0 self-start sm:self-center">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Only Unsold Plots Published</span>
             </div>

@@ -70,6 +70,12 @@ export const JobDetail: React.FC = () => {
   if (errorMessage || !job) {
     return (
       <div className="py-20 px-4 max-w-2xl mx-auto text-center space-y-6">
+        <SEO
+          title="Position Not Available | ZIMO Groups Careers"
+          description="ZIMO Groups does not currently offer lateral job openings. Explore verified student internships and certification courses."
+          canonicalPath="/careers/internships"
+          noIndex={true}
+        />
         <div className="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
           <AlertTriangle className="w-8 h-8" />
         </div>
@@ -101,9 +107,10 @@ export const JobDetail: React.FC = () => {
   return (
     <div className="space-y-0">
       <SEO
-        title={`${displayTitle} | Careers at ZIMO Groups`}
-        description={`${displayTitle} position in ${job.location} with ${job.company}. Experience: ${job.experience}. Apply online.`}
+        title={`${displayTitle} | Notice | ZIMO Groups`}
+        description="ZIMO Groups currently provides verified student internships and certification courses."
         canonicalPath={`/careers/jobs/${job.id}`}
+        noIndex={true}
       />
       {/* 1. Page Hero with Single H1 for the Job Title */}
       <PageHero

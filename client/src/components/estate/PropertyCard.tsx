@@ -44,6 +44,8 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
           <ResponsiveImage
             src={property.mainImage}
             alt={`${property.title} in ${property.location}, Tamil Nadu`}
+            width={640}
+            height={400}
             aspectRatio="auto"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             fallbackText="Property preview photo unavailable"

@@ -7,14 +7,36 @@ import { SectionHeading } from '../components/common/SectionHeading';
 import { Button } from '../components/common/Button';
 import { SEO } from '../components/common/SEO';
 import { companiesOverviewContent } from '../config/content';
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 
 export const OurCompanies: React.FC = () => {
+  const origin = resolveSiteOrigin();
+  const title = 'Our Companies | ZIMO Estate & ZIMO Networks Tamil Nadu';
+  const description =
+    'Explore ZIMO Groups subsidiaries: ZIMO Estate for verified land and properties in Viluppuram, Panruti, and Cuddalore, and ZIMO Networks for software, web apps, AI/ML, and IoT systems.';
+
   return (
     <div className="space-y-0">
       <SEO
-        title="Our Operating Companies | ZIMO Estate & ZIMO Networks"
-        description="Discover ZIMO Groups' specialized operational divisions: ZIMO Estate (regional real estate brokerage) and ZIMO Networks (enterprise IT infrastructure)."
+        title={title}
+        description={description}
         canonicalPath="/companies"
+        schema={[
+          buildWebPageSchema({
+            origin,
+            path: '/companies',
+            name: title,
+            description,
+            type: 'CollectionPage',
+          }),
+          buildOrganizationSchema(origin),
+          buildBreadcrumbSchema(companiesOverviewContent.hero.breadcrumb, origin, '/companies'),
+        ]}
       />
       {/* 1. Page Hero with single H1 */}
       <PageHero
@@ -84,7 +106,7 @@ export const OurCompanies: React.FC = () => {
                       ))}
                     </div>
                     <p className="text-[11px] text-slate-600 font-medium">
-                      Serving residential, commercial, and land plots all over Tamil Nadu, India.
+                      Serving residential plots, DTCP layouts, commercial sites, and farmland exclusively across Viluppuram, Panruti, and Cuddalore, Tamil Nadu.
                     </p>
                   </div>
                 )}
@@ -105,7 +127,7 @@ export const OurCompanies: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-6 mt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <Link to={company.href}>
                   <Button
                     variant="primary"
@@ -115,9 +137,21 @@ export const OurCompanies: React.FC = () => {
                     {company.ctaText}
                   </Button>
                 </Link>
-                <span className="text-xs text-slate-400">
-                  {company.state}
-                </span>
+                {company.id === 'zimo-estate' ? (
+                  <Link
+                    to="/estate/properties"
+                    className="text-xs font-semibold text-brand-violet hover:underline"
+                  >
+                    Browse Properties &rarr;
+                  </Link>
+                ) : (
+                  <Link
+                    to="/careers/internships"
+                    className="text-xs font-semibold text-brand-violet hover:underline"
+                  >
+                    Internships &amp; Courses &rarr;
+                  </Link>
+                )}
               </div>
             </div>
           ))}

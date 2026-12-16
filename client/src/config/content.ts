@@ -77,10 +77,10 @@ export const homeContent = {
       name: 'ZIMO Estate',
       badge: 'Real Estate Division',
       description:
-        'Premier real estate and property consultancy serving all over Tamil Nadu.',
-      mandatoryJurisdiction: ['All Over Tamil Nadu'],
+        'Trusted real estate brokerage, residential plot advisory, and commercial land consultancy serving Viluppuram, Panruti, and Cuddalore across Tamil Nadu.',
+      mandatoryJurisdiction: ['Viluppuram', 'Panruti', 'Cuddalore'],
       servicesOverview:
-        'Official scope of confirmed ZIMO Estate brokerage, title due diligence, DTCP/Patta advisory, and land transactions',
+        'Official scope of confirmed ZIMO Estate brokerage, physical boundary inspection, title due diligence, DTCP/Patta advisory, and residential, commercial, agricultural, and industrial land transactions.',
       ctaLabel: 'Explore ZIMO Estate',
       href: '/companies/estate',
     },
@@ -263,8 +263,8 @@ export const companiesOverviewContent = {
       name: 'ZIMO Estate',
       roleBadge: 'Real Estate & Property Division',
       description:
-        'Premier property consultancy and land transaction advisory operating all over Tamil Nadu.',
-      jurisdiction: ['All Over Tamil Nadu'],
+        'Regional property consultancy, verified residential layouts, and commercial land brokerage operating across Viluppuram, Panruti, and Cuddalore, Tamil Nadu.',
+      jurisdiction: ['Viluppuram', 'Panruti', 'Cuddalore'],
       state: 'Tamil Nadu, India',
       highlights: [
         'Official scope of confirmed ZIMO Estate brokerage, title due diligence, DTCP/Patta advisory, and land transactions',
@@ -310,19 +310,34 @@ export const estateDivisionContent = {
   },
 
   jurisdiction: {
-    heading: 'Territorial Service Coverage',
+    heading: 'Verified Service Locations in Tamil Nadu',
     description:
-      'ZIMO Estate provides professional brokerage, DTCP/Patta advisory, and land transaction advisory all over Tamil Nadu:',
+      'ZIMO Estate provides direct real estate brokerage, DTCP/Patta advisory, and verified land listings across our authorized Tamil Nadu hubs:',
     locations: [
       {
-        name: 'All Over Tamil Nadu',
-        taluk: 'Comprehensive Coverage',
-        status: 'Active Service Region',
-        description: 'Commercial plots, DTCP residential layouts, agricultural parcels, and strategic land tracts across Tamil Nadu.',
+        name: 'Viluppuram',
+        taluk: 'District Headquarters & Tindivanam Corridor',
+        status: 'Active Service Area',
+        description:
+          'Verified DTCP residential layouts (including Senthoor Garden, Sri Vijayashakthi Nagar, and Om Sakthi Nagar), commercial main-road plots, and agricultural farmland across Viluppuram District.',
+      },
+      {
+        name: 'Panruti',
+        taluk: 'Corporate Head Office Corridor',
+        status: 'Active Service Area',
+        description:
+          'Clear-title residential housing plots, corner commercial plots, and mixed-use land properties anchored from our Panruti headquarters in Cuddalore District.',
+      },
+      {
+        name: 'Cuddalore',
+        taluk: 'Coastal, Port & SIPCOT Industrial Zone',
+        status: 'Active Service Area',
+        description:
+          'Industrial land parcels, port-corridor logistics grounds, commercial leases, and residential properties verified across Cuddalore, Tamil Nadu.',
       },
     ],
     boundaryRuleWarning:
-      'Official Mandate: ZIMO Estate operates across Tamil Nadu with rigorous title due diligence, DTCP/Patta verification, and transparent land brokerage.',
+      'Strict Service Boundary: ZIMO Estate strictly operates verified property brokerage, DTCP/Patta title verification, and physical on-ground inspections within Viluppuram, Panruti, and Cuddalore, Tamil Nadu.',
   },
 
   services: {

@@ -52,7 +52,9 @@ export const PropertyPhotoGallery: React.FC<PropertyPhotoGalleryProps> = ({
           key={galleryImages[selectedIndex]}
           src={galleryImages[selectedIndex]}
           alt={`${title} - Photo ${selectedIndex + 1} of ${galleryImages.length}`}
-          loading="lazy"
+          loading={selectedIndex === 0 ? 'eager' : 'lazy'}
+          width={1200}
+          height={750}
           aspectRatio="auto"
           className="w-full h-full object-cover"
         />
@@ -112,8 +114,11 @@ export const PropertyPhotoGallery: React.FC<PropertyPhotoGalleryProps> = ({
             >
               <img
                 src={img}
-                alt=""
+                alt={`${title} photo thumbnail ${idx + 1}`}
+                width={96}
+                height={60}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </button>

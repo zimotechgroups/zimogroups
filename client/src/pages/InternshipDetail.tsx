@@ -13,6 +13,11 @@ import { LoadingState } from '../components/common/LoadingState';
 import { SEO } from '../components/common/SEO';
 import { internshipsApi } from '../api/internships';
 import type { InternshipListing } from '../../../shared/types';
+import {
+  buildBreadcrumbSchema,
+  buildInternshipOrCourseSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 
 export const InternshipDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -56,6 +61,12 @@ export const InternshipDetail: React.FC = () => {
   if (errorMessage || !internship) {
     return (
       <div className="py-20 px-4 max-w-2xl mx-auto text-center space-y-6">
+        <SEO
+          title="Internship Opening Unavailable | ZIMO Groups"
+          description="This internship or course is closed or no longer accepting applications."
+          canonicalPath={id ? `/careers/internships/${id}` : '/careers/internships'}
+          noIndex={true}
+        />
         <div className="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
           <AlertTriangle className="w-8 h-8" />
         </div>
@@ -78,24 +89,32 @@ export const InternshipDetail: React.FC = () => {
     );
   }
 
+  const origin = resolveSiteOrigin();
+  const breadcrumbItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Careers', href: '/careers' },
+    { label: 'Internships & Courses', href: '/careers/internships' },
+    { label: internship.title, href: `/careers/internships/${internship.id}` },
+  ];
+
   return (
     <div className="space-y-0">
       <SEO
-        title={`${internship.title} | Internships at ZIMO Groups`}
-        description={`${internship.title} internship track in ${internship.location} with ${internship.division}. Duration: ${internship.duration}. Mode: ${internship.workMode}.`}
+        title={`${internship.title} | ${internship.division}`}
+        description={`${internship.title} track (${internship.duration}, ${internship.workMode}) with ${internship.division}. ${internship.summary}`}
         canonicalPath={`/careers/internships/${internship.id}`}
+        noIndex={Boolean(internship.isDemo)}
+        schema={[
+          buildInternshipOrCourseSchema(internship, origin),
+          buildBreadcrumbSchema(breadcrumbItems, origin, `/careers/internships/${internship.id}`),
+        ]}
       />
       {/* 1. Page Hero with Single H1 */}
       <PageHero
         badge={internship.division}
         title={internship.title}
         subtitle={`${internship.duration} · ${internship.location} (${internship.workMode})`}
-        breadcrumb={[
-          { label: 'Home', href: '/' },
-          { label: 'Careers', href: '/careers' },
-          { label: 'Internships', href: '/careers/internships' },
-          { label: internship.title, href: `/careers/internships/${internship.id}` },
-        ]}
+        breadcrumb={breadcrumbItems}
         actions={
           <Link to={`/careers/internships/${internship.id}/apply`}>
             <Button variant="primary" size="lg" rightIcon={<ArrowRight className="w-4 h-4" />}>

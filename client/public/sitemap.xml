@@ -2,90 +2,89 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Corporate Portal Home -->
   <url>
-    <loc>https://zimogroups.com/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.zimogroups.com/</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
   <!-- About ZIMO Groups -->
   <url>
-    <loc>https://zimogroups.com/about</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.zimogroups.com/about</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Operating Companies Directory -->
   <url>
-    <loc>https://zimogroups.com/companies</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.zimogroups.com/companies</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- ZIMO Estate Landing -->
   <url>
-    <loc>https://zimogroups.com/companies/estate</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.zimogroups.com/companies/estate</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <!-- ZIMO Networks Landing -->
   <url>
-    <loc>https://zimogroups.com/companies/networks</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.zimogroups.com/companies/networks</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
 
   <!-- ZIMO Estate Land Plots -->
   <url>
-    <loc>https://zimogroups.com/estate/land-plots</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://www.zimogroups.com/estate/land-plots</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
 
   <!-- ZIMO Estate Property Listings -->
   <url>
-    <loc>https://zimogroups.com/estate/properties</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.zimogroups.com/estate/properties</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
 
   <!-- Careers Directory -->
   <url>
-    <loc>https://zimogroups.com/careers</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Student Internships Directory -->
-  <url>
-    <loc>https://zimogroups.com/careers/internships</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.zimogroups.com/careers</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
+  <!-- Student Internships Directory -->
+  <url>
+    <loc>https://www.zimogroups.com/careers/internships</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <!-- Corporate Contact & Inquiry Desk -->
   <url>
-    <loc>https://zimogroups.com/contact</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.zimogroups.com/contact</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
 
   <!-- Privacy Notice & Data Protection Policy -->
   <url>
-    <loc>https://zimogroups.com/privacy</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.zimogroups.com/privacy</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 </urlset>
-

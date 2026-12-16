@@ -7,14 +7,35 @@ import { SectionHeading } from '../components/common/SectionHeading';
 import { Button } from '../components/common/Button';
 import { SEO } from '../components/common/SEO';
 import { estateDivisionContent } from '../config/content';
+import {
+  buildBreadcrumbSchema,
+  buildEstateBusinessSchema,
+  buildWebPageSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 
 export const EstateLanding: React.FC = () => {
+  const origin = resolveSiteOrigin();
+  const title = 'ZIMO Estate | Verified Land & Properties in Viluppuram, Panruti & Cuddalore';
+  const description =
+    'ZIMO Estate provides verified residential plots, commercial land, DTCP layouts, agricultural farmland, and title due diligence across Viluppuram, Panruti, and Cuddalore, Tamil Nadu.';
+
   return (
     <div className="space-y-0">
       <SEO
-        title="ZIMO Estate | Land Brokerage & Property Advisory in Tamil Nadu"
-        description="Premier real estate advisory and brokerage service all over Tamil Nadu, India."
+        title={title}
+        description={description}
         canonicalPath="/companies/estate"
+        schema={[
+          buildWebPageSchema({
+            origin,
+            path: '/companies/estate',
+            name: title,
+            description,
+          }),
+          buildEstateBusinessSchema(origin),
+          buildBreadcrumbSchema(estateDivisionContent.hero.breadcrumb, origin, '/companies/estate'),
+        ]}
       />
       {/* 1. Page Hero with single H1 */}
       <PageHero
@@ -54,34 +75,50 @@ export const EstateLanding: React.FC = () => {
             subtitle={estateDivisionContent.jurisdiction.description}
           />
 
-          <div className="max-w-3xl mx-auto">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-card space-y-4 hover:border-brand-violet-border transition-colors">
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-brand-violet-surface text-brand-violet flex items-center justify-center font-bold">
-                  <MapPin className="w-6 h-6" aria-hidden="true" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {estateDivisionContent.jurisdiction.locations.map((loc) => (
+              <div
+                key={loc.name}
+                className="bg-white rounded-2xl border border-slate-200 p-6 shadow-card space-y-3 hover:border-brand-violet-border transition-colors flex flex-col justify-between"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-10 h-10 rounded-xl bg-brand-violet-surface text-brand-violet flex items-center justify-center font-bold shrink-0">
+                      <MapPin className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      {loc.status}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-bold text-brand-charcoal-dark">{loc.name}, Tamil Nadu</h3>
+                    <div className="text-xs font-semibold text-brand-violet uppercase tracking-wide mt-0.5">
+                      {loc.taluk}
+                    </div>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-brand-charcoal-muted leading-relaxed">
+                    {loc.description}
+                  </p>
                 </div>
-                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  Active Service Region
-                </span>
-              </div>
 
-              <h3 className="text-2xl font-bold text-brand-charcoal-dark">
-                All Over Tamil Nadu
-              </h3>
-              <div className="text-xs font-semibold text-brand-violet uppercase tracking-wide">
-                Comprehensive State-Wide Coverage
+                <div className="pt-3 border-t border-slate-100">
+                  <Link
+                    to={`/estate/properties?location=${encodeURIComponent(loc.name)}`}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand-violet hover:underline"
+                  >
+                    <span>View {loc.name} Properties</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
-              <p className="text-sm text-brand-charcoal-muted leading-relaxed">
-                Commercial plots, DTCP residential layouts, agricultural parcels, and strategic land tracts across all districts of Tamil Nadu.
-              </p>
+            ))}
+          </div>
 
-              <div className="p-3.5 rounded-lg bg-purple-50/50 border border-purple-200/70 text-xs text-slate-800">
-                <span className="font-semibold text-brand-violet block mb-0.5">Service Scope:</span>
-                <p className="text-[11px] leading-relaxed text-slate-700">
-                  Official scope of confirmed ZIMO Estate brokerage, title due diligence, DTCP/Patta advisory, and land transactions.
-                </p>
-              </div>
-            </div>
+          <div className="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950 flex items-start gap-2.5 max-w-4xl mx-auto">
+            <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="leading-relaxed">{estateDivisionContent.jurisdiction.boundaryRuleWarning}</p>
           </div>
         </div>
       </Section>

@@ -1,18 +1,41 @@
 import React from 'react';
-import { Target, Award, ShieldCheck, HeartHandshake, BookOpen } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Target, Award, ShieldCheck, HeartHandshake, BookOpen, ArrowRight } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { Section } from '../components/common/Section';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { SEO } from '../components/common/SEO';
 import { aboutContent } from '../config/content';
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 
 export const About: React.FC = () => {
+  const origin = resolveSiteOrigin();
+  const aboutTitle = 'About ZIMO Groups | Panruti Corporate Headquarters, Vision & Mission';
+  const aboutDescription =
+    'Learn about ZIMO Groups (Panruti, Cuddalore District, Tamil Nadu), governing ZIMO Estate real estate advisory across Viluppuram, Panruti, Cuddalore and ZIMO Networks technology solutions.';
+
   return (
     <div className="space-y-0">
       <SEO
-        title="About Us | Corporate Governance & Regional Mandate"
-        description="Learn about ZIMO Groups' core values, strategic focus, leadership, and regional operational mandate across Tamil Nadu."
+        title={aboutTitle}
+        description={aboutDescription}
         canonicalPath="/about"
+        schema={[
+          buildWebPageSchema({
+            origin,
+            path: '/about',
+            name: aboutTitle,
+            description: aboutDescription,
+            type: 'AboutPage',
+          }),
+          buildOrganizationSchema(origin),
+          buildBreadcrumbSchema(aboutContent.hero.breadcrumb, origin, '/about'),
+        ]}
       />
       {/* 1. Page Hero with single H1 */}
       <PageHero
@@ -33,6 +56,20 @@ export const About: React.FC = () => {
           <div className="space-y-4 text-base text-brand-charcoal-light leading-relaxed">
             <p>{aboutContent.intro.body1}</p>
             <p>{aboutContent.intro.body2}</p>
+            <div className="pt-2 flex flex-wrap gap-4 text-xs sm:text-sm font-semibold text-brand-violet">
+              <Link to="/companies/estate" className="inline-flex items-center gap-1 hover:underline">
+                <span>Explore ZIMO Estate (Viluppuram, Panruti &amp; Cuddalore)</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+              <Link to="/companies/networks" className="inline-flex items-center gap-1 hover:underline">
+                <span>Explore ZIMO Networks Software &amp; IT</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+              <Link to="/careers/internships" className="inline-flex items-center gap-1 hover:underline">
+                <span>Student Internships &amp; Courses</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </Section>

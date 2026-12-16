@@ -17,6 +17,11 @@ import { JobCard } from '../components/careers/JobCard';
 import { JobFilters } from '../components/careers/JobFilters';
 import { SEO } from '../components/common/SEO';
 import { careersPageContent } from '../config/content';
+import {
+  buildBreadcrumbSchema,
+  buildWebPageSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 import { jobsApi } from '../api/jobs';
 import type { JobOpening } from '../../../shared/types';
 import { DEMO_JOBS } from '../config/demoData';
@@ -147,12 +152,26 @@ export const Careers: React.FC = () => {
     setCurrentPage(1);
   };
 
+  const origin = resolveSiteOrigin();
+  const careersTitle = 'Careers, Student Internships & Courses | ZIMO Groups Tamil Nadu';
+  const careersDescription =
+    'Explore ZIMO Groups student internships (Paid ₹1,299 / Unpaid Free) in Fullstack, Prompt Engineering, App Dev, and Digital Marketing, plus ₹899 IT certification courses.';
+
   return (
     <div className="space-y-0">
       <SEO
-        title="Careers at ZIMO Groups | Professional Openings & Internships"
-        description="Explore high-impact career opportunities and student internship tracks across ZIMO Estate and ZIMO Networks in Tamil Nadu."
+        title={careersTitle}
+        description={careersDescription}
         canonicalPath="/careers"
+        schema={[
+          buildWebPageSchema({
+            origin,
+            path: '/careers',
+            name: careersTitle,
+            description: careersDescription,
+          }),
+          buildBreadcrumbSchema(careersPageContent.hero.breadcrumb, origin, '/careers'),
+        ]}
       />
       {/* 1. Page Hero with Single H1 */}
       <PageHero
@@ -364,9 +383,9 @@ export const Careers: React.FC = () => {
               <AlertCircle className="w-5 h-5" />
             </div>
             <div className="space-y-1.5 flex-1">
-              <h4 className="font-bold text-amber-950 text-sm">
+              <h3 className="font-bold text-amber-950 text-sm">
                 Company Hiring Notice: We Only Provide Internships and Courses
-              </h4>
+              </h3>
               <p className="text-xs text-amber-800 leading-relaxed">
                 ZIMO Groups does not currently have any job openings. We strictly provide hands-on <strong>Student Internships (Paid ₹1,299 / Free Unpaid)</strong> in Fullstack, Prompt Engineering, App Development, and Digital Marketing, as well as <strong>Technical Certification Courses (₹899)</strong>.
               </p>
@@ -567,9 +586,8 @@ export const Careers: React.FC = () => {
                   >
                     <span>{item.question}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-gray-400 shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180 text-brand-violet' : ''
-                      }`}
+                      className={`w-4 h-4 text-gray-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-brand-violet' : ''
+                        }`}
                     />
                   </button>
 

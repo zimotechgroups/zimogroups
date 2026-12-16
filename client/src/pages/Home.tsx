@@ -16,14 +16,36 @@ import { Button } from '../components/common/Button';
 import { Logo } from '../components/common/Logo';
 import { SEO } from '../components/common/SEO';
 import { homeContent } from '../config/content';
+import {
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 
 export const Home: React.FC = () => {
+  const origin = resolveSiteOrigin();
+  const homeTitle =
+    'ZIMO Groups | Real Estate in Viluppuram, Panruti & Cuddalore & Software Solutions';
+  const homeDescription =
+    'ZIMO Groups operates ZIMO Estate (verified plots and properties in Viluppuram, Panruti, and Cuddalore, Tamil Nadu) and ZIMO Networks (custom software, web, mobile, AI/ML, IoT, and internships).';
+
   return (
     <div className="space-y-16 sm:space-y-24 pb-16">
       <SEO
-        title="Official Corporate Portal | Real Estate & Enterprise Connectivity"
-        description="ZIMO Groups is a corporate holding enterprise driving specialized operations in real estate brokerage all over Tamil Nadu and enterprise connectivity."
+        title={homeTitle}
+        description={homeDescription}
         canonicalPath="/"
+        schema={[
+          buildOrganizationSchema(origin),
+          buildWebSiteSchema(origin),
+          buildWebPageSchema({
+            origin,
+            path: '/',
+            name: homeTitle,
+            description: homeDescription,
+          }),
+        ]}
       />
       {/* 1. HERO SECTION (Split Layout) */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-violet-surface/70 via-white to-brand-grey-light pt-10 pb-14 sm:pt-20 sm:pb-28 border-b border-brand-grey-border">
@@ -145,7 +167,7 @@ export const Home: React.FC = () => {
                     ))}
                   </div>
                   <p className="text-[11px] text-slate-600 font-medium">
-                    Serving residential, commercial, and land plots all over Tamil Nadu, India.
+                    Serving residential plots, DTCP layouts, commercial properties, and farmland in Viluppuram, Panruti, and Cuddalore, Tamil Nadu.
                   </p>
                 </div>
 
@@ -169,7 +191,7 @@ export const Home: React.FC = () => {
                   </Button>
                 </Link>
                 <Link
-                  to="/properties"
+                  to="/estate/properties"
                   className="text-xs font-medium text-slate-600 hover:text-brand-violet inline-flex items-center gap-1"
                 >
                   <span>Browse Properties</span>

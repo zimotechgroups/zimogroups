@@ -4,6 +4,12 @@ import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Clock, ShieldChec
 import { SITE_CONFIG } from '../config/siteContent';
 import { ALLOWED_ESTATE_LOCATIONS } from '../../../shared/types';
 import { SEO } from '../components/common/SEO';
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 
 export const Contact: React.FC = () => {
   const [fullName, setFullName] = useState('');
@@ -95,12 +101,35 @@ export const Contact: React.FC = () => {
     setFormError(null);
   };
 
+  const origin = resolveSiteOrigin();
+  const contactTitle = 'Contact ZIMO Groups | Panruti Office, Viluppuram & Cuddalore Desk';
+  const contactDescription =
+    'Contact ZIMO Groups at 6/1 Muthaiya Nagar, Thattanchavadi, Panruti, Cuddalore, Tamil Nadu (9:00 AM - 6:00 PM) for ZIMO Estate property enquiries and ZIMO Networks software projects.';
+
   return (
     <div className="py-12 sm:py-16 space-y-12">
       <SEO
-        title="Contact Us | Corporate Secretariat & Division Desks"
-        description="Submit official inquiries to ZIMO Groups corporate headquarters, ZIMO Estate regional brokerage, or ZIMO Networks technical consultation."
+        title={contactTitle}
+        description={contactDescription}
         canonicalPath="/contact"
+        schema={[
+          buildWebPageSchema({
+            origin,
+            path: '/contact',
+            name: contactTitle,
+            description: contactDescription,
+            type: 'ContactPage',
+          }),
+          buildOrganizationSchema(origin),
+          buildBreadcrumbSchema(
+            [
+              { label: 'Home', href: '/' },
+              { label: 'Contact', href: '/contact' },
+            ],
+            origin,
+            '/contact'
+          ),
+        ]}
       />
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -186,10 +215,22 @@ export const Contact: React.FC = () => {
               </p>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {ALLOWED_ESTATE_LOCATIONS.map((loc) => (
-                  <span key={loc} className="text-xs bg-white px-2 py-0.5 rounded font-semibold text-brand-charcoal border border-purple-200">
+                  <Link
+                    key={loc}
+                    to={`/estate/properties?location=${encodeURIComponent(loc)}`}
+                    className="text-xs bg-white px-2.5 py-1 rounded font-semibold text-brand-violet border border-purple-200 hover:bg-brand-violet hover:text-white transition-colors"
+                  >
                     {loc}
-                  </span>
+                  </Link>
                 ))}
+              </div>
+              <div className="pt-2 border-t border-brand-violet-border/50 flex flex-wrap gap-3 text-xs font-semibold text-brand-violet">
+                <Link to="/estate/land-plots" className="hover:underline">
+                  Available Land Plots &rarr;
+                </Link>
+                <Link to="/companies/networks" className="hover:underline">
+                  ZIMO Networks Services &rarr;
+                </Link>
               </div>
             </div>
           </div>

@@ -66,9 +66,9 @@ export const GoogleMapView: React.FC<GoogleMapViewProps> = ({
             <MapPin className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-brand-charcoal-dark">
+            <h2 className="text-sm font-bold text-brand-charcoal-dark">
               Google Maps Location
-            </h4>
+            </h2>
             <p className="text-[11px] text-slate-500">
               {hasVerifiedCoords
                 ? `Verified Geolocation: ${lat?.toFixed(5)}, ${lng?.toFixed(5)}`
@@ -106,9 +106,9 @@ export const GoogleMapView: React.FC<GoogleMapViewProps> = ({
           </div>
 
           <div className="max-w-md mx-auto space-y-2">
-            <h5 className="text-sm font-bold text-slate-800">
+            <h3 className="text-sm font-bold text-slate-800">
               Exact map location will be updated soon.
-            </h5>
+            </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
               In accordance with ZIMO Estate data governance, physical pinpoints are rendered only after on-site administrative GPS confirmation.
             </p>

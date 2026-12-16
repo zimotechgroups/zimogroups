@@ -21,6 +21,11 @@ import { PropertyPhotoGallery } from '../components/estate/PropertyPhotoGallery'
 import { PropertyEnquiryForm } from '../components/estate/PropertyEnquiryForm';
 import { SEO } from '../components/common/SEO';
 import { fetchPropertyById } from '../api/properties';
+import {
+  buildBreadcrumbSchema,
+  buildPropertySchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 
 export const PropertyDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -97,6 +102,12 @@ export const PropertyDetail: React.FC = () => {
   if (!property || errorMessage) {
     return (
       <div className="py-16 max-w-4xl mx-auto px-4 space-y-6">
+        <SEO
+          title="Property Listing Unavailable | ZIMO Estate"
+          description="The requested property listing was not found or is currently unpublished."
+          canonicalPath={id ? `/estate/properties/${id}` : '/estate/properties'}
+          noIndex={true}
+        />
         <div className="pt-4">
           <Link
             to="/estate/properties"
@@ -146,26 +157,35 @@ export const PropertyDetail: React.FC = () => {
         }).format(property.price)
       : null;
 
+  const origin = resolveSiteOrigin();
+  const breadcrumbItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Our Companies', href: '/companies' },
+    { label: 'ZIMO Estate', href: '/companies/estate' },
+    { label: 'Property Listings', href: '/estate/properties' },
+    { label: property.id.replace(/^DEMO-/, ''), href: `/estate/properties/${property.id}` },
+  ];
+
   return (
     <div className="space-y-0">
       <SEO
-        title={`${property.title} | ZIMO Estate`}
+        title={`${property.title} in ${property.location}, TN | ZIMO Estate`}
         description={`${property.title} in ${property.location}, Tamil Nadu. Verified ${property.category} parcel available for ${property.transactionType}.`}
         canonicalPath={`/estate/properties/${property.id}`}
+        ogType="article"
         ogImage={property.mainImage || property.images?.[0]?.url}
+        ogImageAlt={`${property.title} in ${property.location}, Tamil Nadu`}
+        schema={[
+          buildPropertySchema(property, origin),
+          buildBreadcrumbSchema(breadcrumbItems, origin, `/estate/properties/${property.id}`),
+        ]}
       />
       {/* Reusable PageHero with Single H1 and Breadcrumbs */}
       <PageHero
         badge={`Verified Listing • ${property.location}, TN`}
         title={property.title}
         subtitle={`${property.category} parcel available for ${property.transactionType} in ${property.location}, Tamil Nadu.`}
-        breadcrumb={[
-          { label: 'Home', href: '/' },
-          { label: 'Our Companies', href: '/companies' },
-          { label: 'ZIMO Estate', href: '/companies/estate' },
-          { label: 'Property Listings', href: '/estate/properties' },
-          { label: property.id.replace(/^DEMO-/, ''), href: `/estate/properties/${property.id}` },
-        ]}
+        breadcrumb={breadcrumbItems}
         actions={
           <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
             <Button

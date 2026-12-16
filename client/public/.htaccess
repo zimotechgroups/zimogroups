@@ -6,9 +6,10 @@
   RewriteEngine On
   RewriteBase /
 
-  # 1. Enforce HTTPS
-  RewriteCond %{HTTPS} off
-  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # 1. Enforce HTTPS and canonical www.zimogroups.com in a single hop
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^zimogroups\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.zimogroups.com/$1 [L,R=301]
 
   # 2. Never rewrite /api requests (Forward to backend if reverse-proxied or return 404)
   RewriteRule ^api/ - [L]

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { resolveSiteOrigin } from '../../utils/seoSchemas';
 
 export interface SEOProps {
   title?: string;
@@ -6,24 +7,18 @@ export interface SEOProps {
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  ogImageAlt?: string;
   noIndex?: boolean;
+  schema?: Record<string, any> | Array<Record<string, any>>;
 }
 
-const DEFAULT_TITLE = 'ZIMO Groups | Official Corporate Portal';
+const DEFAULT_TITLE = 'ZIMO Groups | Real Estate & Software Solutions in Tamil Nadu';
 const DEFAULT_DESCRIPTION =
-  'ZIMO Groups is a corporate holding enterprise driving specialized operations in real estate brokerage all over Tamil Nadu and enterprise connectivity.';
+  'ZIMO Groups operates ZIMO Estate (verified plots and properties in Viluppuram, Panruti, and Cuddalore, Tamil Nadu) and ZIMO Networks (custom software, web & mobile apps, AI/ML, IoT, and student internships).';
 const DEFAULT_IMAGE = '/images/zimo-logo.png';
 
 /**
- * Reusable SEO & Metadata Management Component
- * 
- * Enforces:
- * - Dynamic page title with consistent brand postfix
- * - Unique meta descriptions per page
- * - Canonical URLs driven by VITE_SITE_URL or browser origin
- * - Open Graph & Twitter card metadata
- * - Strict 'noindex, nofollow' directives for private/admin/candidate portals
- * - Anti-fabrication compliance: NO false or unverified structured schema
+ * Reusable SEO, Metadata & Verified JSON-LD Schema Management Component
  */
 export const SEO: React.FC<SEOProps> = ({
   title,
@@ -31,14 +26,16 @@ export const SEO: React.FC<SEOProps> = ({
   canonicalPath,
   ogType = 'website',
   ogImage = DEFAULT_IMAGE,
+  ogImageAlt = 'ZIMO Groups Official Emblem',
   noIndex = false,
+  schema,
 }) => {
-  useEffect(() => {
-    // 1. Determine Site Base URL
-    const envSiteUrl = import.meta.env.VITE_SITE_URL as string | undefined;
-    const baseSiteUrl = (envSiteUrl || (typeof window !== 'undefined' ? window.location.origin : 'https://zimogroups.com')).replace(/\/+$/, '');
+  const schemaKey = schema ? JSON.stringify(schema) : '';
 
-    // 2. Format Title
+  useEffect(() => {
+    const baseSiteUrl = resolveSiteOrigin();
+
+    // Format Title cleanly without double-suffixing
     const formattedTitle = title
       ? title.includes('ZIMO')
         ? title
@@ -46,9 +43,14 @@ export const SEO: React.FC<SEOProps> = ({
       : DEFAULT_TITLE;
     document.title = formattedTitle;
 
-    // Helper: update or create <meta> tag
-    const setMeta = (nameOrProperty: string, content: string, attributeType: 'name' | 'property' = 'name') => {
-      let element = document.querySelector(`meta[${attributeType}="${nameOrProperty}"]`) as HTMLMetaElement | null;
+    const setMeta = (
+      nameOrProperty: string,
+      content: string,
+      attributeType: 'name' | 'property' = 'name'
+    ) => {
+      let element = document.querySelector(
+        `meta[${attributeType}="${nameOrProperty}"]`
+      ) as HTMLMetaElement | null;
       if (!element) {
         element = document.createElement('meta');
         element.setAttribute(attributeType, nameOrProperty);
@@ -57,7 +59,6 @@ export const SEO: React.FC<SEOProps> = ({
       element.setAttribute('content', content);
     };
 
-    // Helper: update or create <link> tag
     const setLink = (rel: string, href: string) => {
       let element = document.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement | null;
       if (!element) {
@@ -68,44 +69,64 @@ export const SEO: React.FC<SEOProps> = ({
       element.setAttribute('href', href);
     };
 
-    // 3. Set Primary Description
+    // Description & Robots
     setMeta('description', description);
+    setMeta('robots', noIndex ? 'noindex, nofollow' : 'index, follow');
 
-    // 4. Set Robots / Indexation
-    if (noIndex) {
-      setMeta('robots', 'noindex, nofollow');
-    } else {
-      setMeta('robots', 'index, follow');
-    }
-
-    // 5. Canonical URL
-    const pathname = canonicalPath || (typeof window !== 'undefined' ? window.location.pathname : '/');
-    const cleanPath = pathname.startsWith('/') ? pathname : `/${pathname}`;
-    const canonicalUrl = `${baseSiteUrl}${cleanPath}`;
+    // Canonical URL (strip trailing slashes except root)
+    const rawPathname =
+      canonicalPath || (typeof window !== 'undefined' ? window.location.pathname : '/');
+    const normalizedPath =
+      rawPathname === '/'
+        ? '/'
+        : `/${rawPathname.replace(/^\/+/, '').replace(/\/+$/, '')}`;
+    const canonicalUrl = `${baseSiteUrl}${normalizedPath}`;
     setLink('canonical', canonicalUrl);
 
-    // 6. Open Graph Metadata
-    const fullImageUrl = ogImage.startsWith('http') ? ogImage : `${baseSiteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+    // Open Graph & Twitter Metadata
+    const fullImageUrl = ogImage.startsWith('http')
+      ? ogImage
+      : `${baseSiteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+    setMeta('og:locale', 'en_IN', 'property');
+    setMeta('og:site_name', 'ZIMO Groups', 'property');
+    setMeta('og:type', ogType, 'property');
     setMeta('og:title', formattedTitle, 'property');
     setMeta('og:description', description, 'property');
     setMeta('og:url', canonicalUrl, 'property');
-    setMeta('og:type', ogType, 'property');
-    setMeta('og:site_name', 'ZIMO Groups', 'property');
     setMeta('og:image', fullImageUrl, 'property');
+    setMeta('og:image:alt', ogImageAlt, 'property');
 
-    // 7. Twitter Card Metadata
     setMeta('twitter:card', 'summary_large_image');
     setMeta('twitter:title', formattedTitle);
     setMeta('twitter:description', description);
     setMeta('twitter:image', fullImageUrl);
+    setMeta('twitter:image:alt', ogImageAlt);
 
-    // Cleanup: Reset robots to default when navigating away from a noindex page
+    // Verified JSON-LD structured data injection (replaced cleanly on navigation)
+    document
+      .querySelectorAll('script[type="application/ld+json"][data-zimo-seo="true"]')
+      .forEach((node) => node.remove());
+
+    if (!noIndex && schemaKey) {
+      const schemaList = Array.isArray(schema) ? schema : [schema];
+      schemaList.filter(Boolean).forEach((entry) => {
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.setAttribute('data-zimo-seo', 'true');
+        script.textContent = JSON.stringify(entry);
+        document.head.appendChild(script);
+      });
+    }
+
     return () => {
       if (noIndex) {
         setMeta('robots', 'index, follow');
       }
+      document
+        .querySelectorAll('script[type="application/ld+json"][data-zimo-seo="true"]')
+        .forEach((node) => node.remove());
     };
-  }, [title, description, canonicalPath, ogType, ogImage, noIndex]);
+  }, [title, description, canonicalPath, ogType, ogImage, ogImageAlt, noIndex, schemaKey]);
 
   return null;
 };

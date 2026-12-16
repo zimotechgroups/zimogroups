@@ -21,6 +21,11 @@ import { Button } from '../components/common/Button';
 import { ResponsiveImage } from '../components/common/ResponsiveImage';
 import { LoadingState } from '../components/common/LoadingState';
 import { SEO } from '../components/common/SEO';
+import {
+  buildBreadcrumbSchema,
+  buildLandPlotSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 import { GoogleMapView } from '../components/common/GoogleMapView';
 
 export const LandPlotDetail: React.FC = () => {
@@ -128,6 +133,12 @@ export const LandPlotDetail: React.FC = () => {
   if (error || !plot) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center py-16 px-4">
+        <SEO
+          title="Plot Unavailable or Sold | ZIMO Estate"
+          description="The requested residential plot is sold or unavailable."
+          canonicalPath={id ? `/estate/land-plots/${id}` : '/estate/land-plots'}
+          noIndex={true}
+        />
         <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-4 shadow-subtle">
           <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-600 mx-auto flex items-center justify-center">
             <AlertCircle className="w-6 h-6" />
@@ -178,12 +189,28 @@ export const LandPlotDetail: React.FC = () => {
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coordsString)}`
     : null;
 
+  const origin = resolveSiteOrigin();
+  const breadcrumbItems = [
+    { label: 'Home', href: '/' },
+    { label: 'ZIMO Estate', href: '/companies/estate' },
+    { label: 'Available Land Plots', href: '/estate/land-plots' },
+    { label: `Plot #${plot.plotNumber}`, href: `/estate/land-plots/${plot.id}` },
+  ];
+  const primaryImage = allImages[0] || plot.propertyImages[0] || plot.layoutMap;
+
   return (
     <div className="space-y-0">
       <SEO
-        title={`${plot.layoutName} Plot #${plot.plotNumber} | ZIMO Estate`}
+        title={`${plot.layoutName} Plot #${plot.plotNumber} in ${plot.district} | ZIMO Estate`}
         description={`Residential Plot #${plot.plotNumber} in ${plot.layoutName}, ${plot.village || plot.taluk}, ${plot.district}, Tamil Nadu. Verified unsold plot with ${plot.totalAreaSqFt} sq.ft.`}
         canonicalPath={`/estate/land-plots/${plot.id}`}
+        ogType="article"
+        ogImage={primaryImage}
+        ogImageAlt={`${plot.layoutName} Plot #${plot.plotNumber} layout preview`}
+        schema={[
+          buildLandPlotSchema(plot, origin),
+          buildBreadcrumbSchema(breadcrumbItems, origin, `/estate/land-plots/${plot.id}`),
+        ]}
       />
 
       {/* Hero Header */}
@@ -191,12 +218,7 @@ export const LandPlotDetail: React.FC = () => {
         badge={`${plot.layoutName} • Plot #${plot.plotNumber}`}
         title={`${plot.layoutName} – Plot #${plot.plotNumber}`}
         subtitle={`Verified available residential plot in ${plot.village || plot.taluk}, ${plot.district}, Tamil Nadu.`}
-        breadcrumb={[
-          { label: 'Home', href: '/' },
-          { label: 'ZIMO Estate', href: '/companies/estate' },
-          { label: 'Available Land Plots', href: '/estate/land-plots' },
-          { label: `Plot #${plot.plotNumber}` },
-        ]}
+        breadcrumb={breadcrumbItems}
       />
 
       {/* Main Details Grid */}
@@ -239,7 +261,15 @@ export const LandPlotDetail: React.FC = () => {
                         activeImageIndex === idx ? 'border-brand-violet ring-2 ring-brand-violet/20' : 'border-slate-200 opacity-70'
                       }`}
                     >
-                      <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                      <img
+                        src={img}
+                        alt={`${plot.layoutName} Plot #${plot.plotNumber} thumbnail ${idx + 1}`}
+                        width={80}
+                        height={64}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
                       {img === plot.layoutMap && (
                         <span className="absolute bottom-0 inset-x-0 bg-brand-charcoal-dark/90 text-white text-[9px] text-center font-bold py-0.5">
                           Layout Map
@@ -420,7 +450,11 @@ export const LandPlotDetail: React.FC = () => {
                 <div className="rounded-xl border border-slate-200 overflow-hidden bg-slate-50 p-2">
                   <img
                     src={plot.layoutMap}
-                    alt={`${plot.layoutName} layout map`}
+                    alt={`${plot.layoutName} approved layout map`}
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full max-h-[500px] object-contain rounded-lg"
                   />
                 </div>
@@ -442,7 +476,7 @@ export const LandPlotDetail: React.FC = () => {
           {/* Right Column: Pricing & Enquiry Form (1 col) */}
           <div className="space-y-6">
             {/* Price Box */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-subtle space-y-4 sticky top-20">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-subtle space-y-4 sticky top-24">
               <div>
                 <span className="text-[11px] uppercase font-bold tracking-wider text-slate-500">
                   Offered Price

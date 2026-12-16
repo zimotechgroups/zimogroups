@@ -89,7 +89,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  to="/land-plots"
+                  to="/estate/land-plots"
                   className="hover:text-white transition-colors text-xs text-slate-400"
                 >
                   <span>Available Land Plots</span>
@@ -107,11 +107,11 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/companies/estate" className="hover:text-white transition-colors block">
                   <span className="font-medium text-slate-200">ZIMO Estate</span>
-                  <span className="block text-xs text-slate-400">All Over Tamil Nadu</span>
+                  <span className="block text-xs text-slate-400">Viluppuram, Panruti &amp; Cuddalore (TN)</span>
                 </Link>
               </li>
               <li>
-                <Link to="/properties" className="hover:text-white transition-colors text-xs text-purple-300 pl-2 border-l border-slate-700 block mt-1">
+                <Link to="/estate/properties" className="hover:text-white transition-colors text-xs text-purple-300 pl-2 border-l border-slate-700 block mt-1">
                   View Properties →
                 </Link>
               </li>

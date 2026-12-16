@@ -58,19 +58,19 @@ async function runLaunchPrepAudit() {
     assert(content.includes('Disallow: /api/'), 'robots.txt disallows /api/', 'SEO');
     assert(content.includes('Disallow: /careers/jobs/*/apply'), 'robots.txt disallows job apply forms', 'SEO');
     assert(content.includes('Disallow: /careers/internships/*/apply'), 'robots.txt disallows internship apply forms', 'SEO');
-    assert(content.includes('Sitemap: https://zimogroups.com/sitemap.xml'), 'robots.txt references sitemap.xml location', 'SEO');
+    assert(content.includes('Sitemap: https://www.zimogroups.com/sitemap.xml'), 'robots.txt references sitemap.xml location', 'SEO');
   }, 'robots.txt specification');
 
   test(() => {
     const sitemapPath = path.join(ROOT_DIR, 'client/public/sitemap.xml');
     assert(fs.existsSync(sitemapPath), 'sitemap.xml exists in client/public', 'SEO');
     const content = fs.readFileSync(sitemapPath, 'utf8');
-    assert(content.includes('<loc>https://zimogroups.com/</loc>'), 'sitemap includes root URL', 'SEO');
-    assert(content.includes('<loc>https://zimogroups.com/about</loc>'), 'sitemap includes /about', 'SEO');
-    assert(content.includes('<loc>https://zimogroups.com/estate/properties</loc>'), 'sitemap includes /estate/properties', 'SEO');
-    assert(content.includes('<loc>https://zimogroups.com/careers</loc>'), 'sitemap includes /careers', 'SEO');
-    assert(content.includes('<loc>https://zimogroups.com/contact</loc>'), 'sitemap includes /contact', 'SEO');
-    assert(content.includes('<loc>https://zimogroups.com/privacy</loc>'), 'sitemap includes /privacy', 'SEO');
+    assert(content.includes('<loc>https://www.zimogroups.com/</loc>'), 'sitemap includes root URL', 'SEO');
+    assert(content.includes('<loc>https://www.zimogroups.com/about</loc>'), 'sitemap includes /about', 'SEO');
+    assert(content.includes('<loc>https://www.zimogroups.com/estate/properties</loc>'), 'sitemap includes /estate/properties', 'SEO');
+    assert(content.includes('<loc>https://www.zimogroups.com/careers</loc>'), 'sitemap includes /careers', 'SEO');
+    assert(content.includes('<loc>https://www.zimogroups.com/contact</loc>'), 'sitemap includes /contact', 'SEO');
+    assert(content.includes('<loc>https://www.zimogroups.com/privacy</loc>'), 'sitemap includes /privacy', 'SEO');
     // Ensure no private or candidate application routes in sitemap
     assert(!content.includes('/admin'), 'sitemap strictly excludes /admin URLs', 'SEO');
     assert(!content.includes('/hr'), 'sitemap strictly excludes /hr URLs', 'SEO');
@@ -182,7 +182,7 @@ async function runLaunchPrepAudit() {
       'Production'
     );
     assert(
-      serverCode.includes("app.use(express.static(CLIENT_DIST))"),
+      serverCode.includes('express.static(CLIENT_DIST'),
       'Express serves static assets from client/dist',
       'Production'
     );

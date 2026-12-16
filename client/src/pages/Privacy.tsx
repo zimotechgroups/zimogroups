@@ -3,6 +3,11 @@ import { PageHero } from '../components/common/PageHero';
 import { Section } from '../components/common/Section';
 import { SEO } from '../components/common/SEO';
 import {
+  buildBreadcrumbSchema,
+  buildWebPageSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
+import {
   COMPANY_POLICIES,
   COMPANY_POLICY_METADATA,
   type CompanyPolicy,
@@ -76,17 +81,36 @@ export const Privacy: React.FC = () => {
     setExpandedPolicyIds(new Set());
   };
 
+  const origin = resolveSiteOrigin();
+  const privacyTitle = 'Company Policy Document & Privacy Notice | Zimo Pvt. Ltd. (ZIMO Groups)';
+  const privacyDescription =
+    'Official Zimo Pvt. Ltd. corporate policies, data protection standards, and visitor privacy notice governing ZIMO Estate and ZIMO Networks services.';
+  const breadcrumbItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Privacy & Policies', href: '/privacy' },
+  ];
+
   return (
     <div className="bg-slate-50 min-h-screen">
       <SEO
-        title="Company Policy Document & Privacy Notice | Zimo Pvt. Ltd."
-        description="Official company policies of Zimo Pvt. Ltd. (Version 1.0) covering 45 standard operating procedures, communication guidelines, IT security, and data protection standards."
+        title={privacyTitle}
+        description={privacyDescription}
         canonicalPath="/privacy"
+        schema={[
+          buildWebPageSchema({
+            origin,
+            path: '/privacy',
+            name: privacyTitle,
+            description: privacyDescription,
+          }),
+          buildBreadcrumbSchema(breadcrumbItems, origin, '/privacy'),
+        ]}
       />
       <PageHero
         title="Company Policies & Privacy Notice"
         subtitle="Zimo Pvt. Ltd. Official Policy Document (Version 1.0) & Corporate Data Protection Notice."
         badge="Governance, Compliance & Privacy"
+        breadcrumb={breadcrumbItems}
       />
 
       <Section className="py-8 md:py-12">
@@ -96,11 +120,10 @@ export const Privacy: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('company-policies')}
-              className={`flex-1 py-3 px-4 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
-                activeTab === 'company-policies'
-                  ? 'bg-brand-violet text-white shadow-subtle'
-                  : 'text-slate-600 hover:text-brand-violet hover:bg-slate-50'
-              }`}
+              className={`flex-1 py-3 px-4 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 ${activeTab === 'company-policies'
+                ? 'bg-brand-violet text-white shadow-subtle'
+                : 'text-slate-600 hover:text-brand-violet hover:bg-slate-50'
+                }`}
             >
               <FileText className="w-4 h-4" aria-hidden="true" />
               <span>Company Policy Document (45 Policies)</span>
@@ -108,11 +131,10 @@ export const Privacy: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('website-privacy')}
-              className={`flex-1 py-3 px-4 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
-                activeTab === 'website-privacy'
-                  ? 'bg-brand-violet text-white shadow-subtle'
-                  : 'text-slate-600 hover:text-brand-violet hover:bg-slate-50'
-              }`}
+              className={`flex-1 py-3 px-4 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 ${activeTab === 'website-privacy'
+                ? 'bg-brand-violet text-white shadow-subtle'
+                : 'text-slate-600 hover:text-brand-violet hover:bg-slate-50'
+                }`}
             >
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
               <span>Website Privacy Notice & Data Protection</span>
@@ -211,11 +233,10 @@ export const Privacy: React.FC = () => {
                         key={cat}
                         type="button"
                         onClick={() => setSelectedCategory(cat)}
-                        className={`text-xs px-3 py-2 md:py-1 min-h-[36px] md:min-h-0 rounded-full font-medium transition-colors ${
-                          isSelected
-                            ? 'bg-brand-violet text-white'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                        }`}
+                        className={`text-xs px-3 py-2 md:py-1 min-h-[36px] md:min-h-0 rounded-full font-medium transition-colors ${isSelected
+                          ? 'bg-brand-violet text-white'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          }`}
                       >
                         {cat} ({count})
                       </button>

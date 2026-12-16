@@ -25,6 +25,12 @@ import {
   type PropertyQueryParams,
   type PaginatedPropertiesResponse,
 } from '../api/properties';
+import {
+  buildBreadcrumbSchema,
+  buildEstateBusinessSchema,
+  buildWebPageSchema,
+  resolveSiteOrigin,
+} from '../utils/seoSchemas';
 
 export const Properties: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -198,24 +204,42 @@ export const Properties: React.FC = () => {
   const page = response?.page || 1;
   const totalPages = response?.totalPages || 1;
 
+  const origin = resolveSiteOrigin();
+  const propertiesTitle =
+    'Verified Properties for Sale, Rent & Lease in Viluppuram, Panruti & Cuddalore | ZIMO Estate';
+  const propertiesDescription =
+    'Search legally surveyed residential plots, commercial land, agricultural farms, and industrial parcels in Viluppuram, Panruti, and Cuddalore, Tamil Nadu with ZIMO Estate.';
+  const breadcrumbItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Our Companies', href: '/companies' },
+    { label: 'ZIMO Estate', href: '/companies/estate' },
+    { label: 'Property Listings', href: '/estate/properties' },
+  ];
+
   return (
     <div className="space-y-0">
       <SEO
-        title="Properties & Land Registry | ZIMO Estate"
-        description="Browse verified commercial land, agricultural tracts, residential plots, and industrial properties all over Tamil Nadu."
+        title={propertiesTitle}
+        description={propertiesDescription}
         canonicalPath="/estate/properties"
+        schema={[
+          buildWebPageSchema({
+            origin,
+            path: '/estate/properties',
+            name: propertiesTitle,
+            description: propertiesDescription,
+            type: 'CollectionPage',
+          }),
+          buildEstateBusinessSchema(origin),
+          buildBreadcrumbSchema(breadcrumbItems, origin, '/estate/properties'),
+        ]}
       />
       {/* 1. Page Hero with single H1 */}
       <PageHero
         badge="ZIMO Estate Catalog"
         title="Verified Property Listings"
-        subtitle="Explore legally surveyed residential, commercial, agricultural, and industrial land parcels all over Tamil Nadu."
-        breadcrumb={[
-          { label: 'Home', href: '/' },
-          { label: 'Our Companies', href: '/companies' },
-          { label: 'ZIMO Estate', href: '/companies/estate' },
-          { label: 'Property Listings', href: '/estate/properties' },
-        ]}
+        subtitle="Explore legally surveyed residential, commercial, agricultural, and industrial land parcels in Viluppuram, Panruti, and Cuddalore, Tamil Nadu."
+        breadcrumb={breadcrumbItems}
       />
 
       {/* 2. Strict Boundary Notice Bar */}
@@ -426,7 +450,11 @@ export const Properties: React.FC = () => {
               <div className="aspect-video rounded-xl overflow-hidden bg-slate-100">
                 <img
                   src={selectedProperty.mainImage}
-                  alt={selectedProperty.title}
+                  alt={`${selectedProperty.title} in ${selectedProperty.location}, Tamil Nadu`}
+                  width={800}
+                  height={450}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>

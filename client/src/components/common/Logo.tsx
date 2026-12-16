@@ -38,9 +38,13 @@ export const Logo: React.FC<LogoProps> = ({
         <img
           src="/images/zimo-logo.png"
           alt="ZIMO Groups"
+          width={643}
+          height={568}
           className={`${sizeMap[size]} object-contain shrink-0`}
           onError={() => setLoadError(true)}
           loading="eager"
+          decoding="async"
+          fetchPriority={size === 'md' || size === 'lg' ? 'high' : 'auto'}
         />
       ) : (
         /* Accessible fallback placeholder if image cannot be loaded */

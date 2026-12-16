@@ -1,5 +1,5 @@
 # Robots.txt for ZIMO Groups Corporate Portal
-# https://zimogroups.com
+# https://www.zimogroups.com
 
 User-agent: *
 
@@ -30,6 +30,15 @@ Disallow: /api/*
 Disallow: /careers/jobs/*/apply
 Disallow: /careers/internships/*/apply
 
-# XML Sitemap Location
-Sitemap: https://zimogroups.com/sitemap.xml
+# Prevent crawling parameterized filter/pagination combinations
+Disallow: /*?search=
+Disallow: /*?minPrice=
+Disallow: /*?maxPrice=
+Disallow: /*?minArea=
+Disallow: /*?maxArea=
+Disallow: /*?sortBy=
+Disallow: /*?sortOrder=
+Disallow: /*?page=
 
+# XML Sitemap Location
+Sitemap: https://www.zimogroups.com/sitemap.xml

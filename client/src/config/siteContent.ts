@@ -48,19 +48,19 @@ export const SITE_CONFIG = {
       label: 'Our Companies', 
       href: '/companies',
       children: [
-        { label: 'ZIMO Estate', href: '/estate', note: 'Serving All Over Tamil Nadu' },
-        { label: 'ZIMO Networks', href: '/networks', note: 'Software, Web & IoT Solutions' }
+        { label: 'ZIMO Estate', href: '/companies/estate', note: 'Viluppuram, Panruti & Cuddalore' },
+        { label: 'ZIMO Networks', href: '/companies/networks', note: 'Software, Web & IoT Solutions' }
       ]
     },
-    { label: 'Properties', href: '/properties' },
-    { label: 'Careers', href: '/careers', badge: 'Hiring' },
+    { label: 'Properties', href: '/estate/properties' },
+    { label: 'Careers', href: '/careers', badge: 'Internships' },
   ],
 
   companies: {
     estate: {
       name: 'ZIMO Estate',
-      shortDescription: 'Premier real estate and property consultancy serving all over Tamil Nadu.',
-      exclusiveServiceAreas: ['All Over Tamil Nadu'],
+      shortDescription: 'Verified real estate brokerage and land advisory serving Viluppuram, Panruti, and Cuddalore in Tamil Nadu.',
+      exclusiveServiceAreas: ['Viluppuram', 'Panruti', 'Cuddalore'],
       state: 'Tamil Nadu',
       country: 'India',
       overview: 'Official scope of confirmed ZIMO Estate brokerage, title due diligence, DTCP/Patta advisory, and land transactions across Tamil Nadu.',
