@@ -124,7 +124,7 @@ export const homeContent = {
       cityState: 'Tamil Nadu, India',
       phone: '+91 82486 23651',
       email: 'zimogroups@gmail.com',
-      businessHours: '9:30 AM to 7:00 PM',
+      businessHours: '9:00 AM - 6:00 PM',
     },
     navLinks: [
       { label: 'Home', href: '/' },

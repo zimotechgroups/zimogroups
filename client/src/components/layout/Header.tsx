@@ -95,12 +95,12 @@ export const Header: React.FC = () => {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden lg:flex items-center space-x-1 xl:space-x-2">
+        <div className="hidden lg:flex items-center space-x-0.5 xl:space-x-2">
           {homeContent.header.navLinks.map((item) => (
             <Link
               key={item.href}
               to={item.href}
-              className={`px-3.5 py-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
+              className={`px-2.5 xl:px-3.5 py-2 rounded-md text-xs xl:text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
                 isActive(item.href)
                   ? 'text-white bg-white/10 font-semibold'
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -112,17 +112,17 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Desktop Header CTA */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setIsResumeModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-purple-400/40 text-purple-200 hover:text-white hover:bg-white/10 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+            className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg border border-purple-400/40 text-purple-200 hover:text-white hover:bg-white/10 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Upload Resume</span>
           </button>
-          <Link to="/contact">
-            <Button variant="primary" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
+          <Link to="/contact" className="shrink-0">
+            <Button variant="primary" size="sm" className="whitespace-nowrap" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
               {homeContent.header.ctaButton}
             </Button>
           </Link>
@@ -159,7 +159,7 @@ export const Header: React.FC = () => {
           onKeyDown={handleDrawerKeyDown}
           className="fixed inset-0 top-[80px] z-40 bg-black/70 backdrop-blur-sm lg:hidden animate-in fade-in duration-150"
         >
-          <div className="bg-brand-charcoal-dark border-b border-slate-800 p-6 space-y-5 shadow-2xl max-h-[calc(100vh-80px)] overflow-y-auto">
+          <div className="bg-brand-charcoal-dark border-b border-slate-800 p-4 sm:p-6 space-y-5 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
             <div className="flex flex-col space-y-1.5" role="menu">
               {homeContent.header.navLinks.map((item) => (
                 <Link

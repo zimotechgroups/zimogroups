@@ -183,14 +183,14 @@ export const Privacy: React.FC = () => {
                     <button
                       type="button"
                       onClick={expandAll}
-                      className="text-xs font-medium text-slate-600 hover:text-brand-violet px-3 py-1.5 rounded border border-slate-200 hover:bg-slate-50 transition-colors"
+                      className="text-xs font-medium text-slate-600 hover:text-brand-violet px-3.5 py-2 md:py-1.5 min-h-[36px] md:min-h-0 rounded border border-slate-200 hover:bg-slate-50 transition-colors"
                     >
                       Expand All
                     </button>
                     <button
                       type="button"
                       onClick={collapseAll}
-                      className="text-xs font-medium text-slate-600 hover:text-brand-violet px-3 py-1.5 rounded border border-slate-200 hover:bg-slate-50 transition-colors"
+                      className="text-xs font-medium text-slate-600 hover:text-brand-violet px-3.5 py-2 md:py-1.5 min-h-[36px] md:min-h-0 rounded border border-slate-200 hover:bg-slate-50 transition-colors"
                     >
                       Collapse All
                     </button>
@@ -211,7 +211,7 @@ export const Privacy: React.FC = () => {
                         key={cat}
                         type="button"
                         onClick={() => setSelectedCategory(cat)}
-                        className={`text-xs px-2.5 py-1 rounded-full font-medium transition-colors ${
+                        className={`text-xs px-3 py-2 md:py-1 min-h-[36px] md:min-h-0 rounded-full font-medium transition-colors ${
                           isSelected
                             ? 'bg-brand-violet text-white'
                             : 'bg-slate-100 text-slate-600 hover:bg-slate-200'

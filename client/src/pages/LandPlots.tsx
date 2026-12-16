@@ -203,14 +203,14 @@ export const LandPlots: React.FC = () => {
       />
 
       {/* Layout Tabs Section */}
-      <div className="bg-white border-b border-slate-200 sticky top-16 z-20 shadow-xs">
+      <div className="bg-white border-b border-slate-200 sticky top-20 z-20 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4 overflow-x-auto py-2.5">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 py-2.5">
+            <div className="flex items-center gap-2 overflow-x-auto flex-1 min-w-0 py-0.5">
               <button
                 type="button"
                 onClick={() => handleLayoutTabChange('All')}
-                className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                className={`px-3.5 sm:px-4 py-2 min-h-[38px] text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                   activeLayout === 'All'
                     ? 'bg-brand-violet text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -223,7 +223,7 @@ export const LandPlots: React.FC = () => {
                   key={name}
                   type="button"
                   onClick={() => handleLayoutTabChange(name)}
-                  className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap flex items-center gap-1.5 ${
+                  className={`px-3.5 sm:px-4 py-2 min-h-[38px] text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                     activeLayout === name
                       ? 'bg-brand-violet text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -240,7 +240,7 @@ export const LandPlots: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowFilters(!showFilters)}
-              className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50"
+              className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] text-xs font-semibold rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 shrink-0"
             >
               <Filter className="w-3.5 h-3.5" />
               <span>Filters</span>

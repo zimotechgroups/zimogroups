@@ -169,7 +169,7 @@ export const PropertyFilters: React.FC<PropertyFiltersProps> = ({
           <button
             type="button"
             onClick={() => setShowAdvanced(!showAdvanced)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-violet hover:text-brand-violet-hover p-1.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-violet"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-violet hover:text-brand-violet-hover px-2.5 py-2 sm:py-1.5 min-h-[36px] sm:min-h-0 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-violet"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{showAdvanced ? 'Hide Price & Area Ranges' : 'Filter by Price & Land Area'}</span>

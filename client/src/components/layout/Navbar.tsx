@@ -210,8 +210,8 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer / Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 top-[112px] z-40 bg-black/40 backdrop-blur-sm lg:hidden animate-in fade-in duration-200">
-          <div className="bg-white border-b border-slate-200 p-5 space-y-4 shadow-xl max-h-[calc(100vh-112px)] overflow-y-auto">
+        <div className="fixed inset-0 top-20 z-40 bg-black/40 backdrop-blur-sm lg:hidden animate-in fade-in duration-200">
+          <div className="bg-white border-b border-slate-200 p-4 sm:p-5 space-y-4 shadow-xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
             <div className="flex flex-col space-y-1">
               <Link
                 to="/"

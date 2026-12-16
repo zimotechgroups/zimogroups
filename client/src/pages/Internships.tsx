@@ -434,7 +434,7 @@ export const Internships: React.FC = () => {
 
       {/* 4. Direct Registration CTA */}
       <Section spacing="md">
-        <div className="bg-primary text-white rounded-3xl p-8 sm:p-12 shadow-sm relative overflow-hidden">
+        <div className="bg-primary text-white rounded-3xl p-5 sm:p-10 lg:p-12 shadow-sm relative overflow-hidden">
           <div className="max-w-2xl space-y-4 relative z-10">
             <span className="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-primary-700 text-primary-200 border border-primary-600 inline-block">
               Talent Enrollment Gateway

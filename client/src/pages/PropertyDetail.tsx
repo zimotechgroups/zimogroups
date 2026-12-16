@@ -167,11 +167,12 @@ export const PropertyDetail: React.FC = () => {
           { label: property.id.replace(/^DEMO-/, ''), href: `/estate/properties/${property.id}` },
         ]}
         actions={
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
             <Button
               variant="primary"
               size="md"
               onClick={handleScrollToEnquiry}
+              className="w-full sm:w-auto"
             >
               Enquire About This Property
             </Button>
@@ -180,7 +181,7 @@ export const PropertyDetail: React.FC = () => {
               size="md"
               onClick={handleShare}
               leftIcon={copiedShare ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" />}
-              className="bg-white text-brand-charcoal-dark hover:bg-gray-100 border border-gray-300 shadow-xs"
+              className="w-full sm:w-auto bg-white text-brand-charcoal-dark hover:bg-gray-100 border border-gray-300 shadow-xs"
             >
               {copiedShare ? 'Link Copied!' : 'Share'}
             </Button>

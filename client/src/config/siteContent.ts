@@ -35,7 +35,7 @@ export const SITE_CONFIG = {
       country: 'India',
       postalCode: '607106',
     },
-    businessHours: '9:30 AM to 7:00 PM',
+    businessHours: '9:00 AM - 6:00 PM',
     estateOperatingDistricts: [
       { name: 'All Over Tamil Nadu', state: 'Tamil Nadu', country: 'India' },
     ],

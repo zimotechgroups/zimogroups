@@ -334,22 +334,23 @@ export const EstateAdminDashboard: React.FC = () => {
       {/* Top Banner Navigation */}
       <div className="bg-primary text-white border-b border-primary-700 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-3">
-              <span className="font-heading font-bold text-lg tracking-tight">ZIMO Estate Admin</span>
-              <span className="bg-primary-700 text-xs px-2.5 py-0.5 rounded-full font-mono text-primary-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 min-h-16 py-2.5">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+              <span className="font-heading font-bold text-base sm:text-lg tracking-tight">ZIMO Estate Admin</span>
+              <span className="bg-primary-700 text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full font-mono text-primary-200">
                 Authorized Console
               </span>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
               {(user?.role === 'superadmin' || user?.role === 'super_admin' || user?.role === 'hr_admin') && (
                 <Link
                   to="/admin/networks"
-                  className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-purple-200 bg-purple-900/40 hover:bg-purple-800/60 border border-purple-500/30 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold text-purple-200 bg-purple-900/40 hover:bg-purple-800/60 border border-purple-500/30 transition-colors whitespace-nowrap"
                   title="Switch to ZIMO Networks Admin Portal"
                 >
-                  <span>Networks Admin Portal →</span>
+                  <span className="md:hidden">Networks →</span>
+                  <span className="hidden md:inline">Networks Admin Portal →</span>
                 </Link>
               )}
               <div className="text-right hidden sm:block">
@@ -1108,22 +1109,22 @@ export const EstateAdminDashboard: React.FC = () => {
             {landSubTab === 'inventory' && (
               <div className="space-y-4">
                 {/* Filter Controls */}
-                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row gap-3">
-                  <div className="flex-1">
+                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row gap-3 w-full min-w-0">
+                  <div className="flex-1 min-w-0">
                     <input
                       type="text"
                       placeholder="Search plot number, address, survey number, or dimensions..."
                       value={landSearch}
                       onChange={(e) => setLandSearch(e.target.value)}
-                      className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs shadow-2xs focus:ring-brand-violet focus:border-brand-violet"
+                      className="w-full min-h-[38px] px-3 py-1.5 border border-slate-300 rounded text-xs shadow-2xs focus:ring-brand-violet focus:border-brand-violet"
                     />
                   </div>
 
-                  <div>
+                  <div className="w-full sm:w-auto min-w-0">
                     <select
                       value={landLayoutFilter}
                       onChange={(e) => setLandLayoutFilter(e.target.value)}
-                      className="px-2.5 py-1.5 border border-slate-300 rounded text-xs shadow-2xs focus:ring-brand-violet focus:border-brand-violet bg-white font-medium"
+                      className="w-full sm:w-auto max-w-full min-h-[38px] px-2.5 py-1.5 border border-slate-300 rounded text-xs shadow-2xs focus:ring-brand-violet focus:border-brand-violet bg-white font-medium"
                     >
                       <option value="All">All Layouts</option>
                       {LAND_LAYOUT_NAMES.map((name) => (
@@ -1134,11 +1135,11 @@ export const EstateAdminDashboard: React.FC = () => {
                     </select>
                   </div>
 
-                  <div>
+                  <div className="w-full sm:w-auto min-w-0">
                     <select
                       value={landStatusFilter}
                       onChange={(e) => setLandStatusFilter(e.target.value)}
-                      className="px-2.5 py-1.5 border border-slate-300 rounded text-xs shadow-2xs focus:ring-brand-violet focus:border-brand-violet bg-white font-medium"
+                      className="w-full sm:w-auto max-w-full min-h-[38px] px-2.5 py-1.5 border border-slate-300 rounded text-xs shadow-2xs focus:ring-brand-violet focus:border-brand-violet bg-white font-medium"
                     >
                       <option value="All">All Statuses</option>
                       {LAND_AVAILABILITY_STATUSES.map((st) => (

@@ -27,14 +27,14 @@ export const PageHero: React.FC<PageHeroProps> = ({
 }) => {
   return (
     <div
-      className={`relative overflow-hidden bg-gradient-to-b from-brand-violet-surface/70 via-white to-brand-grey-light pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-brand-grey-border ${className}`}
+      className={`relative overflow-hidden bg-gradient-to-b from-brand-violet-surface/70 via-white to-brand-grey-light pt-8 pb-10 sm:pt-14 sm:pb-20 border-b border-brand-grey-border ${className}`}
     >
       <Container size="xl">
         <div className="max-w-4xl space-y-4">
           {/* Breadcrumb Navigation */}
           {breadcrumb && breadcrumb.length > 0 && (
             <nav aria-label="Breadcrumb" className="mb-2">
-              <ol className="flex items-center space-x-2 text-xs text-brand-charcoal-muted">
+              <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-brand-charcoal-muted">
                 {breadcrumb.map((item, index) => {
                   const isLast = index === breadcrumb.length - 1;
                   return (
@@ -69,7 +69,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
           )}
 
           {/* Single H1 per page */}
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-charcoal-dark tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-brand-charcoal-dark tracking-tight leading-tight">
             {title}
           </h1>
 

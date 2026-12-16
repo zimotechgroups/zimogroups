@@ -81,6 +81,11 @@ async function runTests() {
     'Corporate phone has strict placeholder or confirmed owner phone'
   );
 
+  assert(
+    siteConfigContent.includes('9:00 AM - 6:00 PM'),
+    'Corporate business hours strictly set to 9:00 AM - 6:00 PM'
+  );
+
   // TEST 3: Demo Data Demarcation
   console.log('\nTest Suite 3: Demo Data Demarcation');
   const demoDataPath = path.resolve(__dirname, '../client/src/config/demoData.ts');

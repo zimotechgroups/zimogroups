@@ -8,7 +8,7 @@ export interface MainLayoutProps {
 
 export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-brand-grey-light selection:bg-brand-violet-surface selection:text-brand-violet-dark">
+    <div className="min-h-screen flex flex-col bg-brand-grey-light selection:bg-brand-violet-surface selection:text-brand-violet-dark overflow-x-clip">
       {/* WCAG Skip-to-Content Link */}
       <a
         href="#main-content"

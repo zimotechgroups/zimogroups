@@ -26,7 +26,7 @@ export const Home: React.FC = () => {
         canonicalPath="/"
       />
       {/* 1. HERO SECTION (Split Layout) */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-violet-surface/70 via-white to-brand-grey-light pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-brand-grey-border">
+      <section className="relative overflow-hidden bg-gradient-to-b from-brand-violet-surface/70 via-white to-brand-grey-light pt-10 pb-14 sm:pt-20 sm:pb-28 border-b border-brand-grey-border">
         <Container size="xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             {/* Left Column: Headline and Actions */}
@@ -49,7 +49,7 @@ export const Home: React.FC = () => {
 
               {/* Split Actions */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-                <Link to={homeContent.hero.primaryCta.href}>
+                <Link to={homeContent.hero.primaryCta.href} className="w-full sm:w-auto">
                   <Button
                     variant="primary"
                     size="lg"
@@ -61,7 +61,7 @@ export const Home: React.FC = () => {
                   </Button>
                 </Link>
 
-                <Link to={homeContent.hero.secondaryCta.href}>
+                <Link to={homeContent.hero.secondaryCta.href} className="w-full sm:w-auto">
                   <Button variant="secondary" size="lg" fullWidth>
                     {homeContent.hero.secondaryCta.label}
                   </Button>
