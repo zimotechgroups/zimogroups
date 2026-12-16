@@ -72,7 +72,7 @@ export const PropertyPhotoGallery: React.FC<PropertyPhotoGalleryProps> = ({
           <button
             type="button"
             onClick={handlePrev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur-md text-brand-charcoal-dark shadow-md flex items-center justify-center opacity-90 hover:opacity-100 hover:bg-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 backdrop-blur-md text-brand-charcoal-dark shadow-md flex items-center justify-center opacity-90 hover:opacity-100 hover:bg-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet"
             aria-label="Previous photo"
           >
             <ChevronLeft className="w-5 h-5" aria-hidden="true" />
@@ -84,7 +84,7 @@ export const PropertyPhotoGallery: React.FC<PropertyPhotoGalleryProps> = ({
           <button
             type="button"
             onClick={handleNext}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur-md text-brand-charcoal-dark shadow-md flex items-center justify-center opacity-90 hover:opacity-100 hover:bg-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 backdrop-blur-md text-brand-charcoal-dark shadow-md flex items-center justify-center opacity-90 hover:opacity-100 hover:bg-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet"
             aria-label="Next photo"
           >
             <ChevronRight className="w-5 h-5" aria-hidden="true" />

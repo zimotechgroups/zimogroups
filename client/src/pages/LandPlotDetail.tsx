@@ -238,7 +238,7 @@ export const LandPlotDetail: React.FC = () => {
                 />
 
                 <div className="absolute top-3 left-3 flex gap-2">
-                  <span className="text-xs font-bold px-2.5 py-1 rounded bg-emerald-600 text-white shadow-xs flex items-center gap-1">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded bg-emerald-700 text-white shadow-xs flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     Verified Available
                   </span>
@@ -282,7 +282,7 @@ export const LandPlotDetail: React.FC = () => {
             </div>
 
             {/* Quick Metrics Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm-wide:gap-4">
               <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
                 <div className="text-slate-500 text-[11px] font-semibold flex items-center gap-1">
                   <Maximize2 className="w-3.5 h-3.5 text-brand-violet" />
@@ -336,24 +336,24 @@ export const LandPlotDetail: React.FC = () => {
             <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-subtle space-y-5">
               <h2 className="text-xl font-bold text-brand-charcoal-dark">Full Property Specifications</h2>
 
-              <div className="divide-y divide-slate-100 text-xs sm:text-sm">
-                <div className="py-2.5 flex items-center justify-between">
+              <div className="divide-y divide-slate-100 text-xs sm-wide:text-sm">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">Property ID</span>
-                  <span className="font-mono font-bold text-slate-800">{plot.id}</span>
+                  <span className="font-mono font-bold text-slate-800 break-all">{plot.id}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">Residential Layout</span>
                   <span className="font-bold text-slate-800">{plot.layoutName}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">Plot Number</span>
                   <span className="font-bold text-brand-violet">Plot #{plot.plotNumber}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">Total Area</span>
                   <span className="font-bold text-slate-800">{plot.totalAreaSqFt.toLocaleString('en-IN')} sq.ft</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">Dimensions (Length x Width)</span>
                   <span className="font-medium text-slate-800">
                     {plot.plotLength && plot.plotWidth
@@ -361,45 +361,45 @@ export const LandPlotDetail: React.FC = () => {
                       : 'Not Provided'}
                   </span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">Facing Direction</span>
                   <span className="font-medium text-slate-800">{plot.facingDirection || 'Contact for Details'}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">Road Access</span>
                   <span className="font-medium text-slate-800">{plot.roadAccess || 'Not Provided'}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">Survey Number</span>
                   <span className="font-medium text-slate-800">{plot.surveyNumber || 'Not Provided'}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">Village / Locality</span>
                   <span className="font-medium text-slate-800">{plot.village || 'Not Provided'}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">Taluk</span>
                   <span className="font-medium text-slate-800">{plot.taluk || 'Not Provided'}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">District</span>
                   <span className="font-medium text-slate-800">{plot.district}, {plot.state}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">PIN Code</span>
                   <span className="font-medium text-slate-800">{plot.pinCode || 'Not Provided'}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-slate-500 font-medium">Full Address</span>
-                  <span className="font-medium text-slate-800 text-right max-w-xs">{plot.fullAddress || 'Contact for Details'}</span>
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
+                  <span className="text-slate-500 font-medium shrink-0">Full Address</span>
+                  <span className="font-medium text-slate-800 sm-wide:text-right sm-wide:max-w-xs break-words">{plot.fullAddress || 'Contact for Details'}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-slate-500 font-medium">Nearby Landmarks</span>
-                  <span className="font-medium text-slate-800 text-right max-w-xs">{plot.nearbyLandmarks || 'Not Provided'}</span>
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
+                  <span className="text-slate-500 font-medium shrink-0">Nearby Landmarks</span>
+                  <span className="font-medium text-slate-800 sm-wide:text-right sm-wide:max-w-xs break-words">{plot.nearbyLandmarks || 'Not Provided'}</span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-slate-500 font-medium">Verified Google Maps Coordinates</span>
-                  <span className="font-medium text-slate-800">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
+                  <span className="text-slate-500 font-medium shrink-0">Verified Google Maps Coordinates</span>
+                  <span className="font-medium text-slate-800 break-all">
                     {hasVerifiedCoordinates ? (
                       <a
                         href={mapsUrl!}
@@ -408,17 +408,17 @@ export const LandPlotDetail: React.FC = () => {
                         className="inline-flex items-center gap-1 text-brand-violet hover:underline font-mono"
                       >
                         {coordsString}
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                       </a>
                     ) : (
                       'Not Provided'
                     )}
                   </span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between">
+                <div className="py-3 flex flex-col sm-wide:flex-row sm-wide:items-center sm-wide:justify-between gap-1 sm-wide:gap-4">
                   <span className="text-slate-500 font-medium">Availability Verification</span>
                   <span className="text-emerald-700 font-bold flex items-center gap-1">
-                    <CheckCircle2 className="w-4 h-4" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
                     Verified Unsold (No Pen Marking)
                   </span>
                 </div>
@@ -428,7 +428,7 @@ export const LandPlotDetail: React.FC = () => {
             {/* Layout Map Section */}
             {plot.layoutMap && (
               <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-subtle space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 className="text-xl font-bold text-brand-charcoal-dark">
                       Original Layout Map – {plot.layoutName}
@@ -476,7 +476,7 @@ export const LandPlotDetail: React.FC = () => {
           {/* Right Column: Pricing & Enquiry Form (1 col) */}
           <div className="space-y-6">
             {/* Price Box */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-subtle space-y-4 sticky top-24">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-subtle space-y-4 lg:sticky lg:top-24 zimo-landscape-sticky-offset">
               <div>
                 <span className="text-[11px] uppercase font-bold tracking-wider text-slate-500">
                   Offered Price

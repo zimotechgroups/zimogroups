@@ -27,13 +27,13 @@ export const Logo: React.FC<LogoProps> = ({
   // Exact height constraints with aspect ratio locking
   const sizeMap = {
     sm: 'h-9 w-auto max-w-[42px]',
-    md: 'h-12 w-auto max-w-[56px]',
-    lg: 'h-16 w-auto max-w-[74px]',
-    hero: 'h-24 w-auto max-w-[110px]',
+    md: 'h-10 sm:h-11 md:h-12 w-auto max-w-[48px] md:max-w-[56px]',
+    lg: 'h-14 md:h-16 w-auto max-w-[66px] md:max-w-[74px]',
+    hero: 'h-20 md:h-24 w-auto max-w-[94px] md:max-w-[110px]',
   };
 
   return (
-    <div className={`inline-flex items-center gap-3 select-none ${className}`}>
+    <div className={`inline-flex items-center gap-2.5 sm:gap-3 select-none min-w-0 ${className}`}>
       {!loadError ? (
         <img
           src="/images/zimo-logo.png"

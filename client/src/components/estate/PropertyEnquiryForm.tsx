@@ -225,7 +225,7 @@ export const PropertyEnquiryForm: React.FC<PropertyEnquiryFormProps> = ({
           </div>
 
           {/* Full Name & Mobile Number Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-4">
             {/* Full Name */}
             <div className="space-y-1.5">
               <label
@@ -358,8 +358,8 @@ export const PropertyEnquiryForm: React.FC<PropertyEnquiryFormProps> = ({
           </div>
 
           {/* Submit Action Button */}
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100">
-            <span className="text-[11px] text-slate-600 font-medium text-center sm:text-left">
+          <div className="pt-4 flex flex-col sm-wide:flex-row items-center justify-between gap-3 border-t border-slate-100">
+            <span className="text-[11px] text-slate-600 font-medium text-center sm-wide:text-left">
               Guaranteed zero spam • Official Tamil Nadu property desk only
             </span>
 
@@ -375,7 +375,7 @@ export const PropertyEnquiryForm: React.FC<PropertyEnquiryFormProps> = ({
                   <Send className="w-4 h-4" />
                 )
               }
-              className="w-full sm:w-auto"
+              className="w-full sm-wide:w-auto"
             >
               {isSubmitting ? 'Registering Enquiry...' : 'Submit Property Enquiry'}
             </Button>

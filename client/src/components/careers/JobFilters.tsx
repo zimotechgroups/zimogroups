@@ -71,7 +71,7 @@ export const JobFilters: React.FC<JobFiltersProps> = ({
       </div>
 
       {/* Dropdown Filters Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm-wide:grid-cols-2 lg:grid-cols-4 gap-3">
         {/* Company / Subsidiary */}
         <div>
           <label htmlFor="filter-company" className="block text-xs font-medium text-gray-700 mb-1">

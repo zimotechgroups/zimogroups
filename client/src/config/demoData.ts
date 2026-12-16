@@ -28,7 +28,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
     mainImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
     ],
     shortDescription: 'High-visibility commercial frontage plot suitable for retail showroom, healthcare clinic, or regional office.',
@@ -207,7 +207,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
     price: 45000,
     priceDisplay: '₹45,000 / month',
     rentLeaseTerms: 'Commercial rental agreement with 11-month renewable term',
-    mainImage: 'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80',
+    mainImage: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=800&q=80',
     shortDescription: 'Commercial plot with open yard space suitable for building material depot, automobile service, or storage.',
     description: 'Clean commercial open land with compound wall and sliding iron gate situated within walking distance of central Panruti trade amenities.',
     features: ['Compound Wall on 4 Sides', 'Sliding Iron Gate', 'Heavy Power Connection', 'Commercial Zone'],

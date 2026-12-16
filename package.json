@@ -31,6 +31,10 @@
     "test:phase16": "node scripts/phase16-launch-prep.js",
     "test:secrets": "node scripts/repo-secret-scan.js",
     "test:responsive": "node scripts/responsive-test.js",
+    "test:e2e": "playwright test",
+    "test:e2e:chromium": "playwright test --project=chromium",
+    "test:e2e:firefox": "playwright test --project=firefox",
+    "test:e2e:webkit": "playwright test --project=webkit",
     "migrate": "npm run migrate --prefix server",
     "migrate:rollback": "npm run migrate:rollback --prefix server",
     "db:seed": "npm run db:seed --prefix server"
@@ -46,6 +50,7 @@
   "author": "ZIMO Groups",
   "license": "UNLICENSED",
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "axe-core": "^4.14.0",
     "puppeteer-core": "^25.16.0"
   }

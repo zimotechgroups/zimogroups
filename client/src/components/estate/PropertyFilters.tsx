@@ -64,7 +64,7 @@ export const PropertyFilters: React.FC<PropertyFiltersProps> = ({
       )}
 
       {/* Row 1: Search & Primary Dropdowns */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm-wide:gap-4">
         {/* Search by Title or ID */}
         <div className="md:col-span-5 relative">
           <label htmlFor="property-search" className="sr-only">
@@ -87,7 +87,7 @@ export const PropertyFilters: React.FC<PropertyFiltersProps> = ({
               <button
                 type="button"
                 onClick={() => onFilterChange({ search: '', page: 1 })}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 min-w-[36px] min-h-[36px] flex items-center justify-center rounded"
                 aria-label="Clear search query"
               >
                 <X className="w-3.5 h-3.5" />
@@ -203,7 +203,7 @@ export const PropertyFilters: React.FC<PropertyFiltersProps> = ({
 
       {/* Advanced Filter Inputs: Price Range & Area Range */}
       {showAdvanced && (
-        <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-in fade-in duration-150">
+        <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm-wide:grid-cols-2 lg:grid-cols-4 gap-4 animate-in fade-in duration-150">
           {/* Min Price */}
           <div className="space-y-1">
             <label htmlFor="min-price" className="text-xs font-semibold text-brand-charcoal">

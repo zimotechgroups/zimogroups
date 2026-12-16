@@ -38,7 +38,7 @@ export const LandPlotCard: React.FC<LandPlotCardProps> = ({ plot, onEnquire }) =
           />
 
           {/* Top Overlay Badges */}
-          <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 items-center">
+          <div className="absolute top-3 left-3 pr-20 flex flex-wrap gap-1.5 items-center">
             {/* Layout Name Badge */}
             <span
               className={`text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md border shadow-xs backdrop-blur-md ${layoutBadge}`}
@@ -47,7 +47,7 @@ export const LandPlotCard: React.FC<LandPlotCardProps> = ({ plot, onEnquire }) =
             </span>
 
             {/* Verified Available Tag */}
-            <span className="text-[10px] font-black tracking-wider px-2 py-0.5 rounded bg-emerald-500 text-white shadow-xs flex items-center gap-1">
+            <span className="text-[10px] font-black tracking-wider px-2 py-0.5 rounded bg-emerald-700 text-white shadow-xs flex items-center gap-1">
               <ShieldCheck className="w-3 h-3" />
               Available
             </span>

@@ -226,14 +226,14 @@ export const LandPlots: React.FC = () => {
       />
 
       {/* Layout Tabs Section */}
-      <div className="bg-white border-b border-slate-200 sticky top-20 z-20 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-2 sm:gap-4 py-2.5">
+      <div className="bg-white border-b border-slate-200 sticky top-20 zimo-landscape-sticky-offset z-20 shadow-xs">
+        <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm-wide:px-6 lg:px-8 desktop:px-10">
+          <div className="flex items-center justify-between gap-2 sm-wide:gap-4 py-2.5">
             <div className="flex items-center gap-2 overflow-x-auto flex-1 min-w-0 py-0.5">
               <button
                 type="button"
                 onClick={() => handleLayoutTabChange('All')}
-                className={`px-3.5 sm:px-4 py-2 min-h-[38px] text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-3.5 sm-wide:px-4 py-2 min-h-[44px] lg:min-h-[38px] text-xs sm-wide:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                   activeLayout === 'All'
                     ? 'bg-brand-violet text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -246,7 +246,7 @@ export const LandPlots: React.FC = () => {
                   key={name}
                   type="button"
                   onClick={() => handleLayoutTabChange(name)}
-                  className={`px-3.5 sm:px-4 py-2 min-h-[38px] text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                  className={`px-3.5 sm-wide:px-4 py-2 min-h-[44px] lg:min-h-[38px] text-xs sm-wide:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                     activeLayout === name
                       ? 'bg-brand-violet text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -263,7 +263,7 @@ export const LandPlots: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowFilters(!showFilters)}
-              className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] text-xs font-semibold rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 shrink-0"
+              className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] text-xs font-semibold rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 shrink-0"
             >
               <Filter className="w-3.5 h-3.5" />
               <span>Filters</span>
@@ -304,10 +304,10 @@ export const LandPlots: React.FC = () => {
           )}
 
           {/* Search, Filter Bar and Sorting Controls */}
-          <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-subtle space-y-4">
-            <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="bg-white rounded-xl border border-slate-200 p-4 sm-wide:p-5 shadow-subtle space-y-4">
+            <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 sm-wide:grid-cols-2 lg:grid-cols-4 gap-3">
               {/* Keyword / Plot # Search */}
-              <div className="relative sm:col-span-2">
+              <div className="relative sm-wide:col-span-2">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
@@ -367,7 +367,7 @@ export const LandPlots: React.FC = () => {
 
             {/* Expandable Area & Price Range Filters (visible on desktop or toggled on mobile) */}
             <div className={`pt-3 border-t border-slate-100 ${showFilters ? 'block' : 'hidden lg:block'}`}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div className="grid grid-cols-1 sm-wide:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                 {/* Min Area */}
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-600 mb-1">
@@ -428,9 +428,9 @@ export const LandPlots: React.FC = () => {
           </div>
 
           {/* Results Summary Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 px-1">
+          <div className="flex flex-col sm-wide:flex-row sm-wide:items-center justify-between gap-2.5 text-xs sm-wide:text-sm text-slate-600 px-1">
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-brand-charcoal-dark">
+              <h2 className="text-base sm-wide:text-lg font-bold text-brand-charcoal-dark">
                 {activeLayout !== 'All'
                   ? `${activeLayout} — Verified Available Plots`
                   : 'Verified Available Land Plots'}
@@ -441,7 +441,7 @@ export const LandPlots: React.FC = () => {
                 {activeLayout !== 'All' ? ` in ${activeLayout}` : ' across all approved layouts'}
               </p>
             </div>
-            <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 text-xs font-semibold shrink-0 self-start sm:self-center">
+            <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 text-xs font-semibold shrink-0 self-start sm-wide:self-center">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Only Unsold Plots Published</span>
             </div>
@@ -466,7 +466,7 @@ export const LandPlots: React.FC = () => {
               onAction={handleResetFilters}
             />
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm-wide:grid-cols-2 lg:grid-cols-3 gap-6">
               {plots.map((plot) => (
                 <LandPlotCard
                   key={plot.id}

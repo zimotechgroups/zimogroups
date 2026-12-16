@@ -48,30 +48,30 @@ export const Home: React.FC = () => {
         ]}
       />
       {/* 1. HERO SECTION (Split Layout) */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-violet-surface/70 via-white to-brand-grey-light pt-10 pb-14 sm:pt-20 sm:pb-28 border-b border-brand-grey-border">
+      <section className="relative overflow-hidden bg-gradient-to-b from-brand-violet-surface/70 via-white to-brand-grey-light pt-8 pb-12 sm-wide:pt-14 sm-wide:pb-20 lg:pt-20 lg:pb-24 border-b border-brand-grey-border">
         <Container size="xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm-wide:gap-10 lg:gap-8 items-center">
             {/* Left Column: Headline and Actions */}
-            <div className="lg:col-span-7 space-y-6 text-left">
+            <div className="lg:col-span-7 space-y-5 sm-wide:space-y-6 text-left">
               {/* Territory Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-violet-border text-xs text-brand-violet font-semibold shadow-subtle">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-violet-border text-xs text-brand-violet font-semibold shadow-subtle max-w-full">
                 <MapPin className="w-3.5 h-3.5 text-brand-violet shrink-0" aria-hidden="true" />
-                <span>{homeContent.hero.territoryBadge}</span>
+                <span className="truncate sm-wide:whitespace-normal">{homeContent.hero.territoryBadge}</span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-extrabold text-brand-charcoal-dark tracking-tight leading-[1.15]">
+              <h1 className="zimo-hero-title font-extrabold text-brand-charcoal-dark tracking-tight">
                 {homeContent.hero.headline}
               </h1>
 
               {/* Operating note */}
-              <p className="text-base sm:text-lg text-brand-charcoal-light max-w-xl leading-relaxed">
+              <p className="text-sm sm-wide:text-base lg:text-lg text-brand-charcoal-light max-w-xl leading-relaxed">
                 {homeContent.hero.operatingNote}
               </p>
 
               {/* Split Actions */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-                <Link to={homeContent.hero.primaryCta.href} className="w-full sm:w-auto">
+              <div className="flex flex-col sm-wide:flex-row items-stretch sm-wide:items-center gap-3.5 pt-2">
+                <Link to={homeContent.hero.primaryCta.href} className="w-full sm-wide:w-auto">
                   <Button
                     variant="primary"
                     size="lg"
@@ -83,7 +83,7 @@ export const Home: React.FC = () => {
                   </Button>
                 </Link>
 
-                <Link to={homeContent.hero.secondaryCta.href} className="w-full sm:w-auto">
+                <Link to={homeContent.hero.secondaryCta.href} className="w-full sm-wide:w-auto">
                   <Button variant="secondary" size="lg" fullWidth>
                     {homeContent.hero.secondaryCta.label}
                   </Button>
@@ -180,7 +180,7 @@ export const Home: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-6 mt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <Link to={homeContent.companies.estate.href}>
                   <Button
                     variant="primary"
@@ -243,7 +243,7 @@ export const Home: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-6 mt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <Link to={homeContent.companies.networks.href}>
                   <Button
                     variant="secondary"
@@ -270,7 +270,7 @@ export const Home: React.FC = () => {
       <Container size="xl">
         <section
           aria-labelledby="careers-heading"
-          className="rounded-3xl bg-gradient-to-r from-brand-charcoal-dark via-brand-violet-dark to-brand-violet p-8 sm:p-12 lg:p-16 text-white shadow-elevated relative overflow-hidden"
+          className="rounded-3xl bg-gradient-to-r from-brand-charcoal-dark via-brand-violet-dark to-brand-violet p-6 sm-wide:p-10 lg:p-14 desktop:p-16 text-white shadow-elevated relative overflow-hidden"
         >
           <div className="max-w-3xl space-y-5">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-white/10 text-purple-200 border border-white/15">

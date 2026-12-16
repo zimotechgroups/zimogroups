@@ -100,19 +100,19 @@ export const LandEnquiryModal: React.FC<LandEnquiryModalProps> = ({ plot, isOpen
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-brand-charcoal-dark/70 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 overflow-y-auto bg-brand-charcoal-dark/70 backdrop-blur-xs flex items-start md:items-center justify-center p-3 sm-wide:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="land-enquiry-modal-title"
     >
-      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 animate-in fade-in zoom-in-95 duration-200">
+      <div className="bg-white rounded-3xl max-w-lg w-full my-auto max-h-[calc(100dvh-1.5rem)] md:max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl border border-slate-100 animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="bg-brand-violet-surface p-6 border-b border-brand-violet-border flex items-center justify-between">
-          <div>
+        <div className="bg-brand-violet-surface p-5 sm-wide:p-6 border-b border-brand-violet-border flex items-center justify-between gap-3 shrink-0">
+          <div className="min-w-0">
             <span className="text-[10px] font-bold uppercase tracking-wider text-brand-violet block">
               ZIMO Estate Direct Enquiry
             </span>
-            <h2 id="land-enquiry-modal-title" className="text-xl font-bold text-brand-charcoal-dark mt-0.5">
+            <h2 id="land-enquiry-modal-title" className="text-lg sm-wide:text-xl font-bold text-brand-charcoal-dark mt-0.5 truncate">
               Enquire: {plot.layoutName}
             </h2>
             <p className="text-xs text-slate-600 mt-1">
@@ -120,8 +120,9 @@ export const LandEnquiryModal: React.FC<LandEnquiryModalProps> = ({ plot, isOpen
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center"
+            className="w-11 h-11 md:w-9 md:h-9 shrink-0 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center"
             aria-label="Close enquiry modal"
           >
             <X className="w-4 h-4" />
@@ -129,7 +130,7 @@ export const LandEnquiryModal: React.FC<LandEnquiryModalProps> = ({ plot, isOpen
         </div>
 
         {/* Modal Body */}
-        <div className="p-6">
+        <div className="p-5 sm-wide:p-6 overflow-y-auto overscroll-contain flex-1">
           {successId ? (
             <div className="text-center py-6 space-y-4">
               <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
@@ -175,7 +176,7 @@ export const LandEnquiryModal: React.FC<LandEnquiryModalProps> = ({ plot, isOpen
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-3">
                 {/* Full Name */}
                 <div>
                   <label htmlFor="enq-full-name" className="block text-xs font-bold text-slate-700 mb-1">

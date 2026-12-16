@@ -116,11 +116,11 @@ export const Privacy: React.FC = () => {
       <Section className="py-8 md:py-12">
         <div className="max-w-5xl mx-auto space-y-8">
           {/* Main Navigation Tabs */}
-          <div className="bg-white rounded-xl p-2 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-2">
+          <div className="bg-white rounded-xl p-2 border border-slate-200 shadow-sm flex flex-col sm-wide:flex-row gap-2">
             <button
               type="button"
               onClick={() => setActiveTab('company-policies')}
-              className={`flex-1 py-3 px-4 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 ${activeTab === 'company-policies'
+              className={`flex-1 py-3 px-4 min-h-[44px] rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 ${activeTab === 'company-policies'
                 ? 'bg-brand-violet text-white shadow-subtle'
                 : 'text-slate-600 hover:text-brand-violet hover:bg-slate-50'
                 }`}
@@ -162,7 +162,7 @@ export const Privacy: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 text-xs text-slate-600">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 text-xs text-slate-600">
                   <div>
                     <span className="text-slate-600 block uppercase tracking-wider text-[10px] font-semibold">Document Version</span>
                     <span className="font-semibold text-slate-800 text-sm">Version {COMPANY_POLICY_METADATA.version}</span>
@@ -205,14 +205,14 @@ export const Privacy: React.FC = () => {
                     <button
                       type="button"
                       onClick={expandAll}
-                      className="text-xs font-medium text-slate-600 hover:text-brand-violet px-3.5 py-2 md:py-1.5 min-h-[36px] md:min-h-0 rounded border border-slate-200 hover:bg-slate-50 transition-colors"
+                      className="text-xs font-medium text-slate-600 hover:text-brand-violet px-3.5 py-2 lg:py-1.5 min-h-[44px] lg:min-h-0 rounded border border-slate-200 hover:bg-slate-50 transition-colors"
                     >
                       Expand All
                     </button>
                     <button
                       type="button"
                       onClick={collapseAll}
-                      className="text-xs font-medium text-slate-600 hover:text-brand-violet px-3.5 py-2 md:py-1.5 min-h-[36px] md:min-h-0 rounded border border-slate-200 hover:bg-slate-50 transition-colors"
+                      className="text-xs font-medium text-slate-600 hover:text-brand-violet px-3.5 py-2 lg:py-1.5 min-h-[44px] lg:min-h-0 rounded border border-slate-200 hover:bg-slate-50 transition-colors"
                     >
                       Collapse All
                     </button>
@@ -233,7 +233,7 @@ export const Privacy: React.FC = () => {
                         key={cat}
                         type="button"
                         onClick={() => setSelectedCategory(cat)}
-                        className={`text-xs px-3 py-2 md:py-1 min-h-[36px] md:min-h-0 rounded-full font-medium transition-colors ${isSelected
+                        className={`text-xs px-3 py-2 lg:py-1 min-h-[44px] lg:min-h-0 rounded-full font-medium transition-colors ${isSelected
                           ? 'bg-brand-violet text-white'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                           }`}

@@ -121,7 +121,7 @@ export const NetworksLanding: React.FC = () => {
               {networksDivisionContent.intro.body}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-4 pt-2">
               {networksDivisionContent.intro.principles.map((pr, idx) => (
                 <div key={idx} className="bg-white p-4 rounded-xl border border-gray-200 shadow-2xs space-y-1.5">
                   <div className="flex items-center gap-2">
@@ -220,7 +220,7 @@ export const NetworksLanding: React.FC = () => {
 
                   {srv.deliverables && srv.deliverables.length > 0 && (
                     <div className="pt-3 border-t border-gray-200 space-y-1.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 block">
                         Technical Scope
                       </span>
                       <ul className="text-xs text-gray-600 space-y-1">
@@ -260,7 +260,7 @@ export const NetworksLanding: React.FC = () => {
             subtitle={networksDivisionContent.developmentProcess.subtitle}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm-wide:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {networksDivisionContent.developmentProcess.steps.map((step) => (
               <div
                 key={step.number}
@@ -304,7 +304,7 @@ export const NetworksLanding: React.FC = () => {
 
       {/* 6. Careers & Internships CTA */}
       <Section id="networks-careers" spacing="md">
-        <div className="bg-primary text-white rounded-3xl p-8 sm:p-12 shadow-sm relative overflow-hidden">
+        <div className="bg-primary text-white rounded-3xl p-6 sm-wide:p-10 lg:p-12 shadow-sm relative overflow-hidden">
           <div className="max-w-2xl space-y-4 relative z-10">
             <span className="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-primary-700 text-primary-200 border border-primary-600 inline-block">
               Talent &amp; Workforce Development

@@ -30,12 +30,12 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         </span>
       )}
 
-      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-charcoal-dark tracking-tight leading-tight">
+      <h2 className="zimo-section-title font-extrabold text-brand-charcoal-dark tracking-tight">
         {title}
       </h2>
 
       {subtitle && (
-        <p className="mt-2 text-sm sm:text-base text-brand-charcoal-muted leading-relaxed">
+        <p className="mt-2 text-sm sm-wide:text-base text-brand-charcoal-muted leading-relaxed">
           {subtitle}
         </p>
       )}

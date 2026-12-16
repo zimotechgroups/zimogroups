@@ -46,7 +46,7 @@ export const App: React.FC = () => {
         <BrowserRouter>
           <ScrollToTop />
           <MainLayout>
-            <Suspense fallback={<div className="py-24"><LoadingState message="Loading page..." /></div>}>
+            <Suspense fallback={<div className="min-h-[85vh] flex items-center justify-center py-24"><LoadingState message="Loading page..." /></div>}>
               <Routes>
                 {/* Public Routes */}
                 <Route path="/" element={<Home />} />

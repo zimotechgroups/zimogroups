@@ -221,10 +221,10 @@ export const ProjectEnquiryForm: React.FC<ProjectEnquiryFormProps> = ({
         </div>
 
         {/* Row 2: Organization and Service of Interest */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-4 sm-wide:gap-6">
           <div>
             <label htmlFor="project-org" className="block text-sm font-medium text-gray-700">
-              Organization / Company Name <span className="text-gray-400 text-xs font-normal">(Optional)</span>
+              Organization / Company Name <span className="text-slate-600 text-xs font-normal">(Optional)</span>
             </label>
             <input
               id="project-org"
@@ -305,7 +305,7 @@ export const ProjectEnquiryForm: React.FC<ProjectEnquiryFormProps> = ({
             type="submit"
             variant="primary"
             size="lg"
-            className="w-full sm:w-auto justify-center"
+            className="w-full sm-wide:w-auto justify-center"
             disabled={isSubmitting}
           >
             {isSubmitting ? 'Registering Technical Scoping...' : 'Submit Project Enquiry'}

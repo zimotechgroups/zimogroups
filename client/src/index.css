@@ -6,18 +6,83 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    max-width: 100%;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   body {
     @apply bg-brand-grey-light text-brand-charcoal antialiased selection:bg-brand-violet-surface selection:text-brand-violet-dark;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
     min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  button::-moz-focus-inner {
+    border: 0;
+  }
+
+  /* Prevent iOS Safari / WebKit automatic pinch-zoom on mobile inputs */
+  @media (max-width: 767px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']),
+    select,
+    textarea {
+      font-size: max(1rem, 16px);
+    }
   }
 
   /* High contrast accessible focus styles (WCAG 2.1 AA) */
   :focus-visible {
     @apply outline-none ring-2 ring-brand-violet ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer utilities {
+  .zimo-hero-title {
+    font-size: clamp(1.75rem, 1.35rem + 2.1vw, 3.5rem);
+    line-height: 1.15;
+  }
+
+  .zimo-section-title {
+    font-size: clamp(1.375rem, 1.15rem + 1.25vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  .zimo-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Compact mobile landscape adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+  .zimo-landscape-compact-nav {
+    height: 3.75rem !important;
+  }
+  .zimo-landscape-drawer-offset {
+    top: 3.75rem !important;
+    max-height: calc(100dvh - 3.75rem) !important;
+  }
+  .zimo-landscape-sticky-offset {
+    top: 3.75rem !important;
   }
 }
 

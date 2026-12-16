@@ -786,7 +786,7 @@ class LandStore {
         propertyImages: [
           'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
         ],
-        layoutMap: 'https://images.unsplash.com/photo-1524813686514-a57563d77d61?auto=format&fit=crop&w=1200&q=80',
+        layoutMap: '/images/estate/layouts/layout-placeholder.svg',
         availabilityStatus: status,
         soldMarkingConfirmed: !!item.isSoldMarked,
         verificationNotes: item.isSoldMarked

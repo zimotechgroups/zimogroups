@@ -33,9 +33,9 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const sizeStyles = {
-    sm: 'text-xs px-3.5 py-2 md:py-1.5 min-h-[38px] md:min-h-[32px] rounded-md gap-1.5',
-    md: 'text-sm px-4 py-2.5 md:py-2 min-h-[42px] md:min-h-[38px] rounded-lg gap-2',
-    lg: 'text-base px-5 sm:px-6 py-3 md:py-2.5 min-h-[46px] md:min-h-[44px] rounded-lg gap-2.5 font-semibold',
+    sm: 'text-xs px-3.5 py-2 lg:py-1.5 min-h-[44px] lg:min-h-[34px] rounded-md gap-1.5',
+    md: 'text-sm px-4 py-2.5 lg:py-2 min-h-[44px] lg:min-h-[40px] rounded-lg gap-2',
+    lg: 'text-base px-5 sm-wide:px-6 py-3 lg:py-2.5 min-h-[48px] lg:min-h-[44px] rounded-lg gap-2.5 font-semibold',
   };
 
   const widthStyle = fullWidth ? 'w-full' : 'w-auto';

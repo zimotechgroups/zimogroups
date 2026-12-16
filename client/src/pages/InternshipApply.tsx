@@ -411,7 +411,7 @@ export const InternshipApply: React.FC = () => {
             </div>
 
             {/* Email & Mobile */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="int-email" className="block text-sm font-medium text-gray-700">
                   Email Address <span className="text-red-500">*</span>
@@ -451,7 +451,7 @@ export const InternshipApply: React.FC = () => {
                 Education &amp; Academic Qualifications
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="int-degree" className="block text-sm font-medium text-gray-700">
                     Degree / Program of Study <span className="text-red-500">*</span>
@@ -488,7 +488,7 @@ export const InternshipApply: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="int-institution" className="block text-sm font-medium text-gray-700">
                     College / University Name <span className="text-red-500">*</span>

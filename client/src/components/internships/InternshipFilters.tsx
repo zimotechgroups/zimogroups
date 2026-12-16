@@ -64,7 +64,7 @@ export const InternshipFilters: React.FC<InternshipFiltersProps> = ({
       </div>
 
       {/* Filter Dropdowns Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {/* Division / Company */}
         <div>
           <label htmlFor="filter-internship-division" className="block text-xs font-medium text-gray-700 mb-1">
@@ -74,7 +74,7 @@ export const InternshipFilters: React.FC<InternshipFiltersProps> = ({
             id="filter-internship-division"
             value={division}
             onChange={(e) => onDivisionChange(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md text-xs shadow-2xs focus:ring-primary focus:border-primary bg-white text-gray-700"
+            className="w-full px-3 py-2.5 lg:py-2 min-h-[44px] lg:min-h-0 border border-gray-300 rounded-md text-xs shadow-2xs focus:ring-primary focus:border-primary bg-white text-gray-700"
           >
             <option value="All">All Operating Divisions</option>
             {JOB_COMPANIES.map((c) => (
@@ -94,7 +94,7 @@ export const InternshipFilters: React.FC<InternshipFiltersProps> = ({
             id="filter-internship-workmode"
             value={workMode}
             onChange={(e) => onWorkModeChange(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md text-xs shadow-2xs focus:ring-primary focus:border-primary bg-white text-gray-700"
+            className="w-full px-3 py-2.5 lg:py-2 min-h-[44px] lg:min-h-0 border border-gray-300 rounded-md text-xs shadow-2xs focus:ring-primary focus:border-primary bg-white text-gray-700"
           >
             <option value="All">All Work Modes</option>
             {INTERNSHIP_WORK_MODES.map((mode) => (
@@ -114,7 +114,7 @@ export const InternshipFilters: React.FC<InternshipFiltersProps> = ({
             id="filter-internship-location"
             value={location}
             onChange={(e) => onLocationChange(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md text-xs shadow-2xs focus:ring-primary focus:border-primary bg-white text-gray-700"
+            className="w-full px-3 py-2.5 lg:py-2 min-h-[44px] lg:min-h-0 border border-gray-300 rounded-md text-xs shadow-2xs focus:ring-primary focus:border-primary bg-white text-gray-700"
           >
             <option value="All">All Locations</option>
             {locations.map((loc) => (

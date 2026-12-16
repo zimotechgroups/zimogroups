@@ -188,7 +188,7 @@ export const Careers: React.FC = () => {
                 setModalTrack('Fullstack Development');
                 setIsResumeModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-violet text-white font-bold text-sm hover:bg-brand-violet-dark shadow-md transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-brand-violet text-white font-bold text-sm hover:bg-brand-violet-dark shadow-md transition-colors"
             >
               <Upload className="w-4 h-4" />
               <span>Upload Student Resume</span>
@@ -203,7 +203,7 @@ export const Careers: React.FC = () => {
       />
 
       {/* Full-Time Hiring Status Announcement Banner */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 mb-4">
+      <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm-wide:px-6 lg:px-8 desktop:px-10 -mt-4 mb-4">
         <div className="bg-gradient-to-r from-brand-charcoal-dark to-purple-950 text-white p-5 rounded-2xl border border-purple-800 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div className="p-2.5 rounded-xl bg-brand-violet text-white shrink-0 mt-0.5">
@@ -231,7 +231,7 @@ export const Careers: React.FC = () => {
                 setModalTrack('Fullstack Development');
                 setIsResumeModalOpen(true);
               }}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[38px] md:min-h-[32px] rounded-lg bg-white text-brand-violet hover:bg-gray-100 font-bold text-xs shadow-sm transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[44px] lg:min-h-[34px] rounded-lg bg-white text-brand-violet hover:bg-gray-100 font-bold text-xs shadow-sm transition-colors whitespace-nowrap"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>Upload Resume</span>
@@ -267,7 +267,7 @@ export const Careers: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm-wide:grid-cols-2 lg:grid-cols-4 gap-6">
             {careersPageContent.workCulture.pillars.map((pillar, idx) => (
               <div
                 key={idx}
@@ -501,7 +501,7 @@ export const Careers: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-3 pt-2">
             {careersPageContent.internshipsPreview.benefits.map((b, idx) => (
               <div key={idx} className="flex items-start gap-2 text-xs text-gray-700 bg-gray-50 p-3 rounded-lg border border-gray-100">
                 <span className="text-blue-600 font-bold">&#10003;</span>

@@ -261,7 +261,7 @@ export const PropertyDetail: React.FC = () => {
                   <Building2 className="w-4 h-4 text-brand-violet" />
                   <span>Verified Land & Title Features</span>
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-3">
                   {property.features.map((feat, idx) => (
                     <div
                       key={idx}

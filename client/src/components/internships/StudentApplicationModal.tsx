@@ -222,18 +222,18 @@ export const StudentApplicationModal: React.FC<StudentApplicationModalProps> = (
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-start md:items-center justify-center p-3 sm-wide:p-6"
     >
-      <div className="relative bg-white rounded-3xl shadow-elevated w-full max-w-2xl overflow-hidden border border-gray-200 animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
+      <div className="relative bg-white rounded-3xl shadow-elevated w-full max-w-2xl overflow-hidden border border-gray-200 animate-in fade-in zoom-in-95 duration-200 my-auto max-h-[calc(100dvh-1.5rem)] md:max-h-[90dvh] flex flex-col">
         {/* Modal Header */}
-        <div className="bg-gradient-to-r from-brand-charcoal-dark via-purple-950 to-brand-violet text-white px-6 py-5 sm:px-8 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/20">
+        <div className="bg-gradient-to-r from-brand-charcoal-dark via-purple-950 to-brand-violet text-white px-5 py-4 sm-wide:px-8 sm-wide:py-5 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center border border-white/20">
               <GraduationCap className="w-5 h-5 text-purple-200" />
             </div>
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold">Student Registration & Resume Submission</h2>
-              <p className="text-xs text-purple-200">
+            <div className="min-w-0">
+              <h2 className="text-base sm-wide:text-xl font-bold leading-snug">Student Registration &amp; Resume Submission</h2>
+              <p className="text-xs text-purple-200 truncate">
                 Official ZIMO Groups Talent Gateway &middot; Direct Database Archival
               </p>
             </div>
@@ -241,7 +241,7 @@ export const StudentApplicationModal: React.FC<StudentApplicationModalProps> = (
           <button
             type="button"
             onClick={onClose}
-            className="text-white/70 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
+            className="text-white/80 hover:text-white w-11 h-11 md:w-9 md:h-9 shrink-0 inline-flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -249,7 +249,7 @@ export const StudentApplicationModal: React.FC<StudentApplicationModalProps> = (
         </div>
 
         {/* Modal Body */}
-        <div className="overflow-y-auto p-6 sm:p-8 space-y-6 flex-1">
+        <div className="overflow-y-auto overscroll-contain p-5 sm-wide:p-8 space-y-6 flex-1">
           {successResult ? (
             <div className="py-8 text-center space-y-5">
               <div className="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto shadow-inner">
@@ -309,7 +309,7 @@ export const StudentApplicationModal: React.FC<StudentApplicationModalProps> = (
                 <label className="block text-xs font-bold text-gray-800 uppercase tracking-wider">
                   Select Program Category <span className="text-red-500">*</span>
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm-wide:grid-cols-3 gap-3">
                   <button
                     type="button"
                     onClick={() => handleProgramTypeChange('paid_internship')}
@@ -389,7 +389,7 @@ export const StudentApplicationModal: React.FC<StudentApplicationModalProps> = (
               </div>
 
               {/* 3. Personal & Contact Details */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="block text-xs font-bold text-gray-700">
                     Full Legal / Student Name <span className="text-red-500">*</span>
@@ -503,7 +503,7 @@ export const StudentApplicationModal: React.FC<StudentApplicationModalProps> = (
                   />
                 </div>
 
-                <div className="space-y-1.5 sm:col-span-2">
+                <div className="space-y-1.5 sm-wide:col-span-2">
                   <label className="block text-xs font-bold text-gray-700">
                     GitHub / LinkedIn Profile <span className="text-gray-400 text-xs">(Optional)</span>
                   </label>
@@ -579,8 +579,8 @@ export const StudentApplicationModal: React.FC<StudentApplicationModalProps> = (
               </div>
 
               {/* Submit Buttons */}
-              <div className="pt-3 flex flex-col sm:flex-row items-center justify-end gap-3 border-t border-gray-100">
-                <Button type="button" variant="ghost" size="md" onClick={onClose} disabled={isSubmitting}>
+              <div className="pt-3 flex flex-col-reverse sm-wide:flex-row items-stretch sm-wide:items-center justify-end gap-3 border-t border-gray-100">
+                <Button type="button" variant="ghost" size="md" onClick={onClose} disabled={isSubmitting} className="w-full sm-wide:w-auto">
                   Cancel
                 </Button>
                 <Button
@@ -588,7 +588,7 @@ export const StudentApplicationModal: React.FC<StudentApplicationModalProps> = (
                   variant="primary"
                   size="md"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto"
+                  className="w-full sm-wide:w-auto"
                 >
                   {isSubmitting ? 'Registering & Uploading Resume...' : 'Submit Application & Resume'}
                 </Button>

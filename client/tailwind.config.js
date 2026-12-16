@@ -8,10 +8,13 @@ export default {
     screens: {
       'xs': '320px',
       'sm': '375px',
+      'sm-wide': '640px',
       'md': '768px',
       'lg': '1024px',
       'xl': '1366px',
+      'desktop': '1440px',
       '2xl': '1920px',
+      '3xl': '2560px',
     },
     extend: {
       colors: {

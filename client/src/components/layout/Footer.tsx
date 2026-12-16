@@ -10,8 +10,8 @@ export const Footer: React.FC = () => {
       <h2 id="footer-heading" className="sr-only">Corporate Footer</h2>
 
       {/* Territorial Jurisdiction Notice Bar */}
-      <div className="bg-brand-violet/40 border-b border-brand-violet/50 py-3.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-purple-200">
+      <div className="bg-brand-violet/40 border-b border-brand-violet/50 py-3.5 px-4 sm-wide:px-6 lg:px-8 desktop:px-10">
+        <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5 md:gap-4 text-xs text-purple-200">
           <div className="flex items-center gap-2 text-center md:text-left">
             <MapPin className="w-4 h-4 text-purple-300 shrink-0" aria-hidden="true" />
             <span>
@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
               <span className="text-white font-semibold">All Over Tamil Nadu</span>, India.
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-slate-300 text-[11px]">
+          <div className="flex items-center gap-1.5 text-slate-300 text-[11px] text-center md:text-right">
             <ShieldAlert className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
             <span>{homeContent.footer.disclaimer}</span>
           </div>
@@ -27,10 +27,10 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Main Footer Directory */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm-wide:px-6 lg:px-8 desktop:px-10 py-10 sm-wide:py-12 lg:py-16">
+        <div className="grid grid-cols-1 sm-wide:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Logo & Overview */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="sm-wide:col-span-2 space-y-4">
             <Logo size="md" showText />
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed mt-4">
               ZIMO Groups is a corporate holding enterprise driving specialized operations in real estate brokerage and enterprise network connectivity across Tamil Nadu.

@@ -377,7 +377,7 @@ export const Properties: React.FC = () => {
                           key={pNum}
                           type="button"
                           onClick={() => handlePageChange(pNum)}
-                          className={`w-8 h-8 rounded-lg text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet ${
+                          className={`min-w-[44px] min-h-[44px] lg:w-9 lg:h-9 lg:min-w-0 lg:min-h-0 rounded-lg text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet ${
                             pNum === page
                               ? 'bg-brand-violet text-white'
                               : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
@@ -412,13 +412,13 @@ export const Properties: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-property-title"
-          className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm p-3 sm-wide:p-6 flex items-start md:items-center justify-center animate-in fade-in duration-150"
         >
-          <div className="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden my-8">
+          <div className="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden my-auto max-h-[calc(100dvh-1.5rem)] md:max-h-[90dvh] flex flex-col">
             {/* Modal Header */}
-            <div className="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
+            <div className="p-4 sm-wide:p-6 border-b border-slate-100 flex items-center justify-between gap-3 bg-slate-50 shrink-0">
+              <div className="space-y-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-brand-violet text-white">
                     {selectedProperty.id}
                   </span>
@@ -428,7 +428,7 @@ export const Properties: React.FC = () => {
                 </div>
                 <h2
                   id="modal-property-title"
-                  className="text-lg sm:text-xl font-bold text-brand-charcoal-dark"
+                  className="text-base sm-wide:text-xl font-bold text-brand-charcoal-dark break-words"
                 >
                   {selectedProperty.title}
                 </h2>
@@ -437,7 +437,7 @@ export const Properties: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedProperty(null)}
-                className="p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors"
+                className="w-11 h-11 lg:w-9 lg:h-9 shrink-0 inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
                 aria-label="Close property details"
               >
                 <X className="w-5 h-5" />
@@ -445,7 +445,7 @@ export const Properties: React.FC = () => {
             </div>
 
             {/* Modal Content */}
-            <div className="p-6 space-y-6 max-h-[calc(80vh-140px)] overflow-y-auto">
+            <div className="p-5 sm-wide:p-6 space-y-6 flex-1 overflow-y-auto overscroll-contain">
               {/* Image Preview */}
               <div className="aspect-video rounded-xl overflow-hidden bg-slate-100">
                 <img
@@ -460,7 +460,7 @@ export const Properties: React.FC = () => {
               </div>
 
               {/* Specs Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+              <div className="grid grid-cols-2 sm-wide:grid-cols-3 gap-3 text-xs">
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-100">
                   <span className="text-slate-400 block font-medium">Location</span>
                   <strong className="text-brand-charcoal-dark text-sm">
@@ -499,7 +499,7 @@ export const Properties: React.FC = () => {
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                     Survey & Title Highlights
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-2 text-xs">
                     {selectedProperty.features.map((feat, idx) => (
                       <div
                         key={idx}
@@ -540,7 +540,7 @@ export const Properties: React.FC = () => {
                       </div>
                     )}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm-wide:grid-cols-2 gap-3">
                       <div>
                         <label htmlFor="modal-name" className="text-xs font-medium text-slate-700 block mb-1">
                           Full Name *
